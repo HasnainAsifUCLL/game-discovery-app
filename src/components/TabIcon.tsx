@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { Platform } from 'react-native';
 
 // Simple line icons (24x24, drawn as inline SVG) for the tab bar.
-type TabIconName = 'discover' | 'games';
+type TabIconName = 'discover' | 'games' | 'settings';
 
 interface TabIconProps {
   name: TabIconName;
@@ -20,6 +20,13 @@ export function TabIcon({ name, color, size }: TabIconProps) {
       ? [
           createElement('circle', { cx: 12, cy: 12, r: 10 }),
           createElement('polygon', { points: '16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76' }),
+        ]
+      : name === 'settings'
+      ? [
+          createElement('path', { d: 'M20 7h-9' }),
+          createElement('path', { d: 'M14 17H5' }),
+          createElement('circle', { cx: 17, cy: 17, r: 3 }),
+          createElement('circle', { cx: 7, cy: 7, r: 3 }),
         ]
       : [
           createElement('line', { x1: 6, x2: 10, y1: 11, y2: 11 }),
