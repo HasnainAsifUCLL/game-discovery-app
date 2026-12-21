@@ -7,9 +7,11 @@ import { Stack } from '../src/components/primitives/Stack';
 import { Text } from '../src/components/primitives/Text';
 import { StyledButton } from '../src/components/StyledButton';
 import { useColors } from '../src/hooks/useColors';
+import { useTranslation } from '../src/hooks/useTranslation';
 
 export default function LoginScreen() {
   const colors = useColors();
+  const { t, tError } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
@@ -18,8 +20,8 @@ export default function LoginScreen() {
   const { login, isLoading } = useAuthStore();
 
   const handleLogin = async () => {
-    const nextEmailError = email.includes('@') ? undefined : 'Enter a valid email address.';
-    const nextPasswordError = password === '' ? 'Enter your password.' : undefined;
+    const nextEmailError = email.includes('@') ? undefined : t('validation.email');
+    const nextPasswordError = password === '' ? t('validation.passwordRequired') : undefined;
     setEmailError(nextEmailError);
     setPasswordError(nextPasswordError);
     setFormError('');
@@ -30,7 +32,7 @@ export default function LoginScreen() {
       await login(email.trim(), password);
       router.replace('/');
     } catch (error) {
-      setFormError(error instanceof Error ? error.message : 'Something went wrong.');
+      setFormError(tError(error));
     }
   };
 
@@ -38,11 +40,11 @@ export default function LoginScreen() {
     <Screen padding="lg">
       <Stack gap="lg" justify="center" flex={1}>
         <Stack gap="sm">
-          <Text size="xl" weight="bold">Welcome back</Text>
-          <Text color={colors.muted}>Log in to find your next favourite game.</Text>
+          <Text size="xl" weight="bold">{t('login.title')}</Text>
+          <Text color={colors.muted}>{t('login.subtitle')}</Text>
         </Stack>
         <InputField
-          label="Email"
+          label={t('field.email')}
           value={email}
           onChangeText={setEmail}
           placeholder="you@example.com"
@@ -51,7 +53,7 @@ export default function LoginScreen() {
           testID="email-input"
         />
         <InputField
-          label="Password"
+          label={t('field.password')}
           value={password}
           onChangeText={setPassword}
           secureTextEntry
@@ -59,9 +61,9 @@ export default function LoginScreen() {
           testID="password-input"
         />
         {formError !== '' && <Text color="red">{formError}</Text>}
-        <StyledButton label="Log in" onPress={handleLogin} isLoading={isLoading} testID="login-button" />
+        <StyledButton label={t('login.button')} onPress={handleLogin} isLoading={isLoading} testID="login-button" />
         <StyledButton
-          label="Create an account"
+          label={t('login.toRegister')}
           variant="secondary"
           onPress={() => router.push('/register')}
           testID="go-to-register-button"

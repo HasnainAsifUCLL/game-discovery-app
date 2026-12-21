@@ -1,26 +1,27 @@
 import type { AuthError, Session, User as SupabaseUser } from '@supabase/supabase-js';
 import type { User } from '../types/User';
+import type { TranslationKey } from '../i18n/translations';
 import { supabase } from './supabaseClient';
 
-function friendlyMessage(error: AuthError): string {
+function errorKey(error: AuthError): TranslationKey {
   if (error.name === 'AuthRetryableFetchError') {
-    return 'No connection. Check your internet and try again.';
+    return 'error.noConnection';
   }
   if (error.message.includes('Invalid login credentials')) {
-    return 'Wrong email or password.';
+    return 'error.wrongCredentials';
   }
   if (error.message.includes('already registered')) {
-    return 'This email already has an account. Try logging in.';
+    return 'error.alreadyRegistered';
   }
   if (error.message.includes('Password should be')) {
-    return 'Your password is too short. Use at least 6 characters.';
+    return 'error.passwordTooShort';
   }
-  return 'Something went wrong. Please try again.';
+  return 'error.generic';
 }
 
 function getClient() {
   if (supabase === undefined) {
-    throw new Error('The app is not connected to the database.');
+    throw new Error('error.notConnected');
   }
   return supabase;
 }
@@ -35,7 +36,7 @@ function toUser(authUser: SupabaseUser, session: Session): User {
 export async function login(email: string, password: string): Promise<User> {
   const { data, error } = await getClient().auth.signInWithPassword({ email, password });
   if (error !== null) {
-    throw new Error(friendlyMessage(error));
+    throw new Error(errorKey(error));
   }
   return toUser(data.user, data.session);
 }
@@ -47,10 +48,10 @@ export async function register(name: string, email: string, password: string): P
     options: { data: { name } },
   });
   if (error !== null) {
-    throw new Error(friendlyMessage(error));
+    throw new Error(errorKey(error));
   }
   if (data.user === null || data.session === null) {
-    throw new Error('Account created. Confirm your email, then log in.');
+    throw new Error('error.confirmEmail');
   }
   return toUser(data.user, data.session);
 }
@@ -58,11 +59,11 @@ export async function register(name: string, email: string, password: string): P
 export async function updateName(name: string): Promise<User> {
   const { error } = await getClient().auth.updateUser({ data: { name } });
   if (error !== null) {
-    throw new Error(friendlyMessage(error));
+    throw new Error(errorKey(error));
   }
   const user = await restoreSession();
   if (user === undefined) {
-    throw new Error('Your session has expired. Please log in again.');
+    throw new Error('error.sessionExpired');
   }
   return user;
 }
@@ -70,7 +71,7 @@ export async function updateName(name: string): Promise<User> {
 export async function logout(): Promise<void> {
   const { error } = await getClient().auth.signOut();
   if (error !== null) {
-    throw new Error(friendlyMessage(error));
+    throw new Error(errorKey(error));
   }
 }
 

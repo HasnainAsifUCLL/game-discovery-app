@@ -5,6 +5,7 @@ import { Row } from './primitives/Row';
 import { Stack } from './primitives/Stack';
 import { Game } from '../types/game';
 import { useColors } from '../hooks/useColors';
+import { useTranslation } from '../hooks/useTranslation';
 
 interface GameCardProps {
   game: Game;
@@ -13,6 +14,7 @@ interface GameCardProps {
 
 export function GameCard({ game, onPress }: GameCardProps) {
   const colors = useColors();
+  const { t } = useTranslation();
   return (
     <Card onPress={onPress}>
       <Stack gap="md">
@@ -26,8 +28,8 @@ export function GameCard({ game, onPress }: GameCardProps) {
         </Text>
         <Text color={colors.muted}>{game.description}</Text>
         <Row gap="sm" wrap>
-          <Badge label={`PEGI ${game.pegi}`} variant="warning" />
-          <Badge label={`${game.playtimeHours} hours`} variant="success" />
+          <Badge label={t('game.pegi', { pegi: game.pegi })} variant="warning" />
+          <Badge label={t('game.hours', { hours: game.playtimeHours })} variant="success" />
         </Row>
       </Stack>
     </Card>

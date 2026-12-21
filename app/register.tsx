@@ -7,9 +7,11 @@ import { Stack } from '../src/components/primitives/Stack';
 import { Text } from '../src/components/primitives/Text';
 import { StyledButton } from '../src/components/StyledButton';
 import { useColors } from '../src/hooks/useColors';
+import { useTranslation } from '../src/hooks/useTranslation';
 
 export default function RegisterScreen() {
   const colors = useColors();
+  const { t, tError } = useTranslation();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -20,9 +22,9 @@ export default function RegisterScreen() {
   const { register, isLoading } = useAuthStore();
 
   const handleRegister = async () => {
-    const nextNameError = name.trim() === '' ? 'Enter your name.' : undefined;
-    const nextEmailError = email.includes('@') ? undefined : 'Enter a valid email address.';
-    const nextPasswordError = password.length < 6 ? 'Use at least 6 characters.' : undefined;
+    const nextNameError = name.trim() === '' ? t('validation.name') : undefined;
+    const nextEmailError = email.includes('@') ? undefined : t('validation.email');
+    const nextPasswordError = password.length < 6 ? t('validation.passwordShort') : undefined;
     setNameError(nextNameError);
     setEmailError(nextEmailError);
     setPasswordError(nextPasswordError);
@@ -34,7 +36,7 @@ export default function RegisterScreen() {
       await register(name.trim(), email.trim(), password);
       router.replace('/');
     } catch (error) {
-      setFormError(error instanceof Error ? error.message : 'Something went wrong.');
+      setFormError(tError(error));
     }
   };
 
@@ -42,19 +44,19 @@ export default function RegisterScreen() {
     <Screen padding="lg">
       <Stack gap="lg" justify="center" flex={1}>
         <Stack gap="sm">
-          <Text size="xl" weight="bold">Create your account</Text>
-          <Text color={colors.muted}>It only takes a minute.</Text>
+          <Text size="xl" weight="bold">{t('register.title')}</Text>
+          <Text color={colors.muted}>{t('register.subtitle')}</Text>
         </Stack>
         <InputField
-          label="Name"
+          label={t('field.name')}
           value={name}
           onChangeText={setName}
-          placeholder="Your name"
+          placeholder={t('field.namePlaceholder')}
           error={nameError}
           testID="name-input"
         />
         <InputField
-          label="Email"
+          label={t('field.email')}
           value={email}
           onChangeText={setEmail}
           placeholder="you@example.com"
@@ -63,7 +65,7 @@ export default function RegisterScreen() {
           testID="email-input"
         />
         <InputField
-          label="Password"
+          label={t('field.password')}
           value={password}
           onChangeText={setPassword}
           secureTextEntry
@@ -71,9 +73,9 @@ export default function RegisterScreen() {
           testID="password-input"
         />
         {formError !== '' && <Text color="red">{formError}</Text>}
-        <StyledButton label="Create account" onPress={handleRegister} isLoading={isLoading} testID="register-button" />
+        <StyledButton label={t('register.button')} onPress={handleRegister} isLoading={isLoading} testID="register-button" />
         <StyledButton
-          label="I already have an account"
+          label={t('register.toLogin')}
           variant="secondary"
           onPress={() => router.replace('/login')}
           testID="go-to-login-button"

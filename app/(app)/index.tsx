@@ -15,9 +15,11 @@ import { Game } from '../../src/types/game';
 import { checkDatabase } from '../../src/services/databaseService';
 import { useGameStore } from '../../src/state/useGameStore';
 import { useColors } from '../../src/hooks/useColors';
+import { useTranslation } from '../../src/hooks/useTranslation';
 
 export default function DiscoverScreen() {
   const colors = useColors();
+  const { t } = useTranslation();
   const [games, setGames] = useState<Game[]>([]);
   const [index, setIndex] = useState<number>(0);
   const [dbStatus, setDbStatus] = useState<'checking' | 'online' | 'offline'>('checking');
@@ -64,7 +66,7 @@ export default function DiscoverScreen() {
     }
     // The liked game leaves the list, so the same index now points to the next game.
     likeGame(game);
-    setNotice(`Added to My Games: ${game.title}`);
+    setNotice(t('discover.added', { title: game.title }));
   }
 
   function startOver() {
@@ -74,18 +76,18 @@ export default function DiscoverScreen() {
 
   return (
     <Screen padding="lg">
-      <RouterStack.Screen options={{ title: 'Discover' }} />
+      <RouterStack.Screen options={{ title: t('tab.discover') }} />
       <Stack gap="md">
         <Stack>
           <Text size="sm" weight="bold" color={colors.purple}>
-            YOUR DAILY PICKS
+            {t('discover.eyebrow')}
           </Text>
           <Text size="xl" weight="bold">
-            Find something fun.
+            {t('discover.title')}
           </Text>
         </Stack>
         <Badge
-          label={`Database: ${dbStatus}`}
+          label={t('discover.database', { status: t(`discover.status.${dbStatus}`) })}
           variant={dbStatus === 'online' ? 'success' : dbStatus === 'offline' ? 'error' : 'default'}
         />
         {notice !== '' && <Badge label={notice} variant="success" />}
@@ -94,21 +96,21 @@ export default function DiscoverScreen() {
           <Spinner size="large" color={colors.purple} />
         ) : loadStatus === 'error' ? (
           <EmptyState
-            title="Could not load games"
-            description="Check your connection and try again."
-            action={<StyledButton label="Try again" onPress={() => setReloadKey(reloadKey + 1)} />}
+            title={t('discover.errorTitle')}
+            description={t('discover.errorDescription')}
+            action={<StyledButton label={t('discover.tryAgain')} onPress={() => setReloadKey(reloadKey + 1)} />}
           />
         ) : game === undefined ? (
           <EmptyState
-            title="No more games"
+            title={t('discover.noMoreTitle')}
             description={
               available.length > 0
-                ? 'You skipped the rest. Start over to see them again.'
-                : 'You liked every game. Check them in My Games.'
+                ? t('discover.skippedRest')
+                : t('discover.likedAll')
             }
             action={
               available.length > 0 ? (
-                <StyledButton label="Start over" variant="secondary" onPress={startOver} />
+                <StyledButton label={t('discover.startOver')} variant="secondary" onPress={startOver} />
               ) : undefined
             }
           />
@@ -117,10 +119,10 @@ export default function DiscoverScreen() {
             <GameCard game={game} />
             <Row gap="md">
               <View style={styles.flex}>
-                <StyledButton label="Skip" variant="secondary" onPress={skipGame} />
+                <StyledButton label={t('discover.skip')} variant="secondary" onPress={skipGame} />
               </View>
               <View style={styles.flex}>
-                <StyledButton label="Like" onPress={likeCurrentGame} />
+                <StyledButton label={t('discover.like')} onPress={likeCurrentGame} />
               </View>
             </Row>
           </>
