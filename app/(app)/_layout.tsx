@@ -1,9 +1,10 @@
 import { Redirect, Tabs } from 'expo-router';
 import { TabIcon } from '../../src/components/TabIcon';
 import { useAuthStore } from '../../src/state/useAuthStore';
-import { colors } from '../../src/theme';
+import { useColors } from '../../src/hooks/useColors';
 
 export default function AppLayout() {
+  const colors = useColors();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
   if (!isAuthenticated) return <Redirect href="/login" />;
@@ -11,6 +12,7 @@ export default function AppLayout() {
   return (
     <Tabs
       screenOptions={{
+        sceneStyle: { backgroundColor: colors.cream },
         headerStyle: { backgroundColor: colors.cream },
         headerShadowVisible: false,
         headerTintColor: colors.ink,

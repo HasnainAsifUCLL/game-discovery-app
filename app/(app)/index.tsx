@@ -14,9 +14,10 @@ import { getDiscoverGames } from '../../src/services/gameService';
 import { Game } from '../../src/types/game';
 import { checkDatabase } from '../../src/services/databaseService';
 import { useGameStore } from '../../src/state/useGameStore';
-import { colors } from '../../src/theme';
+import { useColors } from '../../src/hooks/useColors';
 
 export default function DiscoverScreen() {
+  const colors = useColors();
   const [games, setGames] = useState<Game[]>([]);
   const [index, setIndex] = useState<number>(0);
   const [dbStatus, setDbStatus] = useState<'checking' | 'online' | 'offline'>('checking');

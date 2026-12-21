@@ -5,9 +5,10 @@ import { Text } from '../../src/components/primitives/Text';
 import { EmptyState } from '../../src/components/primitives/EmptyState';
 import { GameCard } from '../../src/components/GameCard';
 import { useGameStore } from '../../src/state/useGameStore';
-import { colors } from '../../src/theme';
+import { useColors } from '../../src/hooks/useColors';
 
 export default function MyGamesScreen() {
+  const colors = useColors();
   const games = useGameStore((state) => state.likedGames);
 
   return (

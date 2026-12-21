@@ -7,9 +7,25 @@ import { Screen } from '../../src/components/primitives/Screen';
 import { Stack } from '../../src/components/primitives/Stack';
 import { Text } from '../../src/components/primitives/Text';
 import { StyledButton } from '../../src/components/StyledButton';
-import { colors } from '../../src/theme';
+import { useColors } from '../../src/hooks/useColors';
+import { useSettingsStore } from '../../src/state/useSettingsStore';
+import type { ThemeMode } from '../../src/state/useSettingsStore';
+import { Radio } from '../../src/components/primitives/Radio';
+
+const themeOptions: { value: ThemeMode; label: string }[] = [
+  { value: 'system', label: 'Same as my phone' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+];
+
+function isThemeMode(value: string): value is ThemeMode {
+  return themeOptions.some((option) => option.value === value);
+}
 
 export default function SettingsScreen() {
+  const colors = useColors();
+  const themeMode = useSettingsStore((state) => state.themeMode);
+  const setThemeMode = useSettingsStore((state) => state.setThemeMode);
   const user = useAuthStore((state) => state.user);
   const updateName = useAuthStore((state) => state.updateName);
   const logout = useAuthStore((state) => state.logout);
@@ -64,6 +80,26 @@ export default function SettingsScreen() {
             />
             {message !== '' && <Text color={colors.purple}>{message}</Text>}
             <StyledButton label="Save name" onPress={handleSave} isLoading={isSaving} testID="save-name-button" />
+          </Stack>
+        </Card>
+
+        <Card>
+          <Stack gap="sm">
+            <Text weight="bold">Appearance</Text>
+            <Text size="sm" color={colors.muted}>Choose how the app looks.</Text>
+            {themeOptions.map((option) => (
+              <Radio
+                key={option.value}
+                label={option.label}
+                value={option.value}
+                selected={themeMode === option.value}
+                onSelect={(value) => {
+                  if (isThemeMode(value)) {
+                    setThemeMode(value);
+                  }
+                }}
+              />
+            ))}
           </Stack>
         </Card>
 

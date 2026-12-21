@@ -5,9 +5,11 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Spinner } from '../src/components/primitives/Spinner';
 import { Stack } from '../src/components/primitives/Stack';
 import { useAuthStore } from '../src/state/useAuthStore';
-import { colors } from '../src/theme';
+import { useColors, useIsDark } from '../src/hooks/useColors';
 
 export default function RootLayout() {
+  const colors = useColors();
+  const isDark = useIsDark();
   const isRestoring = useAuthStore((state) => state.isRestoring);
   const restore = useAuthStore((state) => state.restore);
 
@@ -17,7 +19,7 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style="auto" />
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       {isRestoring ? (
         <Stack flex={1} justify="center">
           <Spinner size="large" color={colors.purple} />
