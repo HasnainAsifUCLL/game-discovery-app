@@ -1,19 +1,29 @@
 import { create } from 'zustand';
-import { login as loginService, logout as logoutService } from '../services/authService';
+import {
+  login as loginService,
+  logout as logoutService,
+  register as registerService,
+  restoreSession,
+} from '../services/authService';
 import type { User } from '../types/User';
+import { useGameStore } from './useGameStore';
 
 interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  isRestoring: boolean;
   login: (email: string, password: string) => Promise<void>;
+  register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  restore: () => Promise<void>;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   isAuthenticated: false,
   isLoading: false,
+  isRestoring: true,
   login: async (email, password) => {
     set({ isLoading: true });
     try {
@@ -24,8 +34,27 @@ export const useAuthStore = create<AuthState>((set) => ({
       throw error;
     }
   },
+  register: async (name, email, password) => {
+    set({ isLoading: true });
+    try {
+      const user = await registerService(name, email, password);
+      set({ user, isAuthenticated: true, isLoading: false });
+    } catch (error) {
+      set({ isLoading: false });
+      throw error;
+    }
+  },
   logout: async () => {
     await logoutService();
+    useGameStore.setState({ likedGames: [] });
     set({ user: null, isAuthenticated: false });
+  },
+  restore: async () => {
+    const user = await restoreSession();
+    if (user === undefined) {
+      set({ isRestoring: false });
+      return;
+    }
+    set({ user, isAuthenticated: true, isRestoring: false });
   },
 }));
