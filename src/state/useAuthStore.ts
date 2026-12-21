@@ -3,6 +3,7 @@ import {
   login as loginService,
   logout as logoutService,
   register as registerService,
+  updateName as updateNameService,
   restoreSession,
 } from '../services/authService';
 import type { User } from '../types/User';
@@ -15,6 +16,7 @@ interface AuthState {
   isRestoring: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
+  updateName: (name: string) => Promise<void>;
   logout: () => Promise<void>;
   restore: () => Promise<void>;
 }
@@ -43,6 +45,10 @@ export const useAuthStore = create<AuthState>((set) => ({
       set({ isLoading: false });
       throw error;
     }
+  },
+  updateName: async (name) => {
+    const user = await updateNameService(name);
+    set({ user });
   },
   logout: async () => {
     await logoutService();

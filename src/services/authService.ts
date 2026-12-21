@@ -55,6 +55,18 @@ export async function register(name: string, email: string, password: string): P
   return toUser(data.user, data.session);
 }
 
+export async function updateName(name: string): Promise<User> {
+  const { error } = await getClient().auth.updateUser({ data: { name } });
+  if (error !== null) {
+    throw new Error(friendlyMessage(error));
+  }
+  const user = await restoreSession();
+  if (user === undefined) {
+    throw new Error('Your session has expired. Please log in again.');
+  }
+  return user;
+}
+
 export async function logout(): Promise<void> {
   const { error } = await getClient().auth.signOut();
   if (error !== null) {
