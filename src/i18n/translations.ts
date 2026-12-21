@@ -1,0 +1,163 @@
+const en = {
+  'tab.discover': 'Discover',
+  'tab.myGames': 'My Games',
+  'tab.settings': 'Settings',
+
+  'login.title': 'Welcome back',
+  'login.subtitle': 'Log in to find your next favourite game.',
+  'login.button': 'Log in',
+  'login.toRegister': 'Create an account',
+  'register.title': 'Create your account',
+  'register.subtitle': 'It only takes a minute.',
+  'register.button': 'Create account',
+  'register.toLogin': 'I already have an account',
+
+  'field.name': 'Name',
+  'field.namePlaceholder': 'Your name',
+  'field.email': 'Email',
+  'field.password': 'Password',
+
+  'validation.name': 'Enter your name.',
+  'validation.email': 'Enter a valid email address.',
+  'validation.passwordRequired': 'Enter your password.',
+  'validation.passwordShort': 'Use at least 6 characters.',
+
+  'error.generic': 'Something went wrong.',
+  'error.noConnection': 'No connection. Check your internet and try again.',
+  'error.wrongCredentials': 'Wrong email or password.',
+  'error.alreadyRegistered': 'This email already has an account. Try logging in.',
+  'error.passwordTooShort': 'Your password is too short. Use at least 6 characters.',
+  'error.notConnected': 'The app is not connected to the database.',
+  'error.sessionExpired': 'Your session has expired. Please log in again.',
+  'error.confirmEmail': 'Account created. Confirm your email, then log in.',
+
+  'discover.eyebrow': 'YOUR DAILY PICKS',
+  'discover.title': 'Find something fun.',
+  'discover.database': 'Database: {status}',
+  'discover.status.checking': 'checking',
+  'discover.status.online': 'online',
+  'discover.status.offline': 'offline',
+  'discover.added': 'Added to My Games: {title}',
+  'discover.errorTitle': 'Could not load games',
+  'discover.errorDescription': 'Check your connection and try again.',
+  'discover.tryAgain': 'Try again',
+  'discover.noMoreTitle': 'No more games',
+  'discover.skippedRest': 'You skipped the rest. Start over to see them again.',
+  'discover.likedAll': 'You liked every game. Check them in My Games.',
+  'discover.startOver': 'Start over',
+  'discover.skip': 'Skip',
+  'discover.like': 'Like',
+
+  'myGames.eyebrow': 'YOUR COLLECTION',
+  'myGames.title': 'Games for every mood.',
+  'myGames.emptyTitle': 'No games yet',
+  'myGames.emptyDescription': 'Like a game on Discover to save it here.',
+
+  'game.hours': '{hours} hours',
+  'game.pegi': 'PEGI {pegi}',
+
+  'settings.eyebrow': 'YOUR PROFILE',
+  'settings.title': 'Settings',
+  'settings.email': 'Email',
+  'settings.saveName': 'Save name',
+  'settings.saved': 'Saved.',
+  'settings.appearance': 'Appearance',
+  'settings.appearanceHint': 'Choose how the app looks.',
+  'settings.language': 'Language',
+  'settings.languageHint': 'Choose the language of the app.',
+  'settings.reset': 'Reset settings',
+  'settings.logout': 'Log out',
+  'theme.system': 'Same as my phone',
+  'theme.light': 'Light',
+  'theme.dark': 'Dark',
+  'language.system': 'Same as my phone',
+  'language.en': 'English',
+  'language.nl': 'Nederlands',
+};
+
+export type TranslationKey = keyof typeof en;
+
+const nl: Record<TranslationKey, string> = {
+  'tab.discover': 'Ontdekken',
+  'tab.myGames': 'Mijn games',
+  'tab.settings': 'Instellingen',
+
+  'login.title': 'Welkom terug',
+  'login.subtitle': 'Log in om je volgende favoriete game te vinden.',
+  'login.button': 'Inloggen',
+  'login.toRegister': 'Account aanmaken',
+  'register.title': 'Maak je account aan',
+  'register.subtitle': 'Het duurt maar een minuutje.',
+  'register.button': 'Account aanmaken',
+  'register.toLogin': 'Ik heb al een account',
+
+  'field.name': 'Naam',
+  'field.namePlaceholder': 'Je naam',
+  'field.email': 'E-mail',
+  'field.password': 'Wachtwoord',
+
+  'validation.name': 'Vul je naam in.',
+  'validation.email': 'Vul een geldig e-mailadres in.',
+  'validation.passwordRequired': 'Vul je wachtwoord in.',
+  'validation.passwordShort': 'Gebruik minstens 6 tekens.',
+
+  'error.generic': 'Er ging iets mis.',
+  'error.noConnection': 'Geen verbinding. Controleer je internet en probeer opnieuw.',
+  'error.wrongCredentials': 'Verkeerd e-mailadres of wachtwoord.',
+  'error.alreadyRegistered': 'Dit e-mailadres heeft al een account. Probeer in te loggen.',
+  'error.passwordTooShort': 'Je wachtwoord is te kort. Gebruik minstens 6 tekens.',
+  'error.notConnected': 'De app is niet verbonden met de database.',
+  'error.sessionExpired': 'Je sessie is verlopen. Log opnieuw in.',
+  'error.confirmEmail': 'Account aangemaakt. Bevestig je e-mail en log dan in.',
+
+  'discover.eyebrow': 'JOUW DAGELIJKSE TIPS',
+  'discover.title': 'Vind iets leuks.',
+  'discover.database': 'Database: {status}',
+  'discover.status.checking': 'controleren',
+  'discover.status.online': 'online',
+  'discover.status.offline': 'offline',
+  'discover.added': 'Toegevoegd aan Mijn games: {title}',
+  'discover.errorTitle': 'Games laden mislukt',
+  'discover.errorDescription': 'Controleer je verbinding en probeer opnieuw.',
+  'discover.tryAgain': 'Opnieuw proberen',
+  'discover.noMoreTitle': 'Geen games meer',
+  'discover.skippedRest': 'Je hebt de rest overgeslagen. Begin opnieuw om ze weer te zien.',
+  'discover.likedAll': 'Je vond elke game leuk. Bekijk ze in Mijn games.',
+  'discover.startOver': 'Opnieuw beginnen',
+  'discover.skip': 'Overslaan',
+  'discover.like': 'Leuk',
+
+  'myGames.eyebrow': 'JOUW COLLECTIE',
+  'myGames.title': 'Games voor elke stemming.',
+  'myGames.emptyTitle': 'Nog geen games',
+  'myGames.emptyDescription': 'Vind een game leuk op Ontdekken om hem hier te bewaren.',
+
+  'game.hours': '{hours} uur',
+  'game.pegi': 'PEGI {pegi}',
+
+  'settings.eyebrow': 'JOUW PROFIEL',
+  'settings.title': 'Instellingen',
+  'settings.email': 'E-mail',
+  'settings.saveName': 'Naam opslaan',
+  'settings.saved': 'Opgeslagen.',
+  'settings.appearance': 'Weergave',
+  'settings.appearanceHint': 'Kies hoe de app eruitziet.',
+  'settings.language': 'Taal',
+  'settings.languageHint': 'Kies de taal van de app.',
+  'settings.reset': 'Instellingen resetten',
+  'settings.logout': 'Uitloggen',
+  'theme.system': 'Zoals mijn telefoon',
+  'theme.light': 'Licht',
+  'theme.dark': 'Donker',
+  'language.system': 'Zoals mijn telefoon',
+  'language.en': 'English',
+  'language.nl': 'Nederlands',
+};
+
+export type Language = 'en' | 'nl';
+
+export const translations: Record<Language, Record<TranslationKey, string>> = { en, nl };
+
+export function isTranslationKey(value: string): value is TranslationKey {
+  return value in en;
+}
