@@ -1,37 +1,52 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useAuthStore } from '../src/state/useAuthStore';
 import { InputField } from '../src/components/primitives/InputField';
-import { StyledButton } from '../src/components/StyledButton';
+import { Screen } from '../src/components/primitives/Screen';
 import { Stack } from '../src/components/primitives/Stack';
 import { Text } from '../src/components/primitives/Text';
+import { StyledButton } from '../src/components/StyledButton';
+import { colors } from '../src/theme';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [emailError, setEmailError] = useState<string | undefined>(undefined);
+  const [passwordError, setPasswordError] = useState<string | undefined>(undefined);
+  const [formError, setFormError] = useState('');
   const { login, isLoading } = useAuthStore();
 
   const handleLogin = async () => {
-    setError('');
+    const nextEmailError = email.includes('@') ? undefined : 'Enter a valid email address.';
+    const nextPasswordError = password === '' ? 'Enter your password.' : undefined;
+    setEmailError(nextEmailError);
+    setPasswordError(nextPasswordError);
+    setFormError('');
+    if (nextEmailError !== undefined || nextPasswordError !== undefined) {
+      return;
+    }
     try {
-      await login(email, password);
+      await login(email.trim(), password);
       router.replace('/');
-    } catch {
-      setError('Login failed. Check your credentials.');
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : 'Something went wrong.');
     }
   };
 
   return (
-    <View style={styles.container}>
-      <Stack gap="lg" padding="lg">
-        <Text size="xl" weight="bold" align="center">Welcome back</Text>
+    <Screen padding="lg">
+      <Stack gap="lg" justify="center" flex={1}>
+        <Stack gap="sm">
+          <Text size="xl" weight="bold">Welcome back</Text>
+          <Text color={colors.muted}>Log in to find your next favourite game.</Text>
+        </Stack>
         <InputField
           label="Email"
           value={email}
           onChangeText={setEmail}
           placeholder="you@example.com"
+          keyboardType="email-address"
+          error={emailError}
           testID="email-input"
         />
         <InputField
@@ -39,20 +54,18 @@ export default function LoginScreen() {
           value={password}
           onChangeText={setPassword}
           secureTextEntry
+          error={passwordError}
           testID="password-input"
-          error={error !== '' ? error : undefined}
         />
+        {formError !== '' && <Text color="red">{formError}</Text>}
+        <StyledButton label="Log in" onPress={handleLogin} isLoading={isLoading} testID="login-button" />
         <StyledButton
-          label="Log in"
-          onPress={handleLogin}
-          isLoading={isLoading}
-          testID="login-button"
+          label="Create an account"
+          variant="secondary"
+          onPress={() => router.push('/register')}
+          testID="go-to-register-button"
         />
       </Stack>
-    </View>
+    </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1 },
-});
