@@ -1,7 +1,9 @@
+import { useMemo } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { Spinner } from './primitives/Spinner';
 import { Text } from './primitives/Text';
-import { colors } from '../theme';
+import { useColors } from '../hooks/useColors';
+import type { Colors } from '../theme';
 
 interface StyledButtonProps {
   label: string;
@@ -18,6 +20,9 @@ export function StyledButton({
   isLoading = false,
   testID,
 }: StyledButtonProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   return (
     <Pressable
       onPress={onPress}
@@ -36,7 +41,8 @@ export function StyledButton({
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: Colors) {
+  return StyleSheet.create({
   base: {
     minHeight: 52,
     borderRadius: 16,
@@ -48,4 +54,5 @@ const styles = StyleSheet.create({
   secondary: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
   disabled: { opacity: 0.6 },
   pressed: { opacity: 0.85 },
-});
+  });
+}

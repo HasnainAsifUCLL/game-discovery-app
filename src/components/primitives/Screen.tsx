@@ -1,5 +1,7 @@
+import { useMemo } from 'react';
 import { ScrollView, View, StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { useColors } from '../../hooks/useColors';
+import type { Colors } from '../../theme';
 
 interface ScreenProps {
   children: React.ReactNode;
@@ -8,6 +10,9 @@ interface ScreenProps {
 }
 
 export function Screen({ children, padding = 'md', scrollable = true }: ScreenProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   if (!scrollable) {
     return (
       <View style={[styles.container, styles[padding]]}>
@@ -23,7 +28,8 @@ export function Screen({ children, padding = 'md', scrollable = true }: ScreenPr
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: Colors) {
+  return StyleSheet.create({
   scroll: { flex: 1, backgroundColor: colors.cream },
   container: { flex: 1, backgroundColor: colors.cream },
   content: { flexGrow: 1 },
@@ -31,4 +37,5 @@ const styles = StyleSheet.create({
   sm: { padding: 8 },
   md: { padding: 16 },
   lg: { padding: 24 },
-});
+  });
+}

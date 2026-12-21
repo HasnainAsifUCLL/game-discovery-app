@@ -1,5 +1,7 @@
+import { useMemo } from 'react';
 import { View, Pressable, StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { useColors } from '../../hooks/useColors';
+import type { Colors } from '../../theme';
 
 interface CardProps {
   children: React.ReactNode;
@@ -7,6 +9,9 @@ interface CardProps {
 }
 
 export function Card({ children, onPress }: CardProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   if (onPress !== undefined) {
     return (
       <Pressable onPress={onPress} style={styles.base}>
@@ -18,7 +23,8 @@ export function Card({ children, onPress }: CardProps) {
   return <View style={styles.base}>{children}</View>;
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: Colors) {
+  return StyleSheet.create({
   base: {
     backgroundColor: colors.surface,
     borderRadius: 24,
@@ -26,4 +32,5 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     padding: 20,
   },
-});
+  });
+}

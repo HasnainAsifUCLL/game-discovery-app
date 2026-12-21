@@ -4,7 +4,7 @@ import { Badge } from './primitives/Badge';
 import { Row } from './primitives/Row';
 import { Stack } from './primitives/Stack';
 import { Game } from '../types/game';
-import { colors } from '../theme';
+import { useColors } from '../hooks/useColors';
 
 interface GameCardProps {
   game: Game;
@@ -12,6 +12,7 @@ interface GameCardProps {
 }
 
 export function GameCard({ game, onPress }: GameCardProps) {
+  const colors = useColors();
   return (
     <Card onPress={onPress}>
       <Stack gap="md">

@@ -1,6 +1,8 @@
+import { useMemo } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Text } from './Text';
-import { colors } from '../../theme';
+import { useColors } from '../../hooks/useColors';
+import type { Colors } from '../../theme';
 
 interface BadgeProps {
   label: string;
@@ -8,6 +10,8 @@ interface BadgeProps {
 }
 
 export function Badge({ label, variant = 'default' }: BadgeProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   return (
     <View style={[styles.base, styles[variant]]}>
       <Text size="sm" weight="bold" color={colors.ink}>{label}</Text>
@@ -15,7 +19,8 @@ export function Badge({ label, variant = 'default' }: BadgeProps) {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: Colors) {
+  return StyleSheet.create({
   base: {
     alignSelf: 'flex-start',
     paddingHorizontal: 10,
@@ -32,6 +37,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.pegi,
   },
   error: {
-    backgroundColor: '#fee2e2',
+    backgroundColor: colors.errorSoft,
   },
-});
+  });
+}

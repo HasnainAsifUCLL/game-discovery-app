@@ -1,6 +1,8 @@
+import { useMemo } from 'react';
 import { TextInput, View, StyleSheet } from 'react-native';
 import type { KeyboardTypeOptions } from 'react-native';
-import { colors } from '../../theme';
+import { useColors } from '../../hooks/useColors';
+import type { Colors } from '../../theme';
 import { Text } from './Text';
 
 interface InputFieldProps {
@@ -24,6 +26,9 @@ export function InputField({
   error,
   testID,
 }: InputFieldProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   return (
     <View style={styles.container}>
       <Text size="sm" weight="medium">{label}</Text>
@@ -31,6 +36,7 @@ export function InputField({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
+        placeholderTextColor={colors.muted}
         secureTextEntry={secureTextEntry}
         keyboardType={keyboardType}
         accessibilityLabel={label}
@@ -43,7 +49,8 @@ export function InputField({
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: Colors) {
+  return StyleSheet.create({
   container: { gap: 4 },
   input: {
     minHeight: 48,
@@ -56,4 +63,5 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   inputError: { borderColor: 'red' },
-});
+  });
+}
