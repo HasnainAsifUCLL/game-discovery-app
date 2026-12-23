@@ -27,27 +27,21 @@ export default function AppLayout() {
         name="index"
         options={{
           title: t('tab.discover'),
-          tabBarIcon: ({ color, size, focused }) => (
-            <Icon name={focused ? 'compass' : 'compass-outline'} color={color} size={size} />
-          ),
+          tabBarIcon: ({ color, size }) => <Icon name="compass" color={color} size={size} />,
         }}
       />
       <Tabs.Screen
         name="my-games"
         options={{
           title: t('tab.myGames'),
-          tabBarIcon: ({ color, size, focused }) => (
-            <Icon name={focused ? 'game-controller' : 'game-controller-outline'} color={color} size={size} />
-          ),
+          tabBarIcon: ({ color, size }) => <Icon name="gamepad" color={color} size={size} />,
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
           title: t('tab.settings'),
-          tabBarIcon: ({ color, size, focused }) => (
-            <Icon name={focused ? 'options' : 'options-outline'} color={color} size={size} />
-          ),
+          tabBarIcon: ({ color, size }) => <Icon name="sliders" color={color} size={size} />,
         }}
       />
       <Tabs.Screen name="details/[id]" options={{ href: null }} />
