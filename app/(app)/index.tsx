@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { View, StyleSheet } from 'react-native';
 import { Stack as RouterStack } from 'expo-router';
 import { Screen } from '../../src/components/primitives/Screen';
 import { Stack } from '../../src/components/primitives/Stack';
@@ -118,12 +117,12 @@ export default function DiscoverScreen() {
           <>
             <GameCard game={game} />
             <Row gap="md">
-              <View style={styles.flex}>
+              <Stack flex={1}>
                 <StyledButton label={t('discover.skip')} variant="secondary" onPress={skipGame} />
-              </View>
-              <View style={styles.flex}>
+              </Stack>
+              <Stack flex={1}>
                 <StyledButton label={t('discover.like')} onPress={likeCurrentGame} />
-              </View>
+              </Stack>
             </Row>
           </>
         )}
@@ -131,7 +130,3 @@ export default function DiscoverScreen() {
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  flex: { flex: 1 },
-});

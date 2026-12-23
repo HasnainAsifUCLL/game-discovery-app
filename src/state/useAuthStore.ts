@@ -10,7 +10,7 @@ import type { User } from '../types/User';
 import { useGameStore } from './useGameStore';
 
 interface AuthState {
-  user: User | null;
+  user: User | undefined;
   isAuthenticated: boolean;
   isLoading: boolean;
   isRestoring: boolean;
@@ -22,7 +22,7 @@ interface AuthState {
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
-  user: null,
+  user: undefined,
   isAuthenticated: false,
   isLoading: false,
   isRestoring: true,
@@ -53,7 +53,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   logout: async () => {
     await logoutService();
     useGameStore.setState({ likedGames: [] });
-    set({ user: null, isAuthenticated: false });
+    set({ user: undefined, isAuthenticated: false });
   },
   restore: async () => {
     const user = await restoreSession();
