@@ -28,7 +28,8 @@
       "expo-sqlite",
       "expo-font",
       "expo-asset",
-      "expo-notifications"
+      "expo-notifications",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true
