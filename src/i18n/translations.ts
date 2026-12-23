@@ -3,7 +3,7 @@ const en = {
   'tab.myGames': 'My Games',
   'tab.settings': 'Settings',
 
-  'login.title': 'Welcome back',
+  'login.title': 'Log in',
   'login.subtitle': 'Log in to find your next favourite game.',
   'login.button': 'Log in',
   'login.toRegister': 'Create an account',
@@ -92,7 +92,7 @@ const nl: Record<TranslationKey, string> = {
   'tab.myGames': 'Mijn games',
   'tab.settings': 'Instellingen',
 
-  'login.title': 'Welkom terug',
+  'login.title': 'Inloggen',
   'login.subtitle': 'Log in om je volgende favoriete game te vinden.',
   'login.button': 'Inloggen',
   'login.toRegister': 'Account aanmaken',
