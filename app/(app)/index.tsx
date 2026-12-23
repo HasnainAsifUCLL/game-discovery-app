@@ -25,7 +25,9 @@ export default function DiscoverScreen() {
   const [loadStatus, setLoadStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [reloadKey, setReloadKey] = useState<number>(0);
   const [notice, setNotice] = useState<string>('');
+  const [lastLikedId, setLastLikedId] = useState<Game['id'] | undefined>(undefined);
   const likeGame = useGameStore((state) => state.likeGame);
+  const unlikeGame = useGameStore((state) => state.unlikeGame);
   const likedGames = useGameStore((state) => state.likedGames);
 
   useEffect(() => {
@@ -56,6 +58,7 @@ export default function DiscoverScreen() {
 
   function skipGame() {
     setNotice('');
+    setLastLikedId(undefined);
     setIndex(index + 1);
   }
 
@@ -65,11 +68,22 @@ export default function DiscoverScreen() {
     }
     // The liked game leaves the list, so the same index now points to the next game.
     likeGame(game);
+    setLastLikedId(game.id);
     setNotice(t('discover.added', { title: game.title }));
+  }
+
+  function undoLike() {
+    if (lastLikedId === undefined) {
+      return;
+    }
+    unlikeGame(lastLikedId);
+    setLastLikedId(undefined);
+    setNotice('');
   }
 
   function startOver() {
     setNotice('');
+    setLastLikedId(undefined);
     setIndex(0);
   }
 
@@ -89,7 +103,14 @@ export default function DiscoverScreen() {
           label={t('discover.database', { status: t(`discover.status.${dbStatus}`) })}
           variant={dbStatus === 'online' ? 'success' : dbStatus === 'offline' ? 'error' : 'default'}
         />
-        {notice !== '' && <Badge label={notice} variant="success" />}
+        {notice !== '' && (
+          <Stack gap="sm">
+            <Badge label={notice} variant="success" announce />
+            {lastLikedId !== undefined && (
+              <StyledButton label={t('discover.undo')} variant="secondary" onPress={undoLike} testID="undo-button" />
+            )}
+          </Stack>
+        )}
 
         {loadStatus === 'loading' ? (
           <Spinner size="large" color={colors.purple} />

@@ -47,11 +47,14 @@ const en = {
   'discover.startOver': 'Start over',
   'discover.skip': 'Skip',
   'discover.like': 'Like',
+  'discover.undo': 'Undo',
+  'common.loading': 'Loading',
 
   'myGames.eyebrow': 'YOUR COLLECTION',
   'myGames.title': 'Games for every mood.',
   'myGames.emptyTitle': 'No games yet',
   'myGames.emptyDescription': 'Like a game on Discover to save it here.',
+  'myGames.remove': 'Remove',
 
   'game.hours': '{hours} hours',
   'game.pegi': 'PEGI {pegi}',
@@ -136,11 +139,14 @@ const nl: Record<TranslationKey, string> = {
   'discover.startOver': 'Opnieuw beginnen',
   'discover.skip': 'Overslaan',
   'discover.like': 'Leuk',
+  'discover.undo': 'Ongedaan maken',
+  'common.loading': 'Laden',
 
   'myGames.eyebrow': 'JOUW COLLECTIE',
   'myGames.title': 'Games voor elke stemming.',
   'myGames.emptyTitle': 'Nog geen games',
   'myGames.emptyDescription': 'Vind een game leuk op Ontdekken om hem hier te bewaren.',
+  'myGames.remove': 'Verwijderen',
 
   'game.hours': '{hours} uur',
   'game.pegi': 'PEGI {pegi}',
