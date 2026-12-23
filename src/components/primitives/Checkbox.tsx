@@ -1,4 +1,7 @@
+import { useMemo } from 'react';
 import { Pressable, View, StyleSheet } from 'react-native';
+import { useColors } from '../../hooks/useColors';
+import type { Colors } from '../../theme';
 import { Text } from './Text';
 
 interface CheckboxProps {
@@ -8,18 +11,36 @@ interface CheckboxProps {
 }
 
 export function Checkbox({ label, checked, onChange }: CheckboxProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   return (
-    <Pressable onPress={() => onChange(!checked)} style={styles.container}>
+    <Pressable
+      onPress={() => onChange(!checked)}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked }}
+      style={styles.container}
+    >
       <View style={[styles.box, checked && styles.boxChecked]}>
-        {checked && <Text size="sm">✓</Text>}
+        {checked && <Text size="sm" weight="bold" color={colors.surface}>✓</Text>}
       </View>
       <Text size="md">{label}</Text>
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flexDirection: 'row', alignItems: 'center' },
-  box: {},
-  boxChecked: {},
-});
+function createStyles(colors: Colors) {
+  return StyleSheet.create({
+    container: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 },
+    box: {
+      width: 24,
+      height: 24,
+      borderRadius: 6,
+      borderWidth: 2,
+      borderColor: colors.line,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    boxChecked: { backgroundColor: colors.purple, borderColor: colors.purple },
+  });
+}
