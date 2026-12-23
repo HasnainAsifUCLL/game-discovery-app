@@ -42,6 +42,16 @@ describe('Discover and My Games', () => {
     cy.tid('start-over-button').should('be.visible');
   });
 
+  it('TC-34: undo a like', () => {
+    cy.tid('like-button').click();
+    cy.contains('Added to My Games:').should('be.visible');
+    cy.tid('undo-button').click();
+    cy.contains('Added to My Games:').should('not.exist');
+    cy.tid('like-button').should('be.visible');
+    cy.tid('tab-my-games').click();
+    cy.contains('No games yet').should('be.visible');
+  });
+
   it('TC-14: My Games is empty at first', () => {
     cy.tid('tab-my-games').click();
     cy.contains('No games yet').should('be.visible');
@@ -52,5 +62,12 @@ describe('Discover and My Games', () => {
     cy.tid('tab-my-games').click();
     cy.contains('No games yet').should('not.exist');
     cy.contains('PEGI').should('be.visible');
+  });
+
+  it('TC-35: remove a game from My Games', () => {
+    cy.tid('like-button').click();
+    cy.tid('tab-my-games').click();
+    cy.contains('button', 'Remove').click();
+    cy.contains('No games yet').should('be.visible');
   });
 });

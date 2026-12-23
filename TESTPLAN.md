@@ -182,6 +182,28 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The liked game is shown as a card.
 
+### TC-34: Undo a Like
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. On Discover press "Like".
+2. Press "Undo" next to the message.
+
+**Expected result:** The message disappears and the same game is shown again on Discover. It is not in My Games.
+
+### TC-35: Remove a game from My Games
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Like a game on Discover.
+2. Open the My Games tab and press "Remove" under the game.
+
+**Expected result:** The game disappears from My Games and the empty state "No games yet" is shown. The game is shown on Discover again.
+
 ---
 
 ## 4. Settings and profile
