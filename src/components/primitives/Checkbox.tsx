@@ -8,9 +8,10 @@ interface CheckboxProps {
   label: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
+  testID?: string;
 }
 
-export function Checkbox({ label, checked, onChange }: CheckboxProps) {
+export function Checkbox({ label, checked, onChange, testID }: CheckboxProps) {
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);
 
@@ -20,6 +21,7 @@ export function Checkbox({ label, checked, onChange }: CheckboxProps) {
       accessibilityRole="checkbox"
       accessibilityState={{ checked }}
       style={styles.container}
+      testID={testID}
     >
       <View style={[styles.box, checked && styles.boxChecked]}>
         {checked && <Text size="sm" weight="bold" color={colors.surface}>✓</Text>}

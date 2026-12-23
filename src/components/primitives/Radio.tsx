@@ -9,9 +9,10 @@ interface RadioProps {
   value: string;
   selected: boolean;
   onSelect: (value: string) => void;
+  testID?: string;
 }
 
-export function Radio({ label, value, selected, onSelect }: RadioProps) {
+export function Radio({ label, value, selected, onSelect, testID }: RadioProps) {
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);
 
@@ -21,6 +22,7 @@ export function Radio({ label, value, selected, onSelect }: RadioProps) {
       accessibilityRole="radio"
       accessibilityState={{ selected }}
       style={styles.container}
+      testID={testID}
     >
       <View style={[styles.circle, selected && styles.circleSelected]}>
         {selected && <View style={styles.dot} />}

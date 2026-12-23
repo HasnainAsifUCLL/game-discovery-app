@@ -155,6 +155,7 @@ export default function SettingsScreen() {
                 key={option.value}
                 label={t(option.label)}
                 value={option.value}
+                testID={`theme-${option.value}`}
                 selected={themeMode === option.value}
                 onSelect={(value) => {
                   if (isThemeMode(value)) {
@@ -175,6 +176,7 @@ export default function SettingsScreen() {
                 key={option.value}
                 label={t(option.label)}
                 value={option.value}
+                testID={`language-${option.value}`}
                 selected={language === option.value}
                 onSelect={(value) => {
                   if (isLanguageChoice(value)) {
@@ -195,6 +197,7 @@ export default function SettingsScreen() {
                 <Checkbox
                   label={t('settings.dailyReminder')}
                   checked={remindersEnabled}
+                  testID="daily-reminder-checkbox"
                   onChange={(checked) => void handleReminderChange(checked)}
                 />
                 <StyledButton

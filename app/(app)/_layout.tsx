@@ -27,6 +27,7 @@ export default function AppLayout() {
         name="index"
         options={{
           title: t('tab.discover'),
+          tabBarButtonTestID: 'tab-discover',
           tabBarIcon: ({ color, size }) => <Icon name="compass" color={color} size={size} />,
         }}
       />
@@ -34,6 +35,7 @@ export default function AppLayout() {
         name="my-games"
         options={{
           title: t('tab.myGames'),
+          tabBarButtonTestID: 'tab-my-games',
           tabBarIcon: ({ color, size }) => <Icon name="gamepad" color={color} size={size} />,
         }}
       />
@@ -41,6 +43,7 @@ export default function AppLayout() {
         name="settings"
         options={{
           title: t('tab.settings'),
+          tabBarButtonTestID: 'tab-settings',
           tabBarIcon: ({ color, size }) => <Icon name="sliders" color={color} size={size} />,
         }}
       />

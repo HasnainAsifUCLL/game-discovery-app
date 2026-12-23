@@ -97,7 +97,13 @@ export default function DiscoverScreen() {
           <EmptyState
             title={t('discover.errorTitle')}
             description={t('discover.errorDescription')}
-            action={<StyledButton label={t('discover.tryAgain')} onPress={() => setReloadKey(reloadKey + 1)} />}
+            action={
+              <StyledButton
+                label={t('discover.tryAgain')}
+                onPress={() => setReloadKey(reloadKey + 1)}
+                testID="try-again-button"
+              />
+            }
           />
         ) : game === undefined ? (
           <EmptyState
@@ -109,7 +115,12 @@ export default function DiscoverScreen() {
             }
             action={
               available.length > 0 ? (
-                <StyledButton label={t('discover.startOver')} variant="secondary" onPress={startOver} />
+                <StyledButton
+                  label={t('discover.startOver')}
+                  variant="secondary"
+                  onPress={startOver}
+                  testID="start-over-button"
+                />
               ) : undefined
             }
           />
@@ -118,10 +129,10 @@ export default function DiscoverScreen() {
             <GameCard game={game} />
             <Row gap="md">
               <Stack flex={1}>
-                <StyledButton label={t('discover.skip')} variant="secondary" onPress={skipGame} />
+                <StyledButton label={t('discover.skip')} variant="secondary" onPress={skipGame} testID="skip-button" />
               </Stack>
               <Stack flex={1}>
-                <StyledButton label={t('discover.like')} onPress={likeCurrentGame} />
+                <StyledButton label={t('discover.like')} onPress={likeCurrentGame} testID="like-button" />
               </Stack>
             </Row>
           </>
