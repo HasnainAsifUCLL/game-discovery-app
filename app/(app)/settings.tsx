@@ -5,12 +5,20 @@ import { useSettingsStore } from '../../src/state/useSettingsStore';
 import type { LanguageChoice, ThemeMode } from '../../src/state/useSettingsStore';
 import type { TranslationKey } from '../../src/i18n/translations';
 import { Card } from '../../src/components/primitives/Card';
+import { Checkbox } from '../../src/components/primitives/Checkbox';
 import { InputField } from '../../src/components/primitives/InputField';
 import { Radio } from '../../src/components/primitives/Radio';
 import { Screen } from '../../src/components/primitives/Screen';
 import { Stack } from '../../src/components/primitives/Stack';
 import { Text } from '../../src/components/primitives/Text';
 import { StyledButton } from '../../src/components/StyledButton';
+import {
+  disableDailyReminder,
+  enableDailyReminder,
+  isNotificationsSupported,
+  openPhoneSettings,
+  sendTestNotification,
+} from '../../src/services/notificationService';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from '../../src/hooks/useTranslation';
 
@@ -44,11 +52,15 @@ export default function SettingsScreen() {
   const language = useSettingsStore((state) => state.language);
   const setThemeMode = useSettingsStore((state) => state.setThemeMode);
   const setLanguage = useSettingsStore((state) => state.setLanguage);
+  const remindersEnabled = useSettingsStore((state) => state.remindersEnabled);
+  const setRemindersEnabled = useSettingsStore((state) => state.setRemindersEnabled);
   const resetSettings = useSettingsStore((state) => state.reset);
   const [name, setName] = useState(user?.name ?? '');
   const [nameError, setNameError] = useState<string | undefined>(undefined);
   const [message, setMessage] = useState('');
   const [isSaving, setIsSaving] = useState(false);
+  const [notificationMessage, setNotificationMessage] = useState('');
+  const [permissionDenied, setPermissionDenied] = useState(false);
 
   const handleSave = async () => {
     setMessage('');
@@ -66,6 +78,41 @@ export default function SettingsScreen() {
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const handleReminderChange = async (checked: boolean) => {
+    setNotificationMessage('');
+    setPermissionDenied(false);
+    if (!checked) {
+      await disableDailyReminder();
+      setRemindersEnabled(false);
+      return;
+    }
+    const result = await enableDailyReminder(t('notification.title'), t('notification.body'));
+    if (result === 'denied') {
+      setPermissionDenied(true);
+      setRemindersEnabled(false);
+      return;
+    }
+    setRemindersEnabled(true);
+  };
+
+  const handleTestNotification = async () => {
+    setNotificationMessage('');
+    setPermissionDenied(false);
+    const result = await sendTestNotification(t('notification.title'), t('notification.body'));
+    if (result === 'denied') {
+      setPermissionDenied(true);
+      return;
+    }
+    setNotificationMessage(t('settings.testSent'));
+  };
+
+  const handleReset = () => {
+    void disableDailyReminder();
+    resetSettings();
+    setNotificationMessage('');
+    setPermissionDenied(false);
   };
 
   return (
@@ -139,10 +186,45 @@ export default function SettingsScreen() {
           </Stack>
         </Card>
 
+        <Card>
+          <Stack gap="sm">
+            <Text weight="bold">{t('settings.notifications')}</Text>
+            <Text size="sm" color={colors.muted}>{t('settings.notificationsHint')}</Text>
+            {isNotificationsSupported ? (
+              <>
+                <Checkbox
+                  label={t('settings.dailyReminder')}
+                  checked={remindersEnabled}
+                  onChange={(checked) => void handleReminderChange(checked)}
+                />
+                <StyledButton
+                  label={t('settings.testNotification')}
+                  variant="secondary"
+                  onPress={() => void handleTestNotification()}
+                  testID="test-notification-button"
+                />
+                {notificationMessage !== '' && <Text color={colors.purple}>{notificationMessage}</Text>}
+                {permissionDenied && (
+                  <>
+                    <Text color="red">{t('settings.notificationsDenied')}</Text>
+                    <StyledButton
+                      label={t('settings.openPhoneSettings')}
+                      variant="secondary"
+                      onPress={() => void openPhoneSettings()}
+                    />
+                  </>
+                )}
+              </>
+            ) : (
+              <Text size="sm">{t('settings.notificationsWebOnly')}</Text>
+            )}
+          </Stack>
+        </Card>
+
         <StyledButton
           label={t('settings.reset')}
           variant="secondary"
-          onPress={resetSettings}
+          onPress={handleReset}
           testID="reset-settings-button"
         />
         <StyledButton
