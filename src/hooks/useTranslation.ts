@@ -25,7 +25,6 @@ export function useTranslation() {
     return text;
   };
 
-  // Services throw an Error whose message is a translation key.
   const tError = (error: unknown): string =>
     error instanceof Error && isTranslationKey(error.message) ? t(error.message) : t('error.generic');
 

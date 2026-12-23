@@ -8,8 +8,10 @@ export type LanguageChoice = 'system' | 'en' | 'nl';
 interface SettingsState {
   themeMode: ThemeMode;
   language: LanguageChoice;
+  remindersEnabled: boolean;
   setThemeMode: (themeMode: ThemeMode) => void;
   setLanguage: (language: LanguageChoice) => void;
+  setRemindersEnabled: (remindersEnabled: boolean) => void;
   reset: () => void;
 }
 
@@ -21,14 +23,20 @@ export const useSettingsStore = create<SettingsState>()(
     (set) => ({
       themeMode: defaultThemeMode,
       language: defaultLanguage,
+      remindersEnabled: false,
       setThemeMode: (themeMode) => set({ themeMode }),
       setLanguage: (language) => set({ language }),
-      reset: () => set({ themeMode: defaultThemeMode, language: defaultLanguage }),
+      setRemindersEnabled: (remindersEnabled) => set({ remindersEnabled }),
+      reset: () => set({ themeMode: defaultThemeMode, language: defaultLanguage, remindersEnabled: false }),
     }),
     {
       name: 'game-discovery-settings',
       storage: createJSONStorage(() => settingsStorage),
-      partialize: (state) => ({ themeMode: state.themeMode, language: state.language }),
+      partialize: (state) => ({
+        themeMode: state.themeMode,
+        language: state.language,
+        remindersEnabled: state.remindersEnabled,
+      }),
     },
   ),
 );
