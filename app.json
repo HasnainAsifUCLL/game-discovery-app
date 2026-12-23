@@ -30,6 +30,15 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "d161e3af-faae-4dbb-8b5e-f7893fe783a1"
+      }
+    },
+    "owner": "hasnainasif"
   }
 }
