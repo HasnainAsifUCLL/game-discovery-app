@@ -4,6 +4,7 @@
     "slug": "game-discovery",
     "version": "1.0.0",
     "orientation": "portrait",
+    "icon": "./public/icons/icon-512.png",
     "scheme": "ucllstarter",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -13,8 +14,8 @@
     "android": {
       "package": "be.ucll.gamediscovery",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./public/icons/icon-512.png",
+        "backgroundColor": "#111827"
       }
     },
     "web": {
