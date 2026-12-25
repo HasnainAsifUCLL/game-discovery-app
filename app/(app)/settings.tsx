@@ -209,7 +209,7 @@ export default function SettingsScreen() {
                 {notificationMessage !== '' && <Text color={colors.purple}>{notificationMessage}</Text>}
                 {permissionDenied && (
                   <>
-                    <Text color="red">{t('settings.notificationsDenied')}</Text>
+                    <Text color={colors.error}>{t('settings.notificationsDenied')}</Text>
                     <StyledButton
                       label={t('settings.openPhoneSettings')}
                       variant="secondary"

@@ -44,7 +44,7 @@ export function InputField({
         testID={testID}
         autoCapitalize="none"
       />
-      {error !== undefined && <Text size="sm" color="red">{error}</Text>}
+      {error !== undefined && <Text size="sm" color={colors.error}>{error}</Text>}
     </View>
   );
 }
@@ -62,6 +62,6 @@ function createStyles(colors: Colors) {
     color: colors.ink,
     fontSize: 16,
   },
-  inputError: { borderColor: 'red' },
+  inputError: { borderColor: colors.error },
   });
 }

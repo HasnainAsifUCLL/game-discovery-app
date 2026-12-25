@@ -19,6 +19,7 @@ export default function LoginScreen() {
   const [formError, setFormError] = useState('');
   const { login, isLoading } = useAuthStore();
 
+  /** Validates the form, then logs in. Shows field messages or a translated error, and opens Discover on success (Story_001). */
   const handleLogin = async () => {
     const nextEmailError = email.includes('@') ? undefined : t('validation.email');
     const nextPasswordError = password === '' ? t('validation.passwordRequired') : undefined;
@@ -60,7 +61,7 @@ export default function LoginScreen() {
           error={passwordError}
           testID="password-input"
         />
-        {formError !== '' && <Text color="red">{formError}</Text>}
+        {formError !== '' && <Text color={colors.error}>{formError}</Text>}
         <StyledButton label={t('login.button')} onPress={handleLogin} isLoading={isLoading} testID="login-button" />
         <StyledButton
           label={t('login.toRegister')}

@@ -10,6 +10,7 @@ export interface Colors {
   line: string;
   pegi: string;
   errorSoft: string;
+  error: string;
 }
 
 export const lightColors: Colors = {
@@ -24,6 +25,7 @@ export const lightColors: Colors = {
   line: '#e8e5ee',
   pegi: '#f7f0d9',
   errorSoft: '#fee2e2',
+  error: '#b91c1c',
 };
 
 export const darkColors: Colors = {
@@ -38,4 +40,5 @@ export const darkColors: Colors = {
   line: '#34304a',
   pegi: '#3a3420',
   errorSoft: '#4a2024',
+  error: '#f87171',
 };

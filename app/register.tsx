@@ -21,6 +21,7 @@ export default function RegisterScreen() {
   const [formError, setFormError] = useState('');
   const { register, isLoading } = useAuthStore();
 
+  /** Validates the form, then creates the account. Shows field messages or a translated error, and opens Discover on success (Story_002). */
   const handleRegister = async () => {
     const nextNameError = name.trim() === '' ? t('validation.name') : undefined;
     const nextEmailError = email.includes('@') ? undefined : t('validation.email');
@@ -72,7 +73,7 @@ export default function RegisterScreen() {
           error={passwordError}
           testID="password-input"
         />
-        {formError !== '' && <Text color="red">{formError}</Text>}
+        {formError !== '' && <Text color={colors.error}>{formError}</Text>}
         <StyledButton label={t('register.button')} onPress={handleRegister} isLoading={isLoading} testID="register-button" />
         <StyledButton
           label={t('register.toLogin')}
