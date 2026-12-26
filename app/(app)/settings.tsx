@@ -193,7 +193,7 @@ export default function SettingsScreen() {
               error={nameError}
               testID="settings-name-input"
             />
-            {message !== '' && <Text color={colors.purple}>{message}</Text>}
+            {message !== '' && <Text color={colors.purple} liveRegion="polite">{message}</Text>}
             <StyledButton label={t('settings.saveName')} onPress={handleSave} isLoading={isSaving} testID="save-name-button" />
           </Stack>
         </Card>
@@ -258,10 +258,10 @@ export default function SettingsScreen() {
                   onPress={() => void handleTestNotification()}
                   testID="test-notification-button"
                 />
-                {notificationMessage !== '' && <Text color={colors.purple}>{notificationMessage}</Text>}
+                {notificationMessage !== '' && <Text color={colors.purple} liveRegion="polite">{notificationMessage}</Text>}
                 {permissionDenied && (
                   <>
-                    <Text color={colors.error}>{t('settings.notificationsDenied')}</Text>
+                    <Text color={colors.error} liveRegion="polite">{t('settings.notificationsDenied')}</Text>
                     <StyledButton
                       label={t('settings.openPhoneSettings')}
                       variant="secondary"
