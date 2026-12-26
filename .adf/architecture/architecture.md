@@ -1,6 +1,6 @@
 # Architecture: Game Discovery
 
-> Written by the architecture agent for work item `login-and-account`. It describes the baseline of the whole app, because the other work items build on the same structure. Later work items extend this file.
+> Written by the architecture agent for work item `login-and-account`. It describes the baseline of the whole app, because the other work items build on the same structure. Section 12 was added for work item `settings-and-notifications`. Later work items extend this file.
 > Inputs: `.adf/project-context.md` and `.adf/work-items/login-and-account/analysis.md`.
 > The app already exists, so this document records the structure that is there and the rules it follows. Nothing here changes the code.
 
@@ -71,10 +71,14 @@ Impacted files for this work item: `app/login.tsx`, `app/register.tsx`, `app/_la
 | R-001 | The libraries force `null` in a few places (Supabase, SecureStore, zustand types), which the starter rules forbid. | Small, accepted. Keep it limited to those places. |
 | R-002 | A failed logout is not caught, so the user sees no message (analysis AF-AUTH-009). | Gap to fix in a story. |
 | R-003 | The email check only looks for `@` (analysis DEC-002). | Gap to fix in a story. |
-| R-004 | The daily reminder text is fixed in the language at the time it is scheduled, and scheduling again cancels all scheduled notifications. | For work item `settings-and-notifications`. |
-| R-005 | `remindersEnabled` can differ from the permission in the operating system. | For work item `settings-and-notifications`. |
+| R-004 | The daily reminder text is fixed in the language at the time it is scheduled. | Decided: plan the reminder again when the language changes (settings analysis DEC-001). |
+| R-005 | `remindersEnabled` can differ from the permission in the operating system. | Decided: check the permission when the Settings screen opens (settings analysis DEC-002). |
 | R-006 | Liked games are only kept in memory. | Known limitation, planned as an extra. |
-| TQ-001 | Behaviour of a restart without connection while a session is stored (analysis OQ-001). | To be tried on the phone. |
+| TQ-001 | Behaviour of a restart without connection while a session is stored (login-and-account analysis OQ-001). | To be tried on the phone. |
+| R-007 | Switching the reminder on or off cancels all planned notifications, also a pending test notification (settings analysis DEC-005). | To fix: the reminder gets a fixed identifier. |
+| R-008 | `app/(app)/settings.tsx` is long (about 250 lines) and holds profile, appearance, language, reminders and logout. | Split into smaller components if time allows. |
+| TQ-002 | Does the app follow a change of the dark mode or language of the phone while it is open (settings analysis OQ-001)? | To be tried on the phone. |
+| TQ-003 | Does the daily reminder survive a restart of the phone (settings analysis OQ-002)? | To be tried on the phone. |
 
 ## 9. Decisions
 
@@ -85,6 +89,7 @@ Impacted files for this work item: `app/login.tsx`, `app/register.tsx`, `app/_la
 | ADR003 | zustand for state |
 | ADR004 | Session storage per platform |
 | ADR005 | Settings persisted with zustand persist, platform specific files |
+| ADR006 | Local notifications with expo-notifications |
 
 ## 10. Diagrams
 
@@ -99,3 +104,37 @@ Impacted files for this work item: `app/login.tsx`, `app/register.tsx`, `app/_la
 | CAP-005, BR-AUTH-009 | section 5 |
 | NFR-SEC-002 | section 6 and 7 |
 | NFR-LOC-001, NFR-USE-001 | section 3 (texts, theme) |
+| settings analysis: CAP-001 | section 12.1, section 3 |
+| settings analysis: CAP-002 to CAP-004, DEC-004 | section 12.2, ADR005 |
+| settings analysis: CAP-005 to CAP-007, DEC-001, DEC-002, DEC-005, INT-SET-001 | section 12.3, ADR006 |
+| settings analysis: CAP-008 | section 12.2 |
+
+## 12. Settings and notifications (work item `settings-and-notifications`)
+
+Inputs: `.adf/work-items/settings-and-notifications/analysis.md`. The structure of section 3 and 4 does not change. This section records how the Settings screen works and what the decisions of the analysis change.
+
+### 12.1 Profile name
+
+- `app/(app)/settings.tsx` shows the email address and the name and calls `updateName` in `useAuthStore`, which calls `updateName` in `src/services/authService.ts` (Supabase Auth user data). After saving, the session is read again so the screen shows the stored name.
+- Decision DEC-003 (maximum 50 characters): the check is one shared function in `src/utils/validation.ts`, used by the register screen and the Settings screen, so the rule cannot differ. It needs a new text in `translations.ts` in English and Dutch.
+
+### 12.2 Appearance, language and reset (settings takeover)
+
+- `useSettingsStore` holds `themeMode`, `language` and `remindersEnabled`. It is persisted per device under the key `game-discovery-settings` (ADR005, DEC-004). `reset()` restores the defaults and does not touch the name.
+- Appearance: `useIsDark()` in `src/hooks/useColors.ts` uses the choice, and for `system` it uses `useColorScheme()` of React Native, the dark mode of the phone. Colours come from `src/theme.ts`.
+- Language: `useLanguage()` in `src/hooks/useTranslation.ts` uses the choice. For `system` it reads the locale of the phone (`Intl`), takes Dutch when it starts with `nl` and English otherwise. The locale is read when a screen renders, so the app follows the phone only when it renders again (see TQ-002).
+- Reset: the Settings screen cancels the reminder and then calls `reset()`.
+
+### 12.3 Notifications
+
+- `src/services/notificationService.native.ts` (phone) and `src/services/notificationService.ts` (web, a stub with `isNotificationsSupported = false`) have the same functions: `enableDailyReminder`, `disableDailyReminder`, `sendTestNotification`, `openPhoneSettings`.
+- The phone version uses expo-notifications (ADR006): an Android channel `daily-reminder`, a handler that shows the notification while the app is open, permission asked at the moment of use, a daily trigger at 18:00 and a test trigger after 5 seconds.
+- Changes that follow from the decisions of the analysis:
+  - DEC-005: the reminder is planned with a fixed identifier and cancelled by that identifier, so other notifications stay.
+  - DEC-001: when the language changes while the reminder is on, the Settings screen (or the store) calls `enableDailyReminder` again with the texts of the new language.
+  - DEC-002: a new function `isNotificationPermissionGranted()` in the service, called when the Settings screen opens. If it returns false and the reminder is on, the reminder is switched off and the "blocked" message is shown. The web version returns false.
+- Interfaces stay inside the service layer. The screen never calls expo-notifications directly (rule: no API calls in components).
+
+### 12.4 Impacted files
+
+`app/(app)/settings.tsx`, `app/register.tsx`, `src/state/useSettingsStore.ts`, `src/services/notificationService.native.ts`, `src/services/notificationService.ts`, `src/utils/validation.ts`, `src/i18n/translations.ts`, and for tests `cypress/e2e/settings.cy.ts` and `TESTPLAN.md`.
