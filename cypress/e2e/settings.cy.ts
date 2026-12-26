@@ -43,6 +43,18 @@ describe('Settings and profile', () => {
     cy.tid('save-name-button').click();
     cy.contains('Saved.').scrollIntoView().should('be.visible');
   });
+
+  it('TC-54: tells the user when saving the name fails and keeps the old name', () => {
+    cy.registerUser('Cypress Tester');
+    cy.tid('tab-settings').click();
+    cy.intercept('PUT', '**/auth/v1/user*', { statusCode: 500, body: { message: 'server error' } });
+    cy.tid('settings-name-input').clear().type('Other Name');
+    cy.tid('save-name-button').click();
+    cy.contains('No connection. Check your internet and try again.').scrollIntoView().should('be.visible');
+    cy.contains('Saved.').should('not.exist');
+    cy.reload();
+    cy.tid('settings-name-input').should('have.value', 'Cypress Tester');
+  });
 });
 
 describe('Settings takeover: dark mode and language', () => {
@@ -70,6 +82,14 @@ describe('Settings takeover: dark mode and language', () => {
     cy.contains('Weergave').scrollIntoView().should('be.visible');
     cy.tid('tab-settings').should('contain.text', 'Instellingen');
     cy.tid('tab-my-games').should('contain.text', 'Mijn games');
+  });
+
+  it('TC-55: shows every tab in Dutch', () => {
+    cy.tid('language-nl').click();
+    cy.tid('tab-discover').should('contain.text', 'Ontdekken').click();
+    cy.tid('tab-my-games').should('contain.text', 'Mijn games').click();
+    cy.tid('tab-settings').should('contain.text', 'Instellingen').click();
+    cy.contains('Weergave').scrollIntoView().should('be.visible');
   });
 
   it('TC-23: remembers Dutch after a refresh', () => {

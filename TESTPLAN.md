@@ -408,6 +408,17 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The 51 characters give the message "Use at most 50 characters." and nothing is saved. The 50 characters are saved ("Saved.").
 
+### TC-54: Saving the name fails
+
+**Where:** Both · **Cypress:** Yes (the request is made to fail)
+
+**Steps**
+
+1. In Settings change the name and press "Save name" while saving fails (in Cypress the request answers with error 500; on the phone use airplane mode).
+2. Refresh or restart the app.
+
+**Expected result:** A message is shown under the name field (with a server error the app shows "No connection. Check your internet and try again.") and "Saved." does not appear. After the refresh the old name is still shown.
+
 ---
 
 ## 5. Settings takeover: dark mode and language
@@ -455,6 +466,17 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 1. Under "Language" choose "Nederlands".
 
 **Expected result:** The tabs, titles, buttons and messages are in Dutch.
+
+### TC-55: Every tab in Dutch
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. In Settings choose "Nederlands".
+2. Open the tabs Ontdekken, Mijn games and Instellingen one by one.
+
+**Expected result:** The tab names are "Ontdekken", "Mijn games" and "Instellingen". The tab names stay in Dutch on every screen.
 
 ### TC-23: Dutch is remembered
 
