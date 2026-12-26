@@ -100,6 +100,61 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** You are still logged in and the Discover screen opens.
 
+### TC-36: Invalid email address on the login screen
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. On the login screen enter a password.
+2. Enter these email addresses one by one and press "Log in": `a@b`, `name@@c.be`, `@c.be`, `name@domain`. An address with a space is also refused, but the email field of the browser does not accept a typed space, so try that one on the phone.
+
+**Expected result:** For each of them the message "Enter a valid email address." is shown and nothing is sent. An address like `name@domain.be` does not give this message.
+
+### TC-37: Invalid email address on the register screen
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. On the register screen enter a name and a password.
+2. Enter the email address `a@b` and press "Create account".
+
+**Expected result:** The message "Enter a valid email address." is shown. No account is created.
+
+### TC-38: Logging out fails
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Log in and open Settings.
+2. Make logging out fail (in Cypress the logout request is answered with an error; on the phone use flight mode).
+3. Press "Log out".
+
+**Expected result:** The message "Logging out failed. Try again." is shown and you stay logged in.
+
+### TC-39: Session expired message
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Log in, then make the stored session unusable (in Cypress the marker "was logged in" is set while no session exists).
+2. Open the app.
+
+**Expected result:** The login screen opens with the message "Your session has expired. Please log in again.".
+
+### TC-40: No expiry message for a new visitor
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Open the app without ever having logged in.
+
+**Expected result:** The login screen opens and no expiry message is shown.
+
 ---
 
 ## 2. Discover

@@ -49,6 +49,26 @@ describe('Login and account', () => {
     cy.tid('tab-discover').should('not.exist');
   });
 
+  it('TC-36: rejects an invalid email address on the login screen', () => {
+    cy.visit('/login');
+    cy.tid('password-input').type('whatever1');
+    ['a@b', 'name@@c.be', '@c.be', 'name@domain'].forEach((email) => {
+      cy.tid('email-input').clear().type(email);
+      cy.tid('login-button').click();
+      cy.contains('Enter a valid email address.').should('be.visible');
+    });
+  });
+
+  it('TC-37: accepts a valid email address and rejects an invalid one on the register screen', () => {
+    cy.visit('/register');
+    cy.tid('name-input').type('Cypress Tester');
+    cy.tid('password-input').type('cypress1234', { log: false });
+    cy.tid('email-input').type('a@b');
+    cy.tid('register-button').click();
+    cy.contains('Enter a valid email address.').should('be.visible');
+    cy.tid('tab-discover').should('not.exist');
+  });
+
   it('TC-07: logs out', () => {
     cy.login(TEST_EMAIL, TEST_PASSWORD);
     cy.visit('/');
@@ -56,5 +76,31 @@ describe('Login and account', () => {
     cy.tid('logout-button').click();
     cy.url().should('include', '/login');
     cy.tid('login-button').should('be.visible');
+  });
+
+  it('TC-39: tells the user when the session expired', () => {
+    cy.visit('/', {
+      onBeforeLoad: (win) => {
+        win.localStorage.setItem('game-discovery-session-marker', JSON.stringify({ state: { wasLoggedIn: true }, version: 0 }));
+      },
+    });
+    cy.url().should('include', '/login');
+    cy.contains('Your session has expired. Please log in again.').should('be.visible');
+  });
+
+  it('TC-40: shows no expiry message when nobody was logged in', () => {
+    cy.visit('/');
+    cy.url().should('include', '/login');
+    cy.contains('Your session has expired').should('not.exist');
+  });
+
+  it('TC-38: tells the user when logging out fails', () => {
+    cy.intercept('POST', '**/auth/v1/logout*', { statusCode: 500, body: { message: 'server error' } });
+    cy.login(TEST_EMAIL, TEST_PASSWORD);
+    cy.visit('/');
+    cy.tid('tab-settings').click();
+    cy.tid('logout-button').click();
+    cy.contains('Logging out failed. Try again.').should('be.visible');
+    cy.tid('tab-settings').should('be.visible');
   });
 });

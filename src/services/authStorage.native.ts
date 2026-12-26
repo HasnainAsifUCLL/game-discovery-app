@@ -3,6 +3,7 @@ import type { SupportedStorage } from '@supabase/supabase-js';
 
 const CHUNK_SIZE = 1800;
 
+/** Removes all stored chunks of one value from the secure storage (Story_003, Story_004). */
 async function removeChunks(key: string): Promise<void> {
   const countText = await SecureStore.getItemAsync(`${key}.count`);
   const count = countText === null ? 0 : Number(countText);
@@ -12,6 +13,7 @@ async function removeChunks(key: string): Promise<void> {
   await SecureStore.deleteItemAsync(`${key}.count`);
 }
 
+/** Stores the session in the secure storage of the phone, in chunks because one value has a size limit (Story_003). */
 export const authStorage: SupportedStorage = {
   getItem: async (key) => {
     const countText = await SecureStore.getItemAsync(`${key}.count`);

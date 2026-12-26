@@ -8,6 +8,7 @@ import { Text } from '../src/components/primitives/Text';
 import { StyledButton } from '../src/components/StyledButton';
 import { useColors } from '../src/hooks/useColors';
 import { useTranslation } from '../src/hooks/useTranslation';
+import { isValidEmail } from '../src/utils/validation';
 
 export default function RegisterScreen() {
   const colors = useColors();
@@ -21,10 +22,10 @@ export default function RegisterScreen() {
   const [formError, setFormError] = useState('');
   const { register, isLoading } = useAuthStore();
 
-  /** Validates the form, then creates the account. Shows field messages or a translated error, and opens Discover on success (Story_002). */
+  /** Validates the form, then creates the account. Shows field messages or a translated error, and opens Discover on success (Story_001, Story_006). */
   const handleRegister = async () => {
     const nextNameError = name.trim() === '' ? t('validation.name') : undefined;
-    const nextEmailError = email.includes('@') ? undefined : t('validation.email');
+    const nextEmailError = isValidEmail(email.trim()) ? undefined : t('validation.email');
     const nextPasswordError = password.length < 6 ? t('validation.passwordShort') : undefined;
     setNameError(nextNameError);
     setEmailError(nextEmailError);
@@ -73,7 +74,7 @@ export default function RegisterScreen() {
           error={passwordError}
           testID="password-input"
         />
-        {formError !== '' && <Text color={colors.error}>{formError}</Text>}
+        {formError !== '' && <Text color={colors.error} liveRegion="polite">{formError}</Text>}
         <StyledButton label={t('register.button')} onPress={handleRegister} isLoading={isLoading} testID="register-button" />
         <StyledButton
           label={t('register.toLogin')}

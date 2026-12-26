@@ -7,6 +7,7 @@ import { Stack } from '../src/components/primitives/Stack';
 import { useAuthStore } from '../src/state/useAuthStore';
 import { useColors, useIsDark } from '../src/hooks/useColors';
 
+/** Restores the session when the app starts and shows a loading indicator meanwhile (Story_003). */
 export default function RootLayout() {
   const colors = useColors();
   const isDark = useIsDark();

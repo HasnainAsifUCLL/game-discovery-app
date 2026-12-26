@@ -4,6 +4,7 @@ import { useAuthStore } from '../../src/state/useAuthStore';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from '../../src/hooks/useTranslation';
 
+/** Shows the three tabs to a logged in user and sends everybody else to the login screen (Story_005). */
 export default function AppLayout() {
   const colors = useColors();
   const { t } = useTranslation();

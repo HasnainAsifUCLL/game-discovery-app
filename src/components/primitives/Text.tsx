@@ -8,6 +8,7 @@ interface TextProps {
   color?: string;
   align?: 'left' | 'center' | 'right';
   numberOfLines?: number;
+  liveRegion?: 'polite' | 'assertive';
 }
 
 export function Text({
@@ -17,6 +18,7 @@ export function Text({
   color,
   align = 'left',
   numberOfLines,
+  liveRegion,
 }: TextProps) {
   const colors = useColors();
   return (
@@ -30,6 +32,7 @@ export function Text({
         color !== undefined && { color },
       ]}
       numberOfLines={numberOfLines}
+      accessibilityLiveRegion={liveRegion}
     >
       {children}
     </RNText>

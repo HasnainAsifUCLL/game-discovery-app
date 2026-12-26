@@ -103,7 +103,7 @@ Source requirements: requirements 3, 5, 7 and 8.
   2. Given an email address without text before the `@`, without a domain, without a dot in the domain, or with a space, when I confirm, then the email field shows a message and nothing is sent.
   3. The same rule applies on the login and the register screen.
   4. The message appears in English or Dutch.
-- **Test scenarios:** `a@b` is rejected, `a b@c.be` is rejected, `@c.be` is rejected, `name@domain.be` is accepted (all new, Cypress).
+- **Test scenarios:** `a@b` is rejected, `name@@c.be` is rejected, `@c.be` is rejected, `name@domain.be` is accepted (all new, Cypress); an address with a space is rejected (manual on the phone, because the browser field does not accept a typed space).
 - **Regression suite:** Yes.
 - **Requirement:** requirement 3. Analysis: DEC-002, BR-AUTH-002, BR-AUTH-006, AF-AUTH-001, AF-AUTH-004.
 - **Out of scope:** checking whether the mailbox exists.

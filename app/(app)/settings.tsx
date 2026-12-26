@@ -61,6 +61,7 @@ export default function SettingsScreen() {
   const [isSaving, setIsSaving] = useState(false);
   const [notificationMessage, setNotificationMessage] = useState('');
   const [permissionDenied, setPermissionDenied] = useState(false);
+  const [logoutFailed, setLogoutFailed] = useState(false);
 
   const handleSave = async () => {
     setMessage('');
@@ -77,6 +78,16 @@ export default function SettingsScreen() {
       setNameError(tError(error));
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  /** Logs the user out. When it fails the user stays logged in and sees a message (Story_004, Story_007). */
+  const handleLogout = async () => {
+    setLogoutFailed(false);
+    try {
+      await logout();
+    } catch {
+      setLogoutFailed(true);
     }
   };
 
@@ -230,10 +241,11 @@ export default function SettingsScreen() {
           onPress={handleReset}
           testID="reset-settings-button"
         />
+        {logoutFailed && <Text color={colors.error} liveRegion="polite">{t('settings.logoutFailed')}</Text>}
         <StyledButton
           label={t('settings.logout')}
           variant="secondary"
-          onPress={() => void logout()}
+          onPress={handleLogout}
           testID="logout-button"
         />
       </Stack>

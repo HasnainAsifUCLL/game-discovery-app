@@ -44,7 +44,7 @@ export function InputField({
         testID={testID}
         autoCapitalize="none"
       />
-      {error !== undefined && <Text size="sm" color={colors.error}>{error}</Text>}
+      {error !== undefined && <Text size="sm" color={colors.error} liveRegion="polite">{error}</Text>}
     </View>
   );
 }

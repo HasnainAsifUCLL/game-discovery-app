@@ -8,12 +8,14 @@ import {
 } from '../services/authService';
 import type { User } from '../types/User';
 import { useGameStore } from './useGameStore';
+import { useSessionMarkerStore } from './useSessionMarkerStore';
 
 interface AuthState {
   user: User | undefined;
   isAuthenticated: boolean;
   isLoading: boolean;
   isRestoring: boolean;
+  sessionExpired: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   updateName: (name: string) => Promise<void>;
@@ -26,21 +28,26 @@ export const useAuthStore = create<AuthState>((set) => ({
   isAuthenticated: false,
   isLoading: false,
   isRestoring: true,
+  sessionExpired: false,
+  /** Logs in and marks the user as authenticated (Story_002). */
   login: async (email, password) => {
     set({ isLoading: true });
     try {
       const user = await loginService(email, password);
-      set({ user, isAuthenticated: true, isLoading: false });
+      useSessionMarkerStore.getState().setWasLoggedIn(true);
+      set({ user, isAuthenticated: true, isLoading: false, sessionExpired: false });
     } catch (error) {
       set({ isLoading: false });
       throw error;
     }
   },
+  /** Registers an account and logs the new user in (Story_001). */
   register: async (name, email, password) => {
     set({ isLoading: true });
     try {
       const user = await registerService(name, email, password);
-      set({ user, isAuthenticated: true, isLoading: false });
+      useSessionMarkerStore.getState().setWasLoggedIn(true);
+      set({ user, isAuthenticated: true, isLoading: false, sessionExpired: false });
     } catch (error) {
       set({ isLoading: false });
       throw error;
@@ -50,17 +57,23 @@ export const useAuthStore = create<AuthState>((set) => ({
     const user = await updateNameService(name);
     set({ user });
   },
+  /** Logs out and clears the liked games kept in memory. When logging out fails nothing changes (Story_004, Story_007). */
   logout: async () => {
     await logoutService();
+    useSessionMarkerStore.getState().setWasLoggedIn(false);
     useGameStore.setState({ likedGames: [] });
     set({ user: undefined, isAuthenticated: false });
   },
+  /** Restores the stored session when the app starts, so the user stays logged in. When no session is left but the user was logged in, sessionExpired is set so the login screen can say so (Story_003). */
   restore: async () => {
     const user = await restoreSession();
     if (user === undefined) {
-      set({ isRestoring: false });
+      const sessionExpired = useSessionMarkerStore.getState().wasLoggedIn;
+      useSessionMarkerStore.getState().setWasLoggedIn(false);
+      set({ isRestoring: false, sessionExpired });
       return;
     }
+    useSessionMarkerStore.getState().setWasLoggedIn(true);
     set({ user, isAuthenticated: true, isRestoring: false });
   },
 }));

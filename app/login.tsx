@@ -8,6 +8,7 @@ import { Text } from '../src/components/primitives/Text';
 import { StyledButton } from '../src/components/StyledButton';
 import { useColors } from '../src/hooks/useColors';
 import { useTranslation } from '../src/hooks/useTranslation';
+import { isValidEmail } from '../src/utils/validation';
 
 export default function LoginScreen() {
   const colors = useColors();
@@ -17,11 +18,11 @@ export default function LoginScreen() {
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [passwordError, setPasswordError] = useState<string | undefined>(undefined);
   const [formError, setFormError] = useState('');
-  const { login, isLoading } = useAuthStore();
+  const { login, isLoading, sessionExpired } = useAuthStore();
 
-  /** Validates the form, then logs in. Shows field messages or a translated error, and opens Discover on success (Story_001). */
+  /** Validates the form, then logs in. Shows field messages or a translated error, and opens Discover on success (Story_002, Story_006). */
   const handleLogin = async () => {
-    const nextEmailError = email.includes('@') ? undefined : t('validation.email');
+    const nextEmailError = isValidEmail(email.trim()) ? undefined : t('validation.email');
     const nextPasswordError = password === '' ? t('validation.passwordRequired') : undefined;
     setEmailError(nextEmailError);
     setPasswordError(nextPasswordError);
@@ -61,7 +62,8 @@ export default function LoginScreen() {
           error={passwordError}
           testID="password-input"
         />
-        {formError !== '' && <Text color={colors.error}>{formError}</Text>}
+        {sessionExpired && <Text color={colors.error} liveRegion="polite">{t('error.sessionExpired')}</Text>}
+        {formError !== '' && <Text color={colors.error} liveRegion="polite">{formError}</Text>}
         <StyledButton label={t('login.button')} onPress={handleLogin} isLoading={isLoading} testID="login-button" />
         <StyledButton
           label={t('login.toRegister')}
