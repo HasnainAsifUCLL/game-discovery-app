@@ -49,6 +49,7 @@
     </li>
     <li><a href="#usage">Usage</a></li>
     <li><a href="#project-structure">Project Structure</a></li>
+    <li><a href="#personas">Personas</a></li>
     <li><a href="#roadmap">Roadmap</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="#acknowledgments">Acknowledgments</a></li>
@@ -177,20 +178,47 @@ public/               # PWA files (manifest, service worker, icons)
 
 
 
+<!-- PERSONAS -->
+## Personas
+
+These personas are fictional. They are based on the target audience in [IDEA.md](IDEA.md).
+
+**Sam, 17, casual gamer.** Sam plays on the console and the phone, mostly games friends talk about. Sam does not know what to play next and does not want to search for hours. With Game Discovery, Sam sees one game at a time, taps Like or Skip and builds a list of games to try.
+
+**Noor, 29, experienced gamer.** Noor has played hundreds of games and is tired of the same popular titles. Noor wants something new that fits their taste and likes to keep a personal list. With Game Discovery, Noor finds less obvious games and keeps the liked ones in My Games.
+
+**Peter, 42, parent.** Peter wants to find a suitable game for his 10-year-old son and checks the PEGI rating first. With Game Discovery, Peter sees the PEGI rating on every game and can choose what fits. Games for children are planned for a later version.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+
+
 <!-- ROADMAP -->
 ## Roadmap
 
-- [x] Discover screen: one game at a time, with Skip and Like buttons
-- [x] My Games screen: the games you liked
-- [x] Like and Skip work: Like adds the game to My Games, Skip moves on to the next game
-- [ ] Swipe on Discover: right to show interest, left to skip a game
-- [ ] More information per game: screenshots, gameplay, genre, platform, PEGI rating, playtime
-- [ ] My Games collection: favourites, want to play, playing now, finished
-- [ ] Recommendations based on genres, tags and likes, with an explanation of why a game is recommended
-- [ ] People: find gamers with a similar taste, with a compatibility score
-- [ ] Chats: contact other gamers
-- [ ] Profile: favourite games, favourite genres, preferences and settings
-- [ ] Choice at setup: discover games for myself or games suitable for my child (PEGI)
+Done:
+
+- [x] Discover screen: one game at a time, with Skip and Like buttons (done)
+- [x] My Games screen: the games you liked, with a Remove button (done)
+- [x] Login, registration and logout (done)
+- [x] Settings: profile name, appearance, language and reset (done)
+- [x] Notifications: a daily reminder and a test notification on the phone (done)
+- [x] Accessibility: screen reader labels and enough contrast for error messages (done)
+
+Planned before the deadline (3 January 2027):
+
+- [ ] Accessibility check with TalkBack on the phone (deadline 31 December 2026)
+- [ ] More information per game on a detail screen: genre, platform, PEGI rating, playtime (deadline 29 December 2026)
+- [ ] My Games collections: favourites, want to play, playing now, finished (deadline 30 December 2026)
+
+Later, after the course (January 2027). These are outside the scope of the final assignment:
+
+- [ ] Swipe on Discover: right to show interest, left to skip a game (January 2027)
+- [ ] Recommendations based on genres, tags and likes, with an explanation of why a game is recommended (January 2027)
+- [ ] People: find gamers with a similar taste, with a compatibility score. This needs likes per user and a profile first (January 2027)
+- [ ] Chats: contact other gamers. This needs People first (January 2027)
+- [ ] Profile: favourite games, favourite genres and preferences (January 2027)
+- [ ] Choice at setup: discover games for myself or games suitable for my child (PEGI) (January 2027)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
