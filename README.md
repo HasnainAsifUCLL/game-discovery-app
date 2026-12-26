@@ -77,7 +77,12 @@ Both screens are reachable through the tab bar at the bottom.
 
 **Database:** the games come from a hosted Supabase project (table `games`). When the Discover screen opens, the app runs a small query (`checkDatabase()` in `src/services/databaseService.ts`) and shows `Database: online` or `Database: offline` on screen.
 
-**Login:** there is no login in this version, so there are no credentials.
+**Login:** the app asks you to log in first. Use this test account:
+
+- Email: `test@gamediscovery.com`
+- Password: `test1234`
+
+Enter them on the login screen and choose *Log in*. You can also choose *Create an account* to register your own. You log out on the Settings screen with the *Log out* button.
 
 📄 **App idea:** see [IDEA.md](IDEA.md) for the target audience, roadmap and competitors.
 
