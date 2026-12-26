@@ -53,6 +53,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       throw error;
     }
   },
+  /** Saves the name and updates the user shown in the app (Story_010). */
   updateName: async (name) => {
     const user = await updateNameService(name);
     set({ user });

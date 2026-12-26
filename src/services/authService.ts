@@ -61,6 +61,7 @@ export async function register(name: string, email: string, password: string): P
   return toUser(data.user, data.session);
 }
 
+/** Saves the new name in the account and gives back the updated user. Fails with a translated error when saving does not work (Story_010). */
 export async function updateName(name: string): Promise<User> {
   const { error } = await getClient().auth.updateUser({ data: { name } });
   if (error !== null) {

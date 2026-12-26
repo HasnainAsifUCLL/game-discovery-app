@@ -32,6 +32,17 @@ describe('Settings and profile', () => {
     cy.tid('save-name-button').click();
     cy.contains('Enter your name.').scrollIntoView().should('be.visible');
   });
+
+  it('TC-49: accepts a name of 50 characters and rejects one of 51', () => {
+    cy.registerUser('Cypress Tester');
+    cy.tid('tab-settings').click();
+    cy.tid('settings-name-input').clear().type('a'.repeat(51));
+    cy.tid('save-name-button').click();
+    cy.contains('Use at most 50 characters.').scrollIntoView().should('be.visible');
+    cy.tid('settings-name-input').clear().type('a'.repeat(50));
+    cy.tid('save-name-button').click();
+    cy.contains('Saved.').scrollIntoView().should('be.visible');
+  });
 });
 
 describe('Settings takeover: dark mode and language', () => {

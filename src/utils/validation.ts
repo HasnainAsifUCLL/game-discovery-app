@@ -7,3 +7,13 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function isValidEmail(email: string): boolean {
   return EMAIL_PATTERN.test(email);
 }
+
+export const MAX_NAME_LENGTH = 50;
+
+/**
+ * Tells whether a name is longer than 50 characters.
+ * Used when registering and when saving the name in Settings, so the rule is the same in both places (Story_011).
+ */
+export function isNameTooLong(name: string): boolean {
+  return name.length > MAX_NAME_LENGTH;
+}

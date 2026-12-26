@@ -246,6 +246,17 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The message "Enter a valid email address." is shown and nothing is sent.
 
+### TC-50: Name too long on the register screen
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. On the register screen enter a name of 51 characters, a valid email address and a password.
+2. Press "Create account".
+
+**Expected result:** The message "Use at most 50 characters." is shown. No account is created.
+
 ---
 
 ## 2. Discover
@@ -385,6 +396,17 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 2. Press "Save name".
 
 **Expected result:** The message "Enter your name." is shown. The name is not changed.
+
+### TC-49: Name length in Settings
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. In Settings enter a name of 51 characters and press "Save name".
+2. Enter a name of 50 characters and press "Save name".
+
+**Expected result:** The 51 characters give the message "Use at most 50 characters." and nothing is saved. The 50 characters are saved ("Saved.").
 
 ---
 
@@ -527,6 +549,41 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 2. Press "Send test notification".
 
 **Expected result:** The message "Notifications are blocked. Allow them in your phone settings." and the button "Open phone settings" are shown. The button opens the phone settings of the app.
+
+### TC-51: Permission withdrawn later
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Switch the daily reminder on and allow notifications.
+2. Leave the app and switch off the notifications for the app in the settings of the phone.
+3. Open the app and go to Settings.
+
+**Expected result:** The reminder switch is off and the message that notifications are blocked is shown, with the button to open the settings of the phone.
+
+### TC-52: Reminder follows the language
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Switch the daily reminder on while the language is English.
+2. Change the language to Dutch.
+3. Press "Testmelding sturen" and compare the text with the reminder (see the notification settings of the phone or wait for 18:00).
+
+**Expected result:** The reminder is planned again with the Dutch text. The reminder switch stays on.
+
+### TC-53: Switching the reminder does not remove a test notification
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Press "Send test notification".
+2. Within 5 seconds switch the daily reminder on, and then off.
+
+**Expected result:** The test notification still appears after 5 seconds.
 
 ---
 

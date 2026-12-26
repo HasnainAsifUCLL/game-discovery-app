@@ -8,7 +8,7 @@ import { Text } from '../src/components/primitives/Text';
 import { StyledButton } from '../src/components/StyledButton';
 import { useColors } from '../src/hooks/useColors';
 import { useTranslation } from '../src/hooks/useTranslation';
-import { isValidEmail } from '../src/utils/validation';
+import { isNameTooLong, isValidEmail } from '../src/utils/validation';
 
 export default function RegisterScreen() {
   const colors = useColors();
@@ -22,9 +22,14 @@ export default function RegisterScreen() {
   const [formError, setFormError] = useState('');
   const { register, isLoading } = useAuthStore();
 
-  /** Validates the form, then creates the account. Shows field messages or a translated error, and opens Discover on success (Story_001, Story_006). */
+  /** Validates the form, then creates the account. Shows field messages or a translated error, and opens Discover on success (Story_001, Story_006, Story_011). */
   const handleRegister = async () => {
-    const nextNameError = name.trim() === '' ? t('validation.name') : undefined;
+    let nextNameError: string | undefined = undefined;
+    if (name.trim() === '') {
+      nextNameError = t('validation.name');
+    } else if (isNameTooLong(name.trim())) {
+      nextNameError = t('validation.nameTooLong');
+    }
     const nextEmailError = isValidEmail(email.trim()) ? undefined : t('validation.email');
     const nextPasswordError = password.length < 6 ? t('validation.passwordShort') : undefined;
     setNameError(nextNameError);

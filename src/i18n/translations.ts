@@ -18,6 +18,7 @@ const en = {
   'field.password': 'Password',
 
   'validation.name': 'Enter your name.',
+  'validation.nameTooLong': 'Use at most 50 characters.',
   'validation.email': 'Enter a valid email address.',
   'validation.passwordRequired': 'Enter your password.',
   'validation.passwordShort': 'Use at least 6 characters.',
@@ -111,6 +112,7 @@ const nl: Record<TranslationKey, string> = {
   'field.password': 'Wachtwoord',
 
   'validation.name': 'Vul je naam in.',
+  'validation.nameTooLong': 'Gebruik hoogstens 50 tekens.',
   'validation.email': 'Vul een geldig e-mailadres in.',
   'validation.passwordRequired': 'Vul je wachtwoord in.',
   'validation.passwordShort': 'Gebruik minstens 6 tekens.',

@@ -24,9 +24,13 @@ export const useSettingsStore = create<SettingsState>()(
       themeMode: defaultThemeMode,
       language: defaultLanguage,
       remindersEnabled: false,
+      /** Sets the appearance choice (Story_012). */
       setThemeMode: (themeMode) => set({ themeMode }),
+      /** Sets the language choice (Story_013). */
       setLanguage: (language) => set({ language }),
+      /** Remembers whether the daily reminder is on (Story_016). */
       setRemindersEnabled: (remindersEnabled) => set({ remindersEnabled }),
+      /** Puts appearance, language and the reminder switch back to the defaults (Story_015). */
       reset: () => set({ themeMode: defaultThemeMode, language: defaultLanguage, remindersEnabled: false }),
     }),
     {

@@ -94,6 +94,16 @@ describe('Login and account', () => {
     cy.contains('Your session has expired').should('not.exist');
   });
 
+  it('TC-50: rejects a name of more than 50 characters on the register screen', () => {
+    cy.visit('/register');
+    cy.tid('name-input').type('a'.repeat(51));
+    cy.tid('email-input').type('long.name@gamediscovery.com');
+    cy.tid('password-input').type('cypress1234', { log: false });
+    cy.tid('register-button').click();
+    cy.contains('Use at most 50 characters.').should('be.visible');
+    cy.tid('tab-discover').should('not.exist');
+  });
+
   it('TC-38: tells the user when logging out fails', () => {
     cy.intercept('POST', '**/auth/v1/logout*', { statusCode: 500, body: { message: 'server error' } });
     cy.login(TEST_EMAIL, TEST_PASSWORD);

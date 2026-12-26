@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Stack as RouterStack } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Stack as RouterStack, useFocusEffect } from 'expo-router';
 import { useAuthStore } from '../../src/state/useAuthStore';
 import { useSettingsStore } from '../../src/state/useSettingsStore';
 import type { LanguageChoice, ThemeMode } from '../../src/state/useSettingsStore';
@@ -15,12 +15,14 @@ import { StyledButton } from '../../src/components/StyledButton';
 import {
   disableDailyReminder,
   enableDailyReminder,
+  isNotificationPermissionGranted,
   isNotificationsSupported,
   openPhoneSettings,
   sendTestNotification,
 } from '../../src/services/notificationService';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from '../../src/hooks/useTranslation';
+import { isNameTooLong } from '../../src/utils/validation';
 
 const themeOptions: { value: ThemeMode; label: TranslationKey }[] = [
   { value: 'system', label: 'theme.system' },
@@ -34,17 +36,19 @@ const languageOptions: { value: LanguageChoice; label: TranslationKey }[] = [
   { value: 'nl', label: 'language.nl' },
 ];
 
+/** Checks that a value is one of the appearance choices (Story_012). */
 function isThemeMode(value: string): value is ThemeMode {
   return themeOptions.some((option) => option.value === value);
 }
 
+/** Checks that a value is one of the language choices (Story_013). */
 function isLanguageChoice(value: string): value is LanguageChoice {
   return languageOptions.some((option) => option.value === value);
 }
 
 export default function SettingsScreen() {
   const colors = useColors();
-  const { t, tError } = useTranslation();
+  const { t, tError, language: activeLanguage } = useTranslation();
   const user = useAuthStore((state) => state.user);
   const updateName = useAuthStore((state) => state.updateName);
   const logout = useAuthStore((state) => state.logout);
@@ -62,11 +66,45 @@ export default function SettingsScreen() {
   const [notificationMessage, setNotificationMessage] = useState('');
   const [permissionDenied, setPermissionDenied] = useState(false);
   const [logoutFailed, setLogoutFailed] = useState(false);
+  const previousLanguage = useRef(activeLanguage);
 
+  /** Checks the notification permission each time Settings is shown. When it is gone, the reminder is switched off and the blocked message is shown (Story_020). */
+  useFocusEffect(
+    useCallback(() => {
+      if (!isNotificationsSupported || !remindersEnabled) {
+        return;
+      }
+      void (async () => {
+        if (await isNotificationPermissionGranted()) {
+          return;
+        }
+        await disableDailyReminder();
+        setRemindersEnabled(false);
+        setPermissionDenied(true);
+      })();
+    }, [remindersEnabled, setRemindersEnabled]),
+  );
+
+  /** Plans the reminder again in the new language when the language changes while the reminder is on (Story_021). */
+  useEffect(() => {
+    if (previousLanguage.current === activeLanguage) {
+      return;
+    }
+    previousLanguage.current = activeLanguage;
+    if (isNotificationsSupported && remindersEnabled) {
+      void enableDailyReminder(t('notification.title'), t('notification.body'));
+    }
+  }, [activeLanguage, remindersEnabled, t]);
+
+  /** Saves the name after checking it: not empty and at most 50 characters. Shows a message when saving fails (Story_010, Story_011). */
   const handleSave = async () => {
     setMessage('');
     if (name.trim() === '') {
       setNameError(t('validation.name'));
+      return;
+    }
+    if (isNameTooLong(name.trim())) {
+      setNameError(t('validation.nameTooLong'));
       return;
     }
     setNameError(undefined);
@@ -91,6 +129,7 @@ export default function SettingsScreen() {
     }
   };
 
+  /** Switches the daily reminder on or off. Asks for permission and shows the blocked message when it is denied (Story_016, Story_019). */
   const handleReminderChange = async (checked: boolean) => {
     setNotificationMessage('');
     setPermissionDenied(false);
@@ -108,6 +147,7 @@ export default function SettingsScreen() {
     setRemindersEnabled(true);
   };
 
+  /** Sends a test notification and tells the user, or shows the blocked message (Story_017, Story_019). */
   const handleTestNotification = async () => {
     setNotificationMessage('');
     setPermissionDenied(false);
@@ -119,6 +159,7 @@ export default function SettingsScreen() {
     setNotificationMessage(t('settings.testSent'));
   };
 
+  /** Puts appearance, language and the reminder back to the defaults. The name does not change (Story_015). */
   const handleReset = () => {
     void disableDailyReminder();
     resetSettings();
