@@ -155,6 +155,97 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The login screen opens and no expiry message is shown.
 
+### TC-41: Empty name on the register screen
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. On the register screen leave the name empty and enter a valid email address and a password.
+2. Press "Create account".
+
+**Expected result:** The message "Enter your name." is shown. No account is created.
+
+### TC-42: Email address already registered
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. On the register screen enter a name, the email address of the test account and a password.
+2. Press "Create account".
+
+**Expected result:** The message "This email already has an account. Try logging in." is shown. No account is created.
+
+### TC-43: Logging in without a connection
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Make the connection fail (in Cypress the request is cut off; on the phone use flight mode).
+2. Enter the test account and press "Log in".
+
+**Expected result:** The message "No connection. Check your internet and try again." is shown and you stay on the login screen.
+
+### TC-44: Screens are closed for a visitor
+
+**Where:** Web · **Cypress:** Yes
+
+**Steps**
+
+1. Without logging in, open the address of My Games (`/my-games`).
+2. Open the address of Settings (`/settings`).
+
+**Expected result:** Both times the login screen opens. The tabs are not shown.
+
+### TC-45: Liked games are cleared after logging out
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Log in and like a game on Discover.
+2. Log out in Settings and log in again.
+3. Open My Games.
+
+**Expected result:** My Games is empty ("No games yet").
+
+### TC-46: Restart without a connection (OQ-001)
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Log in.
+2. Close the app completely.
+3. Switch on flight mode and open the app.
+
+**Expected result:** Not known yet. Write down what happens: you stay logged in, or you reach the login screen (with or without a message). The result answers OQ-001 and is copied into `analysis.md`.
+
+### TC-47: Login and register screens with TalkBack
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Switch on TalkBack.
+2. Go through the login screen and the register screen: the fields, the buttons and the title.
+3. Press "Log in" with an empty form and with a wrong password.
+
+**Expected result:** Every field and button is read out with its label. Error messages are read out when they appear. The loading indicator is read out as loading.
+
+### TC-48: Email address with a space on the phone
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. On the login screen type an email address with a space in it, for example `name @domain.be`.
+2. Press "Log in".
+
+**Expected result:** The message "Enter a valid email address." is shown and nothing is sent.
+
 ---
 
 ## 2. Discover
