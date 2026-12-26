@@ -7,12 +7,12 @@
 
 | Result | Number |
 | --- | ---: |
-| Passed (Cypress, reported by the developer) | 11 |
+| Passed (Cypress, reported by the developer) | 13 |
 | Failed | 0 |
-| Not run yet (Cypress, TC-54 after its fix) | 1 |
-| Not run yet (manual on the phone) | 11 |
+| Not run yet (Cypress) | 0 |
+| Not run yet (manual on the phone) | 10 |
 
-The developer reported that all Cypress tests passed after the develop step, including TC-49 and TC-50. The test step added TC-54 and TC-55. In the run of `settings.cy.ts` (11 of 12 passed) TC-55 passed and TC-54 failed because of a wrong expectation in the test (see Defects). TC-54 was corrected and has not been run again.
+The developer reported that all Cypress tests passed after the develop step, including TC-49 and TC-50. The test step added TC-54 and TC-55. In the run of `settings.cy.ts` (11 of 12 passed) TC-55 passed and TC-54 failed because of a wrong expectation in the test (see Defects). TC-54 was corrected and the run of `settings.cy.ts` was repeated: all tests passed (reported by the developer).
 
 ## Checks
 
@@ -20,7 +20,7 @@ The developer reported that all Cypress tests passed after the develop step, inc
 | --- | --- | --- |
 | `npx tsc --noEmit` | Passed for the app code | No errors in the app code or the Cypress files. The 21 "@storybook/react" errors in `*.stories.tsx` are an environment problem, not checked on Windows. |
 | Cypress, all specs | Passed | Run by the developer on Windows, "all tests passed" (before TC-54 and TC-55 were added). |
-| Cypress `settings.cy.ts` with TC-54 and TC-55 | 11 of 12 passed | TC-54 failed (test error, fixed), see Defects. |
+| Cypress `settings.cy.ts` with TC-54 and TC-55 | 11 of 12 passed, then all passed | First run: TC-54 failed (test error, see Defects). After the fix the developer reported that all tests passed (12 of 12). |
 
 ## Results per story
 
@@ -29,7 +29,7 @@ The developer reported that all Cypress tests passed after the develop step, inc
 | Story_010 | TC-16 Email and name shown | Passed | Cypress run |
 | Story_010 | TC-17 Change the name | Passed | Cypress run |
 | Story_010 | TC-18 Empty name | Passed | Cypress run |
-| Story_010 | TC-54 Saving fails | Not run | First run failed (wrong expected text), test corrected, run again |
+| Story_010 | TC-54 Saving fails | Passed | Cypress run after the fix (the first run failed because of the wrong expected text) |
 | Story_011 | TC-49 50 accepted, 51 refused in Settings | Passed | Cypress run |
 | Story_011 | TC-50 Same on the register screen | Passed | Cypress run |
 | Story_012 | TC-19 Dark mode | Passed | Cypress run |
@@ -74,4 +74,3 @@ Use the latest APK (or an Expo build) and write the result next to each case in 
 - Notifications (Story_016 to Story_022) cannot be tested in Cypress, so they only have manual checks until you do them on the phone.
 - OQ-001 and OQ-002 stay open until the phone checks are done.
 - An older build's reminder has no identifier (CR-S06): install the final APK fresh.
-- TC-54 must be run again after the fix: `npx cypress run --spec cypress/e2e/settings.cy.ts`.
