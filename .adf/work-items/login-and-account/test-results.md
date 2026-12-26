@@ -7,9 +7,9 @@
 
 | Result | Number |
 | --- | ---: |
-| Passed | 12 |
+| Passed | 17 |
 | Failed | 0 |
-| Not run yet (Cypress, to run by the developer) | 5 |
+| Not run yet (Cypress) | 0 |
 | Not run yet (manual on the phone) | 4 |
 
 The developer's earlier full run of all specs gave 29 of 30 passed. The one failure (TC-36) was an error in the test, which was fixed. The run of `login.cy.ts` after the fix gave 12 of 12 passed. The other specs (discover 8, navigation 1, settings 9) all passed in the full run.
@@ -20,7 +20,7 @@ The developer's earlier full run of all specs gave 29 of 30 passed. The one fail
 | --- | --- | --- |
 | `npx tsc --noEmit` | Passed for the app code | No errors in the app code. 21 errors in `*.stories.tsx` files ("Cannot find module '@storybook/react'") are a Storybook module problem in the environment of the agent. Not checked on Windows. |
 | Cypress `login.cy.ts` | 12 of 12 passed | Run by the developer on Windows. |
-| Cypress `login.cy.ts` after adding TC-41 to TC-45 | Not run | Five tests added by this agent. |
+| Cypress `login.cy.ts` after adding TC-41 to TC-45 | 17 of 17 passed | Run by the developer on Windows (reported in the chat). |
 
 ## Results per story
 
@@ -29,20 +29,20 @@ The developer's earlier full run of all specs gave 29 of 30 passed. The one fail
 | Story_001 | TC-05 Register a new account | Passed | Cypress run |
 | Story_001 | TC-06 Too short password | Passed | Cypress run |
 | Story_001 | TC-37 Invalid email on register | Passed | Cypress run |
-| Story_001 | TC-41 Empty name | Not run | New Cypress test |
-| Story_001 | TC-42 Email already registered | Not run | New Cypress test |
+| Story_001 | TC-41 Empty name | Passed | Cypress run |
+| Story_001 | TC-42 Email already registered | Passed | Cypress run |
 | Story_002 | TC-02 Wrong password | Passed | Cypress run |
 | Story_002 | TC-03 Empty login form | Passed | Cypress run |
 | Story_002 | TC-04 Log in with the test account | Passed | Cypress run |
-| Story_002 | TC-43 No connection | Not run | New Cypress test (also on the phone with flight mode) |
+| Story_002 | TC-43 No connection | Passed | Cypress run |
 | Story_003 | TC-08 Login kept after a restart | Not run | Manual on the phone |
 | Story_003 | TC-39 Session expired message | Passed | Cypress run |
 | Story_003 | TC-40 No message for a new visitor | Passed | Cypress run |
 | Story_003 | TC-46 Restart without connection | Not run | Manual on the phone, answers OQ-001 |
 | Story_004 | TC-07 Log out | Passed | Cypress run |
-| Story_004 | TC-45 Liked games cleared | Not run | New Cypress test |
+| Story_004 | TC-45 Liked games cleared | Passed | Cypress run |
 | Story_005 | TC-01 Login screen when logged out | Passed | Cypress run |
-| Story_005 | TC-44 Screens closed for a visitor | Not run | New Cypress test |
+| Story_005 | TC-44 Screens closed for a visitor | Passed | Cypress run |
 | Story_006 | TC-36 Invalid email on login | Passed | Cypress run, after the fix |
 | Story_006 | TC-37 Invalid email on register | Passed | Cypress run |
 | Story_006 | TC-48 Email with a space | Not run | Manual on the phone |
@@ -68,13 +68,11 @@ Install the latest APK (or use the web version where the case says Both), then d
 
 ## Risks that remain
 
-- TC-42 expects Supabase to answer with "already registered" for a known address. If Supabase is set to hide whether an address exists, the test fails without a bug in the app.
-- TC-43 expects a cut-off request to become the "No connection" message. This depends on the way Supabase reports a network error.
-- TC-45 assumes the first game on Discover can be liked.
+- TC-42, TC-43 and TC-45 passed. They depend on how Supabase answers (an existing address, a cut-off request) and on the first game being likeable. A change at Supabase can break them without a bug in the app.
 - TC-39 and TC-38 depend on internal details (storage key and logout address, see CR-007).
 - The real expired-session case (a session that Supabase can no longer refresh) is not tried, only the marker case.
 - iOS is not tested (CR-001).
 
 ## Next action
 
-Developer: run `npm run web` and `npx cypress run --spec cypress/e2e/login.cy.ts` (expect 17 passed), then do the manual steps above and report the results. If a new Cypress test fails, send the output and the test is fixed first.
+Developer: do the manual steps above on the phone and write the results next to the cases in `TESTPLAN.md`. The Cypress tests all passed (17 of 17). The risks about TC-42 and TC-43 did not occur in the run.
