@@ -11,7 +11,7 @@
     "cypress:open": "cypress open",
     "cypress:run": "cypress run",
     "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
-    "unit": "cypress run --spec \"cypress/e2e/unit/*.cy.ts\""
+    "unit": "cypress run --config-file cypress.unit.config.js"
   },
   "dependencies": {
     "@expo/metro-runtime": "~4.0.1",

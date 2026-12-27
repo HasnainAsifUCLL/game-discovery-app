@@ -12,7 +12,7 @@
 | Not run yet (Cypress) | 0 |
 | Passed (manual on the phone) | 2 (TC-60 and the restart part of TC-61) |
 | Failed (manual on the phone) | 0 |
-| Not run yet (manual on the phone) | 3 (the other phone part of TC-61, TC-13 again after the fixes, TC-33) |
+| Not run yet (manual on the phone) | 2 (the other phone part of TC-61, TC-33 with TalkBack) |
 
 ## Before the run
 
@@ -72,3 +72,7 @@ The table was created with `supabase/liked_games.sql` in the SQL editor of the S
 - The late-answer protection (CR-D01) is only checked by reading the code.
 - Undo failing (`discover.undoFailed`) has no test.
 - Row level security is checked only through the app. A second look in the Supabase dashboard (Authentication, Policies) is advised.
+
+## Update 27 December 2026 (evening)
+
+TC-13 again on the Xiaomi with the new build: passed. After restarting the app in flight mode, Discover stops loading and shows the message; after switching the internet on, Discover loads again and the badge shows "Database: online". Story_028 is Done.

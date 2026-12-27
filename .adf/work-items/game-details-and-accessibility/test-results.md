@@ -27,10 +27,13 @@ Run of 27 December 2026, web version. All 56 Cypress tests passed: `details` 5, 
 | --- | --- | --- |
 | TC-65 to TC-69 (`details.cy.ts`, rewritten) | Web | Passed |
 | `discover`, `login`, `settings`, `navigation` specs | Web | Passed |
-| TC-74 pre-commit hook | Machine | The hook stopped a commit because of the type check (21 errors in the starter `*.stories.tsx` files). The type check was taken out of the hook. To test again: a failing unit test must stop the commit. |
-| TC-75 swipe | Phone | Not done yet |
-| TC-76 images, TC-77 images without internet | Phone | Not done yet |
-| TC-70 theme, TC-71 TalkBack | Phone | Not done yet |
+| TC-74 pre-commit hook | Machine | First the hook stopped a commit because of the type check (21 errors in the starter `*.stories.tsx` files): taken out. Then it stopped a commit because Cypress waited for the web server: the unit tests got their own config without `baseUrl`. To test again: with `npm run web` closed the commit must pass. |
+| TC-75 swipe | Phone (Xiaomi, build of 27 Dec 2026, evening) | Passed: a short drag goes back, a swipe right likes, a swipe left skips, scrolling still works |
+| TC-76 images | Phone | Passed: same wide shape, not cut off |
+| TC-77 images without internet | Phone | Passed: images show in flight mode after a restart |
+| TC-70 new theme in light and dark | Phone | Passed: readable, red buttons and active tab |
+| Details under the card on Discover (TC-65) and detail screen with Back from My Games (TC-66, TC-67) | Phone | Passed |
+| TC-71 TalkBack | Phone | Not done yet |
 
 Faults found while testing, all in the tests or in the first version of the new screens, and fixed:
 

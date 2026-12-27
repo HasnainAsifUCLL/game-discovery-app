@@ -11,7 +11,7 @@
 ## What the developer gets
 
 - `supabase/games_image_url.sql`: run once in the Supabase SQL editor (adds `games.image_url` and the three links). Do this before using the new app.
-- `npm run typecheck` and `npm run unit` (Cypress unit tests of `validation.ts` and `withTimeout.ts`).
+- `npm run typecheck` and `npm run unit` (Cypress unit tests of `validation.ts` and `withTimeout.ts`, with their own config `cypress.unit.config.js` without `baseUrl`, so `npm run web` does not have to run).
 - A pre-commit hook: run `git config core.hooksPath .githooks` once. Before every commit the unit tests run, and a failing test stops the commit. The type check is not in the hook (the starter files `*.stories.tsx` give errors about `@storybook/react`); run it by hand with `npm run typecheck`.
 
 ## How to test

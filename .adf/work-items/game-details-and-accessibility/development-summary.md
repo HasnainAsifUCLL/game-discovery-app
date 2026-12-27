@@ -10,7 +10,7 @@ Written by the develop agent. Follows `stories.md` and architecture section 14.
 | Story_040 | `BackButton` as header of the detail tab, `backBehavior="history"`, platforms on `GameCard`. |
 | Story_041 | `Text` has `isHeading`; screen titles use it. `Card` has role button and label. `GameCard` label: title, PEGI and hours. Touch targets: buttons 52, checkbox and radio 44, back button 44. |
 | Story_042 | Manual on the phone (TC-71). Not done yet. |
-| Story_043 | `cypress/e2e/unit/validation.cy.ts`, `cypress/e2e/unit/withTimeout.cy.ts`, script `npm run unit`. |
+| Story_043 | `cypress/e2e/unit/validation.cy.ts`, `cypress/e2e/unit/withTimeout.cy.ts`, script `npm run unit` with its own config `cypress.unit.config.js` (no `baseUrl`: with the normal config Cypress waited for the web server and the hook failed when it was not running). |
 | Story_044 | `.githooks/pre-commit` runs `npm run unit`. The type check is not in the hook: the starter files `*.stories.tsx` give 21 errors about `@storybook/react` and stopped every commit. `.gitattributes` keeps LF. |
 | Story_045 | Comment on each `as keyof typeof styles` in Stack, Row and Divider. |
 
