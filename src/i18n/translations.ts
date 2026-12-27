@@ -49,6 +49,8 @@ const en = {
   'discover.skip': 'Skip',
   'discover.like': 'Like',
   'discover.undo': 'Undo',
+  'discover.likeFailed': 'Could not save your like. Try again.',
+  'discover.undoFailed': 'Could not undo your like. Try again.',
   'common.loading': 'Loading',
 
   'myGames.eyebrow': 'YOUR COLLECTION',
@@ -56,6 +58,8 @@ const en = {
   'myGames.emptyTitle': 'No games yet',
   'myGames.emptyDescription': 'Like a game on Discover to save it here.',
   'myGames.remove': 'Remove',
+  'myGames.removeFailed': 'Could not remove the game. Try again.',
+  'myGames.errorTitle': 'Could not load your games',
 
   'game.hours': '{hours} hours',
   'game.pegi': 'PEGI {pegi}',
@@ -143,6 +147,8 @@ const nl: Record<TranslationKey, string> = {
   'discover.skip': 'Overslaan',
   'discover.like': 'Leuk',
   'discover.undo': 'Ongedaan maken',
+  'discover.likeFailed': 'Je like kon niet worden opgeslagen. Probeer opnieuw.',
+  'discover.undoFailed': 'Je like kon niet ongedaan worden gemaakt. Probeer opnieuw.',
   'common.loading': 'Laden',
 
   'myGames.eyebrow': 'JOUW COLLECTIE',
@@ -150,6 +156,8 @@ const nl: Record<TranslationKey, string> = {
   'myGames.emptyTitle': 'Nog geen games',
   'myGames.emptyDescription': 'Vind een game leuk op Ontdekken om hem hier te bewaren.',
   'myGames.remove': 'Verwijderen',
+  'myGames.removeFailed': 'Het spel kon niet worden verwijderd. Probeer opnieuw.',
+  'myGames.errorTitle': 'Je games konden niet worden geladen',
 
   'game.hours': '{hours} uur',
   'game.pegi': 'PEGI {pegi}',

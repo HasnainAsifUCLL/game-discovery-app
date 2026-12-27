@@ -199,17 +199,17 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** Both times the login screen opens. The tabs are not shown.
 
-### TC-45: Liked games are cleared after logging out
+### TC-45: Another user does not see the liked games of the previous user
 
 **Where:** Both · **Cypress:** Yes
 
 **Steps**
 
-1. Log in and like a game on Discover.
-2. Log out in Settings and log in again.
-3. Open My Games.
+1. Create account A, log in and like a game on Discover.
+2. Log out in Settings.
+3. Create account B and open My Games.
 
-**Expected result:** My Games is empty ("No games yet").
+**Expected result:** My Games of account B is empty ("No games yet"). Nothing of account A is shown.
 
 ### TC-46: Restart without a connection (OQ-001)
 
@@ -360,6 +360,74 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 2. Open the My Games tab and press "Remove" under the game.
 
 **Expected result:** The game disappears from My Games and the empty state "No games yet" is shown. The game is shown on Discover again.
+
+### TC-56: Liked games are kept per user
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Like a game on Discover.
+2. Refresh the page (web) and open My Games.
+3. Log out, log in again with the same account and open My Games.
+
+**Expected result:** The liked game is in My Games after the refresh and after logging in again.
+
+### TC-57: Saving a like fails
+
+**Where:** Both · **Cypress:** Yes (the request is made to fail)
+
+**Steps**
+
+1. Make saving fail (Cypress answers error 500, on the phone use airplane mode).
+2. Press "Like" on Discover.
+
+**Expected result:** The message "Could not save your like. Try again." is shown, the same game stays on Discover and nothing is added to My Games.
+
+### TC-58: Removing a game fails
+
+**Where:** Both · **Cypress:** Yes (the request is made to fail)
+
+**Steps**
+
+1. Like a game, open My Games and make removing fail.
+2. Press "Remove".
+
+**Expected result:** The message "Could not remove the game. Try again." is shown and the game stays in My Games.
+
+### TC-59: The likes cannot be loaded
+
+**Where:** Both · **Cypress:** Yes (the request is made to fail)
+
+**Steps**
+
+1. Make loading the likes fail and open the app again.
+2. Look at Discover, then open My Games.
+3. Make loading work again and press "Try again".
+
+**Expected result:** Discover still shows games. My Games shows "Could not load your games" with "Try again". After "Try again" the real list (or the empty state) is shown.
+
+### TC-60: Newest like first
+
+**Where:** Both · **Cypress:** No
+
+**Steps**
+
+1. Like two games, one after the other.
+2. Open My Games.
+
+**Expected result:** The game liked last is at the top.
+
+### TC-61: Likes after a restart and on another phone
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Like a game, close the app completely and open it again.
+2. Log in with the same account on another phone or in the browser.
+
+**Expected result:** The liked game is in My Games in both cases.
 
 ---
 

@@ -26,9 +26,13 @@ export default function DiscoverScreen() {
   const [reloadKey, setReloadKey] = useState<number>(0);
   const [notice, setNotice] = useState<string>('');
   const [lastLikedId, setLastLikedId] = useState<Game['id'] | undefined>(undefined);
+  const [problem, setProblem] = useState<string>('');
+  const [isSaving, setIsSaving] = useState<boolean>(false);
   const likeGame = useGameStore((state) => state.likeGame);
   const unlikeGame = useGameStore((state) => state.unlikeGame);
   const likedGames = useGameStore((state) => state.likedGames);
+  const likesStatus = useGameStore((state) => state.likesStatus);
+  const likesLoading = likesStatus === 'idle' || likesStatus === 'loading';
 
   useEffect(() => {
     async function load() {
@@ -52,37 +56,56 @@ export default function DiscoverScreen() {
     check();
   }, []);
 
-  // Games you already liked are not shown again on Discover.
+  // Games you already liked are not shown again on Discover (Story_027). When the likes could not be loaded the list is empty, so all games are shown (Story_034).
   const available = games.filter((item) => !likedGames.some((liked) => liked.id === item.id));
   const game = available[index];
 
+  /** Shows the next game. A skip is not saved (Story_025). */
   function skipGame() {
     setNotice('');
+    setProblem('');
     setLastLikedId(undefined);
     setIndex(index + 1);
   }
 
-  function likeCurrentGame() {
+  /** Saves the like and then shows the message. When saving fails the game stays and the user sees a message (Story_026, Story_031). */
+  async function likeCurrentGame() {
     if (game === undefined) {
       return;
     }
-    // The liked game leaves the list, so the same index now points to the next game.
-    likeGame(game);
-    setLastLikedId(game.id);
-    setNotice(t('discover.added', { title: game.title }));
+    setProblem('');
+    setIsSaving(true);
+    try {
+      // The liked game leaves the list, so the same index now points to the next game.
+      await likeGame(game);
+      setLastLikedId(game.id);
+      setNotice(t('discover.added', { title: game.title }));
+    } catch {
+      setProblem(t('discover.likeFailed'));
+    } finally {
+      setIsSaving(false);
+    }
   }
 
-  function undoLike() {
+  /** Removes the last like again. When that fails the like stays and the user sees a message (Story_026). */
+  async function undoLike() {
     if (lastLikedId === undefined) {
       return;
     }
-    unlikeGame(lastLikedId);
-    setLastLikedId(undefined);
-    setNotice('');
+    setProblem('');
+    try {
+      await unlikeGame(lastLikedId);
+      setLastLikedId(undefined);
+      setNotice('');
+    } catch {
+      setProblem(t('discover.undoFailed'));
+    }
   }
 
+  /** Shows the skipped games again from the first one (Story_025). */
   function startOver() {
     setNotice('');
+    setProblem('');
     setLastLikedId(undefined);
     setIndex(0);
   }
@@ -103,6 +126,11 @@ export default function DiscoverScreen() {
           label={t('discover.database', { status: t(`discover.status.${dbStatus}`) })}
           variant={dbStatus === 'online' ? 'success' : dbStatus === 'offline' ? 'error' : 'default'}
         />
+        {problem !== '' && (
+          <Text color={colors.error} liveRegion="polite">
+            {problem}
+          </Text>
+        )}
         {notice !== '' && (
           <Stack gap="sm">
             <Badge label={notice} variant="success" announce />
@@ -112,7 +140,7 @@ export default function DiscoverScreen() {
           </Stack>
         )}
 
-        {loadStatus === 'loading' ? (
+        {loadStatus === 'loading' || likesLoading ? (
           <Spinner size="large" color={colors.purple} />
         ) : loadStatus === 'error' ? (
           <EmptyState
@@ -153,7 +181,7 @@ export default function DiscoverScreen() {
                 <StyledButton label={t('discover.skip')} variant="secondary" onPress={skipGame} testID="skip-button" />
               </Stack>
               <Stack flex={1}>
-                <StyledButton label={t('discover.like')} onPress={likeCurrentGame} testID="like-button" />
+                <StyledButton label={t('discover.like')} onPress={likeCurrentGame} isLoading={isSaving} testID="like-button" />
               </Stack>
             </Row>
           </>

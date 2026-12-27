@@ -1,4 +1,5 @@
-import { TEST_EMAIL, TEST_PASSWORD } from '../support/constants';
+const PASSWORD = 'cypress1234';
+const LIKES_URL = '**/rest/v1/liked_games*';
 
 function skipAllGames(attemptsLeft: number): void {
   cy.get('body').then(($body) => {
@@ -10,10 +11,16 @@ function skipAllGames(attemptsLeft: number): void {
 }
 
 describe('Discover and My Games', () => {
+  let email = '';
+
+  // Every test starts with a new account, because the likes are now kept per user and would pile up on one account.
   beforeEach(() => {
-    cy.login(TEST_EMAIL, TEST_PASSWORD);
-    cy.visit('/');
+    cy.registerUser('Cypress Tester').then((value) => {
+      email = value;
+    });
     cy.contains('Database: online', { timeout: 15000 }).should('be.visible');
+    // The games and the likes load first. Wait until the first game is shown, so the tests do not start on the spinner.
+    cy.get('[data-testid="skip-button"]', { timeout: 15000 }).should('be.visible');
   });
 
   it('TC-09: shows a game with its details', () => {
@@ -68,6 +75,57 @@ describe('Discover and My Games', () => {
     cy.tid('like-button').click();
     cy.tid('tab-my-games').click();
     cy.contains('button', 'Remove').click();
+    cy.contains('No games yet').should('be.visible');
+  });
+
+  it('TC-56: keeps the liked games after a refresh and after logging in again', () => {
+    cy.tid('like-button').click();
+    cy.contains('Added to My Games:').should('be.visible');
+    cy.reload();
+    cy.tid('tab-my-games').click();
+    cy.contains('No games yet').should('not.exist');
+    cy.contains('PEGI').should('be.visible');
+    cy.tid('tab-settings').click();
+    cy.tid('logout-button').click();
+    cy.url().should('include', '/login');
+    cy.tid('email-input').type(email);
+    cy.tid('password-input').type(PASSWORD, { log: false });
+    cy.tid('login-button').click();
+    cy.tid('tab-my-games').click();
+    cy.contains('No games yet').should('not.exist');
+    cy.contains('PEGI').should('be.visible');
+  });
+
+  it('TC-57: shows a message and keeps the game when saving a like fails', () => {
+    cy.intercept('POST', LIKES_URL, { statusCode: 500, body: { message: 'server error' } });
+    cy.tid('like-button').click();
+    cy.contains('Could not save your like. Try again.').should('be.visible');
+    cy.contains('Added to My Games:').should('not.exist');
+    cy.tid('like-button').should('be.visible');
+    cy.tid('tab-my-games').click();
+    cy.contains('No games yet').should('be.visible');
+  });
+
+  it('TC-58: shows a message and keeps the game when removing fails', () => {
+    cy.tid('like-button').click();
+    cy.contains('Added to My Games:').should('be.visible');
+    cy.tid('tab-my-games').click();
+    cy.intercept('DELETE', LIKES_URL, { statusCode: 500, body: { message: 'server error' } });
+    cy.contains('button', 'Remove').click();
+    cy.contains('Could not remove the game. Try again.').should('be.visible');
+    cy.contains('PEGI').should('be.visible');
+  });
+
+  it('TC-59: tells the user when the likes cannot be loaded and can try again', () => {
+    cy.intercept('GET', LIKES_URL, { statusCode: 500, body: { message: 'server error' } });
+    cy.reload();
+    cy.tid('like-button').should('be.visible');
+    cy.tid('tab-my-games').click();
+    cy.contains('Could not load your games').should('be.visible');
+    cy.intercept('GET', LIKES_URL, (request) => {
+      request.continue();
+    });
+    cy.tid('my-games-try-again-button').click();
     cy.contains('No games yet').should('be.visible');
   });
 });

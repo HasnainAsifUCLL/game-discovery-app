@@ -151,20 +151,15 @@ describe('Login and account', () => {
     cy.tid('tab-my-games').should('not.exist');
   });
 
-  it('TC-45: clears the liked games after logging out', () => {
-    cy.visit('/login');
-    cy.tid('email-input').type(TEST_EMAIL);
-    cy.tid('password-input').type(TEST_PASSWORD, { log: false });
-    cy.tid('login-button').click();
+  it('TC-45: another user does not see the liked games of the previous user', () => {
+    cy.registerUser('Cypress First');
     cy.contains('Database: online', { timeout: 15000 }).should('be.visible');
     cy.tid('like-button').click();
     cy.contains('Added to My Games:').should('be.visible');
     cy.tid('tab-settings').click();
     cy.tid('logout-button').click();
     cy.url().should('include', '/login');
-    cy.tid('email-input').type(TEST_EMAIL);
-    cy.tid('password-input').type(TEST_PASSWORD, { log: false });
-    cy.tid('login-button').click();
+    cy.registerUser('Cypress Second');
     cy.tid('tab-my-games').click();
     cy.contains('No games yet').should('be.visible');
   });

@@ -73,7 +73,7 @@ Impacted files for this work item: `app/login.tsx`, `app/register.tsx`, `app/_la
 | R-003 | The email check only looks for `@` (analysis DEC-002). | Gap to fix in a story. |
 | R-004 | The daily reminder text is fixed in the language at the time it is scheduled. | Decided: plan the reminder again when the language changes (settings analysis DEC-001). |
 | R-005 | `remindersEnabled` can differ from the permission in the operating system. | Decided: check the permission when the Settings screen opens (settings analysis DEC-002). |
-| R-006 | Liked games are only kept in memory. | Known limitation, planned as an extra. |
+| R-006 | Liked games are only kept in memory. | Solved in work item `discover-and-my-games` (ADR007): the likes are kept per user in Supabase. |
 | TQ-001 | Behaviour of a restart without connection while a session is stored (login-and-account analysis OQ-001). | To be tried on the phone. |
 | R-007 | Switching the reminder on or off cancels all planned notifications, also a pending test notification (settings analysis DEC-005). | To fix: the reminder gets a fixed identifier. |
 | R-008 | `app/(app)/settings.tsx` is long (about 250 lines) and holds profile, appearance, language, reminders and logout. | Split into smaller components if time allows. |
@@ -90,6 +90,7 @@ Impacted files for this work item: `app/login.tsx`, `app/register.tsx`, `app/_la
 | ADR004 | Session storage per platform |
 | ADR005 | Settings persisted with zustand persist, platform specific files |
 | ADR006 | Local notifications with expo-notifications |
+| ADR007 | Likes kept per user in Supabase with row level security |
 
 ## 10. Diagrams
 
@@ -108,6 +109,8 @@ Impacted files for this work item: `app/login.tsx`, `app/register.tsx`, `app/_la
 | settings analysis: CAP-002 to CAP-004, DEC-004 | section 12.2, ADR005 |
 | settings analysis: CAP-005 to CAP-007, DEC-001, DEC-002, DEC-005, INT-SET-001 | section 12.3, ADR006 |
 | settings analysis: CAP-008 | section 12.2 |
+| games analysis: CAP-001 to CAP-006, CAP-008 | section 13 |
+| games analysis: CAP-007, INV-GAM-003, DEC-001 to DEC-003, NFR-SEC-002 | section 13, ADR007 |
 
 ## 12. Settings and notifications (work item `settings-and-notifications`)
 
@@ -138,3 +141,35 @@ Inputs: `.adf/work-items/settings-and-notifications/analysis.md`. The structure 
 ### 12.4 Impacted files
 
 `app/(app)/settings.tsx`, `app/register.tsx`, `src/state/useSettingsStore.ts`, `src/services/notificationService.native.ts`, `src/services/notificationService.ts`, `src/utils/validation.ts`, `src/i18n/translations.ts`, and for tests `cypress/e2e/settings.cy.ts` and `TESTPLAN.md`.
+
+## 13. Discover, My Games and likes per user (work item `discover-and-my-games`)
+
+Inputs: `.adf/work-items/discover-and-my-games/analysis.md`. The building blocks of section 3 stay the same. This section records how the likes are kept per user and what changes in the code.
+
+### 13.1 Data
+
+- The catalogue stays in the table `games` (read only, ADR002).
+- New table `liked_games` (`supabase/liked_games.sql`, ADR007): `user_id` (default `auth.uid()`, references `auth.users`, deleted with the user), `game_id` (text, the same as `String(games.id)`), `created_at`. Primary key (`user_id`, `game_id`), so a user cannot like a game twice (INV-GAM-002).
+- `game_id` is text and has no foreign key to `games`, so it works whatever the type of `games.id` is. A like of a game that is later removed from the catalogue is not shown (the screens only show games that exist in the catalogue).
+- Row level security is on: a user can only read, insert and delete rows with their own `user_id` (INV-GAM-003, NFR-SEC-002). The app never sends a `user_id`; the database fills it in from the session. No secret key is needed (only the publishable key is used).
+
+### 13.2 Code
+
+- `src/services/likedGamesService.ts` (new): `getLikedGameIds()` (newest first), `addLikedGame(id)` (a duplicate counts as success), `removeLikedGame(id)`. All calls to Supabase stay in `src/services` (starter rule).
+- `src/state/useGameStore.ts` (changed): `likedGames`, `likesStatus` (`idle`, `loading`, `ready`, `error`), `loadLikes()`, `likeGame()`, `unlikeGame()` and `clear()`. `likeGame` and `unlikeGame` first call the service and only change the list when that worked (DEC-002). `loadLikes()` reads the ids of the likes and the catalogue and joins them in memory, so the cards show the same data as Discover.
+- Old answers are ignored: a counter changes at every load and every `clear()`. A request that finishes after a logout does not put anything in the list of the next user (AF-GAM-010).
+- `src/state/useAuthStore.ts` (changed): `login`, `register` and `restore` start `loadLikes()`; `logout` calls `clear()` (DEC-003, CAP-007).
+- `app/(app)/index.tsx` and `app/(app)/my-games.tsx` (changed): spinner while `likesStatus` is `idle` or `loading`; messages with a live region when saving, undoing or removing fails; My Games shows an error with "Try again" when loading fails; Discover shows all games in that case (BR-GAM-007).
+- `src/i18n/translations.ts`: four new texts in English and Dutch.
+
+### 13.3 Risks
+
+| ID | Risk | Effect |
+| --- | --- | --- |
+| R-009 | The table `liked_games` must be created by hand in Supabase. Without it the app shows the "could not load" and "could not save" messages. | Run `supabase/liked_games.sql` once. Mention it in the README. |
+| R-010 | `loadLikes()` also fetches the whole catalogue, so Discover and the store both ask for it. | Acceptable for a small catalogue. Share the result later if the catalogue grows. |
+| R-011 | A like needs a connection (DEC-002). | Accepted. |
+
+### 13.4 Impacted files
+
+`supabase/liked_games.sql`, `src/services/likedGamesService.ts`, `src/state/useGameStore.ts`, `src/state/useAuthStore.ts`, `app/(app)/index.tsx`, `app/(app)/my-games.tsx`, `src/i18n/translations.ts`, `cypress/e2e/discover.cy.ts`, `cypress/e2e/login.cy.ts` (TC-45), `TESTPLAN.md`.
