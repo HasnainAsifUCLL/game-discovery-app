@@ -316,8 +316,6 @@ Done:
 
 Planned before the deadline (3 January 2027):
 
-- [ ] Accessibility check with TalkBack on the phone (deadline 31 December 2026)
-- [ ] Test with 2 or 3 users, following the test plan (deadline 1 January 2027)
 - [ ] Final version 1.0.0 and upload of the APK on Toledo (deadline 3 January 2027)
 
 Later, after the course (January 2027). These are outside the scope of the final assignment:
