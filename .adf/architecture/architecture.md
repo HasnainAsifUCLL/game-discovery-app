@@ -74,11 +74,11 @@ Impacted files for this work item: `app/login.tsx`, `app/register.tsx`, `app/_la
 | R-004 | The daily reminder text is fixed in the language at the time it is scheduled. | Decided: plan the reminder again when the language changes (settings analysis DEC-001). |
 | R-005 | `remindersEnabled` can differ from the permission in the operating system. | Decided: check the permission when the Settings screen opens (settings analysis DEC-002). |
 | R-006 | Liked games are only kept in memory. | Solved in work item `discover-and-my-games` (ADR007): the likes are kept per user in Supabase. |
-| TQ-001 | Behaviour of a restart without connection while a session is stored (login-and-account analysis OQ-001). | To be tried on the phone. |
+| TQ-001 | Behaviour of a restart without connection while a session is stored (login-and-account analysis OQ-001). | Answered on a phone: the user stays logged in. |
 | R-007 | Switching the reminder on or off cancels all planned notifications, also a pending test notification (settings analysis DEC-005). | To fix: the reminder gets a fixed identifier. |
 | R-008 | `app/(app)/settings.tsx` is long (about 250 lines) and holds profile, appearance, language, reminders and logout. | Split into smaller components if time allows. |
-| TQ-002 | Does the app follow a change of the dark mode or language of the phone while it is open (settings analysis OQ-001)? | To be tried on the phone. |
-| TQ-003 | Does the daily reminder survive a restart of the phone (settings analysis OQ-002)? | To be tried on the phone. |
+| TQ-002 | Does the app follow a change of the dark mode or language of the phone while it is open (settings analysis OQ-001)? | Answered on a phone: yes, at once. |
+| TQ-003 | Does the daily reminder survive a restart of the phone (settings analysis OQ-002)? | Partly answered: not on a Xiaomi phone after a restart. Mitigation: Story_036. |
 
 ## 9. Decisions
 
@@ -136,6 +136,7 @@ Inputs: `.adf/work-items/settings-and-notifications/analysis.md`. The structure 
   - DEC-005: the reminder is planned with a fixed identifier and cancelled by that identifier, so other notifications stay.
   - DEC-001: when the language changes while the reminder is on, the Settings screen (or the store) calls `enableDailyReminder` again with the texts of the new language.
   - DEC-002: a new function `isNotificationPermissionGranted()` in the service, called when the Settings screen opens. If it returns false and the reminder is on, the reminder is switched off and the "blocked" message is shown. The web version returns false.
+- Story_036 (added after the first phone test): `app/_layout.tsx` plans the reminder again each time the app starts, when the reminder is on and the permission is granted. It uses `enableDailyReminder`, which replaces the reminder with the same identifier, and does not ask for permission. A phone that drops planned notifications after a restart (Xiaomi without Autostart) gets the reminder back as soon as the app is opened.
 - Interfaces stay inside the service layer. The screen never calls expo-notifications directly (rule: no API calls in components).
 
 ### 12.4 Impacted files

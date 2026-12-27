@@ -15,6 +15,7 @@
 8. In the web version, where notifications are not available, the user sees an explanation instead of the notification controls.
 9. The user can reset the settings. Appearance and language go back to "same as the phone", the reminder is switched off and cancelled.
 10. The Settings screen is consistent with the rest of the app (components, light and dark mode) and usable with a screen reader.
+11. When the daily reminder is on, the app plans it again each time the app starts, so a reminder that the phone dropped (for example after a restart) comes back. This never asks for permission. (Added after the first test on a phone, 27 Dec 2026.)
 
 ## Not included here
 

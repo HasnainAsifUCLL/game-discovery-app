@@ -836,6 +836,7 @@ The notification controls only exist in the phone app. The web version shows an 
 | DEC-003 | Rules for the name? | RESOLVED | Not empty and at most 50 characters, on the register screen and in Settings. To build (small). | Developer |
 | DEC-004 | Are settings kept per device or per user? | RESOLVED | Per device. The name belongs to the account. | Developer |
 | DEC-005 | Which notifications are cancelled when the reminder is switched on or off? | RESOLVED | Only the reminder, which gets a fixed identifier. Other notifications stay. To build (small). | Developer |
+| DEC-006 | The reminder did not appear after a phone restart (Xiaomi). What does the app do about it? | RESOLVED | The app plans the reminder again each time it starts while the reminder is on, without asking for permission. Added after the first phone test (27 Dec 2026). To build (small). | Developer |
 | OQ-001 | Does the app follow a change of the dark mode or language of the phone while it is open, when the choice is "same as the phone"? | OPEN | Not known. Test cases TC-21 and TC-24 are to be tried on the phone. | Developer |
 | OQ-002 | Does the daily reminder keep appearing after the phone has been restarted? | OPEN | Not known. To be tried on the phone. | Developer |
 

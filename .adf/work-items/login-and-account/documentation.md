@@ -11,7 +11,7 @@ A user can create an account, log in, stay logged in, and log out. The app scree
 | --- | --- | --- |
 | Story_001 | Create an account with a name, email address and password | Done |
 | Story_002 | Log in with email address and password | Done |
-| Story_003 | Stay logged in after a restart, with a message when the session expired | Doing: the check on the phone is still to be done |
+| Story_003 | Stay logged in after a restart, with a message when the session expired | Done (tried on a phone) |
 | Story_004 | Log out | Done |
 | Story_005 | App screens closed to visitors | Done |
 | Story_006 | Email address must have the form text@domain.tld | Done |
@@ -48,8 +48,8 @@ A user can create an account, log in, stay logged in, and log out. The app scree
 
 ## Known limitations and open points
 
-- **Open question OQ-001:** what happens when the app starts without a connection while a session is stored. To be tried on the phone (TC-46) and written into `analysis.md`.
-- **Still to be tried by hand on the phone:** TC-08 (login kept after a restart), TC-46, TC-47 (TalkBack) and TC-48 (an address with a space).
+- **OQ-001 (answered):** when the app starts without a connection while a session is stored, the user stays logged in (tried on a phone, TC-46).
+- **Tried on a phone (Xiaomi, 27 Dec 2026):** TC-08 (login kept after a restart), TC-46 (restart without connection: the user stays logged in) and TC-48 (an address with a space is refused) passed. **Still to be tried:** TC-47 (TalkBack).
 - **No forgot password** (DEC-001). Planned for a later version because it needs an email setup in Supabase.
 - **Announced messages work on Android and the web, not on iOS** (CR-001).
 - **Liked games are kept in memory only.** They are lost on restart and on logout (planned as an extra).

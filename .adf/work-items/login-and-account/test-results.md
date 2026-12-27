@@ -7,10 +7,10 @@
 
 | Result | Number |
 | --- | ---: |
-| Passed | 17 |
+| Passed | 20 |
 | Failed | 0 |
 | Not run yet (Cypress) | 0 |
-| Not run yet (manual on the phone) | 4 |
+| Not run yet (manual on the phone) | 1 (TC-47, TalkBack) |
 
 The developer's earlier full run of all specs gave 29 of 30 passed. The one failure (TC-36) was an error in the test, which was fixed. The run of `login.cy.ts` after the fix gave 12 of 12 passed. The other specs (discover 8, navigation 1, settings 9) all passed in the full run.
 
@@ -35,17 +35,17 @@ The developer's earlier full run of all specs gave 29 of 30 passed. The one fail
 | Story_002 | TC-03 Empty login form | Passed | Cypress run |
 | Story_002 | TC-04 Log in with the test account | Passed | Cypress run |
 | Story_002 | TC-43 No connection | Passed | Cypress run |
-| Story_003 | TC-08 Login kept after a restart | Not run | Manual on the phone |
+| Story_003 | TC-08 Login kept after a restart | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer |
 | Story_003 | TC-39 Session expired message | Passed | Cypress run |
 | Story_003 | TC-40 No message for a new visitor | Passed | Cypress run |
-| Story_003 | TC-46 Restart without connection | Not run | Manual on the phone, answers OQ-001 |
+| Story_003 | TC-46 Restart without connection | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer. With flight mode on the user stays logged in (answer to OQ-001) |
 | Story_004 | TC-07 Log out | Passed | Cypress run |
 | Story_004 | TC-45 Liked games cleared | Passed | Cypress run |
 | Story_005 | TC-01 Login screen when logged out | Passed | Cypress run |
 | Story_005 | TC-44 Screens closed for a visitor | Passed | Cypress run |
 | Story_006 | TC-36 Invalid email on login | Passed | Cypress run, after the fix |
 | Story_006 | TC-37 Invalid email on register | Passed | Cypress run |
-| Story_006 | TC-48 Email with a space | Not run | Manual on the phone |
+| Story_006 | TC-48 Email with a space | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer |
 | Story_007 | TC-38 Logging out fails | Passed | Cypress run (answer 500 on the logout request) |
 | Story_008 | TC-47 TalkBack on login and register | Not run | Manual on the phone |
 | Story_009 | TC-04 Log in with the test account | Passed | Cypress run |

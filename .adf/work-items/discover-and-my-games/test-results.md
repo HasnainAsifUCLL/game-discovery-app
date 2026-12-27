@@ -10,7 +10,9 @@
 | Passed (Cypress) | 13 |
 | Failed | 0 |
 | Not run yet (Cypress) | 0 |
-| Not run yet (manual on the phone) | 4 |
+| Passed (manual on the phone) | 2 (TC-60 and the restart part of TC-61) |
+| Failed (manual on the phone) | 0 |
+| Not run yet (manual on the phone) | 3 (the other phone part of TC-61, TC-13 again after the fixes, TC-33) |
 
 ## Before the run
 
@@ -35,16 +37,16 @@ The table was created with `supabase/liked_games.sql` in the SQL editor of the S
 | Story_026 | TC-34 Undo a like | Passed | Cypress run |
 | Story_026 | TC-57 Saving a like fails | Passed | Cypress run |
 | Story_027 | TC-11, TC-35 | Passed | Cypress run |
-| Story_028 | TC-13 Discover without internet | Not run | Manual on the phone. The first try found two faults (see Defects), fixed, to be tried again with a new build |
+| Story_028 | TC-13 Discover without internet | Failed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer. Found two faults (see Defects): the badge stayed offline and the loading did not stop. Fixed, to be tried again with a new build |
 | Story_028 | TC-62 Badge after a failed load | Not run | Cypress, new |
 | Story_028 | TC-63 Loading takes too long | Not run | Cypress, new |
 | Story_029 | TC-14 My Games is empty at first | Passed | Cypress run |
 | Story_029 | TC-15 A liked game appears | Passed | Cypress run |
-| Story_029 | TC-60 Newest like first | Not run | Manual on the phone |
+| Story_029 | TC-60 Newest like first | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer |
 | Story_030 | TC-35 Remove a game | Passed | Cypress run |
 | Story_030 | TC-58 Removing fails | Passed | Cypress run |
 | Story_031 | TC-56 Likes kept per user | Passed | Cypress run |
-| Story_031 | TC-61 Likes after a restart and on another phone | Not run | Manual on the phone |
+| Story_031 | TC-61 Likes after a restart and on another phone | Partly passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer: the likes stay after closing the app and opening it again. Logging in on another phone or in the browser was not tried yet |
 | Story_032 | TC-56 | Passed | Cypress run |
 | Story_033 | TC-45 Another user does not see the likes | Passed | Cypress run |
 | Story_034 | TC-59 Likes cannot be loaded | Passed | Cypress run |

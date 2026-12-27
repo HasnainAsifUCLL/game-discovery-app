@@ -2,7 +2,7 @@
 
 > Written by the features agent. Sources: `requirements.md`, `analysis.md`, `analysis-open-questions.md`, `.adf/architecture/architecture.md` (section 12) and ADR005, ADR006, `.adf/project-context.md`.
 > Story numbers continue after the stories of `login-and-account` (Story_001 to Story_009), so a story id in the code points to one story only.
-> Stories 010, 012 to 019 (except where noted) describe behaviour that is already built. Stories 011, 020, 021 and 022 need a small code change.
+> Stories 010, 012 to 019 (except where noted) describe behaviour that is already built. Stories 011, 020, 021 and 022 need a small code change. Story_036 was added after the first test on a phone (27 Dec 2026); its number follows the stories of `discover-and-my-games` (Story_024 to Story_035).
 > Existing test cases are `TC-16` to `TC-33` in `TESTPLAN.md`. New cases are added by the test agent.
 
 ## Epic 1: Profile, appearance and language
@@ -191,6 +191,21 @@ Source requirements: requirements 5 to 8.
 - **Regression suite:** No, manual check.
 - **Requirement:** requirement 5. Analysis: DEC-005, BR-SET-010, INV-SET-004.
 - **Code change:** small. The reminder gets a fixed identifier.
+
+### Story_036: Plan the reminder again when the app starts
+
+- **Epic:** Notifications
+- **Dependencies:** Story_016, Story_022
+- **Description:** As a user, I want my daily reminder to keep working, even when the phone has dropped it, so that I do not miss it.
+- **Acceptance criteria:**
+  1. Given the reminder is on and the permission is granted, when the app starts, then the reminder is planned again for 18:00 in the language in use, and replaces the existing one (there is still only one).
+  2. Given the reminder is off, or the permission is not granted, when the app starts, then nothing is planned and the user is not asked for permission.
+  3. Given planning fails, then the user sees nothing and the app starts as usual.
+- **Test scenarios:** restart the app with the reminder on and see the reminder the next day (new, manual on the phone, TC-64).
+- **Regression suite:** No, manual check.
+- **Requirement:** requirement 11. Analysis: DEC-006, INV-SET-004, BR-SET-008.
+- **Code change:** small. One effect in `app/_layout.tsx`.
+- **Out of scope:** a reminder that comes back after a restart when the app is never opened again (this depends on the phone: Autostart on Xiaomi).
 
 ## Epic 3: Quality of the Settings screen
 

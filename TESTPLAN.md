@@ -697,6 +697,18 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The test notification still appears after 5 seconds.
 
+### TC-64: Reminder planned again when the app starts
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Switch the daily reminder on in Settings.
+2. Close the app completely and open it again.
+3. Wait for 18:00 (do not restart the phone).
+
+**Expected result:** The reminder appears at 18:00, once. On a Xiaomi phone, also give the app the "Autostart" right and "No restrictions" for the battery.
+
 ---
 
 ## 7. Consistent UX and UI

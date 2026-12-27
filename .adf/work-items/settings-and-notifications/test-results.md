@@ -8,9 +8,10 @@
 | Result | Number |
 | --- | ---: |
 | Passed (Cypress, reported by the developer) | 13 |
-| Failed | 0 |
+| Passed (manual on the phone) | 6 |
+| Failed (manual on the phone) | 1 (TC-28, see Defects) |
 | Not run yet (Cypress) | 0 |
-| Not run yet (manual on the phone) | 10 |
+| Not run yet (manual on the phone) | 4 (TC-29, TC-52, TC-33 and TC-64) |
 
 The developer reported that all Cypress tests passed after the develop step, including TC-49 and TC-50. The test step added TC-54 and TC-55. In the run of `settings.cy.ts` (11 of 12 passed) TC-55 passed and TC-54 failed because of a wrong expectation in the test (see Defects). TC-54 was corrected and the run of `settings.cy.ts` was repeated: all tests passed (reported by the developer).
 
@@ -34,24 +35,26 @@ The developer reported that all Cypress tests passed after the develop step, inc
 | Story_011 | TC-50 Same on the register screen | Passed | Cypress run |
 | Story_012 | TC-19 Dark mode | Passed | Cypress run |
 | Story_012 | TC-20 Dark mode remembered | Passed | Cypress run |
-| Story_012 | TC-21 Follows the phone | Not run | Manual on the phone (OQ-001) |
+| Story_012 | TC-21 Follows the phone | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer. The app follows at once (OQ-001) |
 | Story_013 | TC-22 Dutch | Passed | Cypress run |
 | Story_013 | TC-23 Dutch remembered | Passed | Cypress run |
 | Story_013 | TC-55 Every tab in Dutch | Passed | Cypress run |
-| Story_014 | TC-24 Language follows the phone | Not run | Manual on the phone (OQ-001) |
+| Story_014 | TC-24 Language follows the phone | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer. The app follows at once (OQ-001) |
 | Story_015 | TC-25 Reset | Passed | Cypress run |
-| Story_016 | TC-28 Turn on the reminder | Not run | Manual on the phone (OQ-002) |
+| Story_016 | TC-28 Turn on the reminder | Failed | The switch could be turned on, but no reminder appeared at 18:00 after the phone had been restarted (Xiaomi). See Defects |
 | Story_016 | TC-29 Turn off the reminder | Not run | Manual on the phone |
-| Story_017 | TC-27 Test notification | Not run | Manual on the phone |
+| Story_017 | TC-27 Test notification | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer |
 | Story_018 | TC-26 Web explains notifications only on the phone | Passed | Cypress run |
-| Story_019 | TC-30 Notifications blocked | Not run | Manual on the phone |
-| Story_020 | TC-51 Permission withdrawn later | Not run | Manual on the phone |
+| Story_019 | TC-30 Notifications blocked | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer |
+| Story_020 | TC-51 Permission withdrawn later | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer |
 | Story_021 | TC-52 Reminder follows the language | Not run | Manual on the phone |
-| Story_022 | TC-53 Switching the reminder keeps a test notification | Not run | Manual on the phone |
+| Story_022 | TC-53 Switching the reminder keeps a test notification | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer |
+| Story_036 | TC-64 Reminder planned again when the app starts | Not run | Manual on the phone, with a new build |
 | Story_023 | TC-33 Consistent look, labels, TalkBack | Not run | Manual on the phone (live regions from CR-S01 are only checked there) |
 
 ## Defects
 
+- **Found on the phone:** the daily reminder did not appear at 18:00 on a Xiaomi phone that had been restarted about an hour before (TC-28, OQ-002). The code plans the reminder correctly. After a restart Android removes planned notifications, and Xiaomi only lets the app restore them with the Autostart right and without battery restriction. Reaction: Story_036 (the app plans the reminder again each time it starts, new code), and a note in the README. The reminder still has to be tried once without a restart.
 - **Test error found and solved:** TC-54 first expected "Something went wrong.". The screenshot of the failed run shows the app answers "No connection. Check your internet and try again." under the name field, no "Saved." and the typed name stays in the field. Supabase treats a server error 500 as a temporary network error, so the app is right and the test was wrong. The test now expects the no-connection text.
 - No defects in the app. The only finding of this work item (CR-S01, messages without a live region) was fixed in the code review. It is checked with TalkBack in TC-33.
 

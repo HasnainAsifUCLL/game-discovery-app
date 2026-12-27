@@ -7,7 +7,7 @@
 | 3 | Story_026 | Like a game and undo | Discover | Done |
 | 4 | Story_027 | Hide liked games and show empty states | Discover | Done |
 | 5 | Story_028 | Catalogue cannot be loaded | Discover | Doing |
-| 6 | Story_029 | Show the liked games, newest first | My Games | Doing |
+| 6 | Story_029 | Show the liked games, newest first | My Games | Done |
 | 7 | Story_030 | Remove a game | My Games | Done |
 | 8 | Story_031 | Keep the likes per user in the database | Likes per user | Doing |
 | 9 | Story_032 | Load the likes after login | Likes per user | Done |

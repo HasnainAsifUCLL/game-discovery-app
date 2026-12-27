@@ -15,9 +15,9 @@ The user discovers games one at a time, likes them and finds them again in My Ga
 | Story_026 | Like a game and undo, with messages when it fails | Done |
 | Story_027 | Liked games are not shown on Discover again | Done |
 | Story_028 | Message and "Try again" when the catalogue cannot be loaded | Doing: phone check to be done |
-| Story_029 | My Games shows the liked games, newest first | Doing: TC-60 on the phone |
+| Story_029 | My Games shows the liked games, newest first | Done (tried on a phone) |
 | Story_030 | Remove a game, with a message when it fails | Done |
-| Story_031 | Likes are saved per user in the database | Doing: TC-61 on the phone |
+| Story_031 | Likes are saved per user in the database | Doing: likes stay after a restart (tried on a phone); logging in on another phone not tried yet |
 | Story_032 | Likes are loaded after login, with a spinner | Done |
 | Story_033 | The likes of one user are never shown to another | Done |
 | Story_034 | Message and "Try again" when the likes cannot be loaded | Done |
@@ -50,7 +50,7 @@ The user discovers games one at a time, likes them and finds them again in My Ga
 
 - `npx tsc --noEmit`: no errors in the app code.
 - **Cypress:** the developer ran all four specs: 42 of 43 passed. TC-12 failed in that run because the test started while the spinner was still shown (a test error: the test now waits for the first game). `discover.cy.ts` was run again: 12 of 12 passed. All 13 cases of this work item (TC-09, 10, 11, 12, 14, 15, 34, 35, 45, 56, 57, 58, 59) have passed.
-- **Manual on the phone:** TC-13, TC-60, TC-61 and the TalkBack check, all not done yet.
+- **Manual on the phone (Xiaomi):** TC-60 passed and TC-61 passed for closing and opening the app. TC-13 (no internet) found two faults that are fixed since (the database badge and the loading that did not stop) and has to be tried again with a new build. Not done yet: TC-61 on another phone or in the browser, and the TalkBack check.
 - Details per case: `test-results.md` and `TESTPLAN.md`.
 
 ## Known limitations and open points

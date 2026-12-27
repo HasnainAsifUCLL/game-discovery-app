@@ -33,6 +33,11 @@
 - `TESTPLAN.md`: TC-49, TC-50 and the manual phone cases TC-51 (permission withdrawn later), TC-52 (reminder follows the language), TC-53 (switching the reminder does not remove a test notification).
 - Other cases that the stories call "new" (saving the name fails, every tab in Dutch, light mode while the phone is dark, and so on) are left to the test agent.
 
+## Rework after the first phone test (Story_036)
+
+- On a Xiaomi phone the reminder did not appear at 18:00 after the phone had been restarted (TC-28, OQ-002). New Story_036: when the app starts and the reminder is on and the permission is granted, the app plans the reminder again (`app/_layout.tsx`). The existing reminder is replaced because it has the same identifier, and no permission is asked.
+- New manual case TC-64 in `TESTPLAN.md`. Not tried yet (needs a new build).
+
 ## How it was checked
 
 - `npx tsc --noEmit`: no errors in the app code. The `*.stories.tsx` files give the same Storybook module errors as before in this environment; not checked on Windows.

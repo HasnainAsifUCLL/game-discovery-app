@@ -13,15 +13,16 @@ The Settings screen lets the user change the name, choose light or dark mode, ch
 | Story_011 | The name has at most 50 characters (register and Settings) | Done (tested in Cypress) |
 | Story_012 | Light, dark or the same as the phone | Done |
 | Story_013 | English or Dutch, or the same as the phone | Done |
-| Story_014 | Follow the phone (settings takeover) | Doing: phone check still to be done |
+| Story_014 | Follow the phone (settings takeover) | Done (tried on a phone) |
 | Story_015 | Reset the settings | Done |
-| Story_016 | Switch the daily reminder on and off | Doing: phone check still to be done |
-| Story_017 | Send a test notification | Doing: phone check still to be done |
+| Story_016 | Switch the daily reminder on and off | Doing: the reminder did not appear after a restart on a Xiaomi phone (see limitations) |
+| Story_017 | Send a test notification | Done (tried on a phone) |
 | Story_018 | Explain on the web that notifications only work in the phone app | Done |
-| Story_019 | Tell the user when notifications are blocked | Doing: phone check still to be done |
-| Story_020 | Check the permission when Settings opens | Doing: phone check still to be done |
+| Story_019 | Tell the user when notifications are blocked | Done (tried on a phone) |
+| Story_020 | Check the permission when Settings opens | Done (tried on a phone) |
 | Story_021 | Plan the reminder again when the language changes | Doing: phone check still to be done |
-| Story_022 | Switching the reminder cancels only the reminder | Doing: phone check still to be done |
+| Story_022 | Switching the reminder cancels only the reminder | Done (tried on a phone) |
+| Story_036 | Plan the reminder again when the app starts | Doing: to be tried with a new build |
 | Story_023 | Consistent look and usable with a screen reader | Doing: TalkBack check still to be done |
 
 ## What changed for the user
@@ -53,12 +54,12 @@ The Settings screen lets the user change the name, choose light or dark mode, ch
 - `npx tsc --noEmit`: no errors in the app code.
 - Cypress: all specs passed, including `settings.cy.ts` (12 of 12: TC-16, 17, 18, 49, 54, 19, 20, 22, 55, 23, 25, 26) and TC-50 in `login.cy.ts`. Run by the developer on Windows.
 - One test error was found and fixed along the way: TC-54 expected the wrong error text (the app is right). See `test-results.md`.
-- **Not tested yet:** the notification stories and the follow-the-phone cases (10 manual checks, TC-21, 24, 27 to 30, 33, 51 to 53). They cannot run in Cypress.
+- **Tried on a phone (Xiaomi, build of 27 Dec 2026):** TC-21, 24, 27, 30, 51 and 53 passed. TC-28 failed (no reminder at 18:00 after a restart, see OQ-002). **Not tried yet:** TC-29, TC-52 (the reminder in Dutch at 18:00), TC-33 (TalkBack and look) and TC-64.
 
 ## Known limitations and open points
 
-- **OQ-001:** does the app follow a change of the phone's dark mode or language while it is open? To be tried on the phone (TC-21, TC-24).
-- **OQ-002:** does the reminder keep coming after a phone restart? To be tried on the phone (TC-28).
+- **OQ-001 (answered):** the app follows a change of the phone's dark mode or language at once, while it is open.
+- **OQ-002 (partly answered):** on a Xiaomi phone the reminder did not appear after the phone had been restarted. Xiaomi only restores planned notifications when the app has the Autostart right and no battery restriction. The app now plans the reminder again each time it starts (Story_036). Still to try without a restart.
 - **Reminder text and the phone language (CR-S03):** with "same as the phone", the reminder text follows a language change of the phone only after the Settings screen has been shown again.
 - **Failing to plan the reminder** after a language change gives no message (CR-S02).
 - **Older builds (CR-S06):** a reminder planned by an old build cannot be cancelled by the new code. Install the final APK fresh.
@@ -68,7 +69,7 @@ The Settings screen lets the user change the name, choose light or dark mode, ch
 
 ## Follow-up recommendations
 
-1. Do the 10 phone checks and write the results in `TESTPLAN.md` and in the tracker (stories 014, 016 to 023 stay "Doing" until then).
+1. Build a new APK with Story_036 and try TC-64, TC-52 and TC-29 on the phone, plus TalkBack (TC-33). Stories 016, 021, 023 and 036 stay "Doing" until then.
 2. Add a try and catch around planning the reminder in the language effect (CR-S02).
 3. Split `settings.tsx` into smaller components if time allows (CR-S07).
 4. In the final README, name these two native features (settings takeover and notifications) and describe how to test them (see the test steps in `test-results.md`).

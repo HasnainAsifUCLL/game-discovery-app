@@ -4,7 +4,7 @@
 | ---: | --- | --- | --- | --- |
 | 1 | Story_001 | Create an account | Access to the app | Done |
 | 2 | Story_002 | Log in | Access to the app | Done |
-| 3 | Story_003 | Stay logged in after a restart | Access to the app | Doing |
+| 3 | Story_003 | Stay logged in after a restart | Access to the app | Done |
 | 4 | Story_004 | Log out | Access to the app | Done |
 | 5 | Story_005 | Protect the app screens | Access to the app | Done |
 | 6 | Story_006 | Check the email address properly | Better login and register screens | Done |
