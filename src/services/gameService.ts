@@ -40,7 +40,7 @@ export async function getGameById(id: string): Promise<Game | undefined> {
   return data ? toGame(data) : undefined;
 }
 
-const GAME_COLUMNS = 'id, title, pegi, description, playtime_hours, genres, platforms';
+const GAME_COLUMNS = 'id, title, pegi, description, playtime_hours, genres, platforms, image_url';
 
 interface GameRow {
   id: number | string;
@@ -50,6 +50,7 @@ interface GameRow {
   pegi: number;
   description: string;
   playtime_hours: number;
+  image_url?: string;
 }
 
 function toGame(row: GameRow): Game {
@@ -61,6 +62,7 @@ function toGame(row: GameRow): Game {
     pegi: row.pegi,
     description: row.description,
     playtimeHours: row.playtime_hours,
+    imageUrl: row.image_url ?? undefined,
   };
 }
 

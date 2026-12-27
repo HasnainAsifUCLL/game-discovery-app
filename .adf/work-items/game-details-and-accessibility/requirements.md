@@ -5,7 +5,7 @@
 
 ## Requirements
 
-1. The user can open a detail screen for a game by pressing its card on Discover or in My Games. The detail screen shows title, genres, platforms, PEGI rating, playing time and the full description.
+1. The user sees the details of a game by scrolling down on Discover (full description, playing time, platforms and PEGI rating under the card) and by pressing a card in My Games, which opens a detail screen with the same information.
 2. The detail screen loads the game by its id through a service. While loading the user sees a spinner. When loading fails the user sees a message and "Try again". When the game does not exist the user sees a message.
 3. The user can go back from the detail screen to the screen they came from.
 4. The game cards show the platforms next to the genres, PEGI rating and playing time, and look consistent on Discover, My Games and the detail screen, in light and dark mode.
@@ -14,7 +14,9 @@
 7. The pure logic of the app (the checks in `src/utils/validation.ts` and the time limit in `src/services/withTimeout.ts`) has unit tests that run with Cypress.
 8. The few `as` assumptions in the starter components get a short comment that explains them (development guideline: no `as` without a comment).
 9. The app gets a new colour theme (red and navy) in light and dark mode. Every text and background pair has a contrast of at least 4.5:1. The colours are changed in one place (`src/theme.ts`).
-10. A pre-commit hook runs the type check and the unit tests before every commit (lesson: run tests before commit).
+10. A pre-commit hook runs the unit tests before every commit (lesson: run tests before commit).
+11. Each game has an image (a link stored in the database). It is shown on the card and on the detail screen. When there is no image, or it cannot be loaded, a coloured block with the first letter of the title is shown.
+12. On Discover the user can swipe the card to the right to like and to the left to skip, as well as use the buttons. The buttons stay, so the app also works with a screen reader.
 
 ## Not included here
 

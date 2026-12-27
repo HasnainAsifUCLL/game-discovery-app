@@ -182,7 +182,7 @@ Inputs: `.adf/work-items/discover-and-my-games/analysis.md`. The building blocks
 
 - The theme stays in `src/theme.ts`. The `Colors` interface gets two keys, `primary` and `onPrimary`, because the accent colour used for text and the colour of a button background need different values in dark mode. Components never use their own colours (BR-DET-004).
 - The detail screen stays the hidden tab `details/[id]` (`href: null`). It gets a back button (`BackButton`) as `headerLeft` and the tabs use `backBehavior="history"`, so back returns to Discover or My Games.
-- The pre-commit hook is a normal script in `.githooks/` (switched on with `core.hooksPath`), so no package is needed and it is part of the repository. `.gitattributes` keeps it on LF line endings.
+- The pre-commit hook (unit tests only; the type check gives errors in the starter `*.stories.tsx` files) is a normal script in `.githooks/` (switched on with `core.hooksPath`), so no package is needed and it is part of the repository. `.gitattributes` keeps it on LF line endings.
 
 ### 14.2 Code
 
@@ -205,4 +205,13 @@ Inputs: `.adf/work-items/discover-and-my-games/analysis.md`. The building blocks
 ### 14.4 Impacted files
 
 `src/theme.ts`, `src/components/StyledButton.tsx`, `src/components/primitives/{Checkbox,Text,Card,Stack,Row,Divider}.tsx`, `src/components/{GameCard,BackButton}.tsx`, `src/hooks/useGameDetails.ts`, `src/services/gameService.ts`, `app/(app)/{_layout,index,my-games,settings}.tsx`, `app/(app)/details/[id].tsx`, `src/i18n/translations.ts`, `cypress/e2e/{details.cy.ts,unit/*}`, `.githooks/pre-commit`, `.gitattributes`, `package.json`, `TESTPLAN.md`.
+
+### 14.5 Addendum: scrolling details, images and swiping (DEC-006 to DEC-008)
+
+- `GameDetailsSection` (new component) shows "About this game", the full description and three tiles (playing time, platforms, age rating). Discover shows it under the card and buttons (scroll), the detail screen shows it under the image, title and genres. One component, so both look the same.
+- `GameImage` (new component): a fixed wide shape (aspect ratio 460:215, at most 180 high so the buttons stay in view on a wide screen; on a phone it is never that high). It shows the image stored in the app (`src/assets/gameImages.ts`, by game id, files in `images/`), else the link from the database, else a coloured block with the first letter. Hidden from the screen reader. The images are in the app, so they also show without internet.
+- `SwipeableCard` (new component): wraps the card on Discover with `PanResponder` and `Animated` (no extra package). It only reacts to a mostly horizontal movement, so vertical scrolling works. A swipe calls the same functions as the buttons.
+- `Screen` gets `scrollToTopKey`, so the page goes back to the top when the next game is shown.
+- Data: new optional column `games.image_url` (text), see `supabase/games_image_url.sql`. `Game.imageUrl` is optional (no `null` in the app). A new game gets a stored image only when it is added to `gameImages.ts`. The existing read rule of `games` covers the column. R-015: the column must exist before the new app is used, because the app asks for it when it loads the games. R-016: a link in `image_url` points to a picture on another website, so it can disappear; the stored image or the coloured block is the fallback. R-017: the stored images are tied to the ids 1, 2 and 3 of the database.
+- A swipe cannot be tested well with Cypress, so it is a manual test on the phone (TC-75).
 

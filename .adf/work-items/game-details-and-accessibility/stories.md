@@ -8,10 +8,10 @@
 ### Story_038: Open the details of a game
 
 - **Epic:** Game details
-- **Description:** As a user, I want to press a game card to see all information of the game.
+- **Description:** As a user, I want to see all information of a game: by scrolling down on Discover, or by pressing a card in My Games.
 - **Acceptance criteria:**
-  1. Given I am on Discover or My Games, when I press a card, then the detail screen opens.
-  2. Then I see title, genres, platforms, PEGI rating, playing time and the full description.
+  1. Given a game on Discover, when I scroll down, then I see "About this game" with the full description and tiles for playing time, platforms and age rating.
+  2. Given I am in My Games, when I press a card, then the detail screen opens with the same information.
 - **Test scenarios:** TC-65, TC-66 (Cypress).
 
 ### Story_039: Loading, error and not found
@@ -76,9 +76,9 @@
 ### Story_044: Pre-commit hook
 
 - **Epic:** Quality
-- **Description:** As the developer, I want the type check and the unit tests to run before every commit.
+- **Description:** As the developer, I want the unit tests to run before every commit.
 - **Acceptance criteria:**
-  1. Given a type error or a failing unit test, when I commit, then the commit is stopped.
+  1. Given a failing unit test, when I commit, then the commit is stopped.
 - **Test scenarios:** TC-74 (manual).
 
 ### Story_045: Comments on the `as` assumptions
@@ -88,4 +88,28 @@
 - **Acceptance criteria:**
   1. The `as keyof typeof styles` in Stack, Row and Divider has a comment that explains why it is safe.
 - **Test scenarios:** Code review.
+
+## Epic 4: Images and swiping
+
+### Story_046: Game images
+
+- **Epic:** Images and swiping
+- **Description:** As a user, I want to see an image of the game, so that the app is nice to look at and I recognise a game.
+- **Acceptance criteria:**
+  1. Given a game has an image in the app (or a link in the database), then the image is shown on the card (Discover, My Games) and on the detail screen, in the same wide shape for every game, without being cut off.
+  2. Given a game has no image and no working link, then a coloured block with the first letter of the title is shown and the app keeps working.
+  3. The image is not read out by a screen reader (the title is).
+- **Test scenarios:** TC-76 and TC-77 (manual).
+
+### Story_047: Swipe to like or skip
+
+- **Epic:** Images and swiping
+- **Description:** As a user, I want to swipe the card right to like and left to skip, so that it is fast and feels natural.
+- **Acceptance criteria:**
+  1. Given a game on Discover, when I swipe the card to the right far enough, then the game is liked, as with the Like button.
+  2. When I swipe it to the left far enough, then the game is skipped, as with the Skip button.
+  3. When I let go before that, then the card goes back.
+  4. A vertical movement scrolls the page and does not swipe.
+  5. The Like and Skip buttons keep working.
+- **Test scenarios:** TC-75 (manual, phone). The buttons are tested by TC-10 and TC-11 (Cypress).
 

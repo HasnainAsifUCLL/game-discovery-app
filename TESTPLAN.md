@@ -747,15 +747,15 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 ## 8. Game details
 
-### TC-65: Open the details from Discover
+### TC-65: Details under the card on Discover
 
 **Where:** Both · **Cypress:** Yes
 
 **Steps**
 
-1. Open Discover and press the game card.
+1. Open Discover and scroll down.
 
-**Expected result:** The detail screen opens with the title, genres, platforms, PEGI rating, playing time and the full description ("About this game").
+**Expected result:** Under the card and the buttons you see "About this game" with the full description and tiles for playing time, platforms and age rating.
 
 ### TC-66: Open the details from My Games
 
@@ -774,9 +774,9 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Steps**
 
-1. Open the details of a game and press "Back".
+1. Like a game, open My Games, press the card and then "Back".
 
-**Expected result:** You are on the screen you came from.
+**Expected result:** You are in My Games again.
 
 ### TC-68: Game does not exist
 
@@ -794,7 +794,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Steps**
 
-1. Open the details of a game without a connection (phone: flight mode).
+1. Open the details of a game from My Games without a connection (phone: flight mode).
 2. Switch the connection on and press "Try again".
 
 **Expected result:** First "Could not load this game" and a "Try again" button, after that the game is shown.
@@ -851,8 +851,41 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 **Steps**
 
 1. Run `git config core.hooksPath .githooks` once.
-2. Make a type error on purpose (for example `const a: number = 'x';`) and run `git commit`.
-3. Remove the error and commit again.
+2. Make a unit test fail on purpose (for example change `50` to `49` in `cypress/e2e/unit/validation.cy.ts`) and run `git commit`.
+3. Undo the change and commit again.
 
-**Expected result:** Step 2: the type check fails and the commit is stopped. Step 3: type check and unit tests pass and the commit is made.
+**Expected result:** Step 2: "pre-commit: unit tests failed, commit stopped." and no commit is made. Step 3: the unit tests pass and the commit is made.
 
+### TC-75: Swipe to like or skip
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. On Discover, drag the card slowly to the right and let go before halfway.
+2. Swipe the card to the right.
+3. Swipe the next card to the left.
+4. Scroll down with your finger on the card.
+
+**Expected result:** 1: the card goes back. 2: the game is liked ("Added to My Games"). 3: the game is skipped. 4: the page scrolls and nothing is liked or skipped. The buttons still work.
+
+### TC-76: Images
+
+**Where:** Both · **Cypress:** No
+
+**Steps**
+
+1. Open Discover, My Games and a detail screen.
+
+**Expected result:** Every game shows its image on the card and on the detail screen. All images have the same wide shape and nothing is cut off.
+
+### TC-77: Images without internet
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Open the app and look at My Games with at least one liked game.
+2. Switch on flight mode, close the app completely, open it again and open My Games.
+
+**Expected result:** The images are still shown (they are stored in the app). A game without an image shows a coloured block with the first letter of the title. Nothing breaks.

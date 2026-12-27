@@ -51,6 +51,7 @@ const en = {
   'discover.undo': 'Undo',
   'discover.likeFailed': 'Could not save your like. Try again.',
   'discover.undoFailed': 'Could not undo your like. Try again.',
+  'discover.swipeHint': 'Swipe right to like, left to skip. Scroll down for more about this game.',
   'common.loading': 'Loading',
 
   'myGames.eyebrow': 'YOUR COLLECTION',
@@ -69,6 +70,8 @@ const en = {
   'details.back': 'Back',
   'details.genres': 'Genres',
   'details.platforms': 'Platforms',
+  'details.playtime': 'Playtime',
+  'details.age': 'Age rating',
   'details.description': 'About this game',
   'details.errorTitle': 'Could not load this game',
   'details.notFoundTitle': 'Game not found',
@@ -159,6 +162,7 @@ const nl: Record<TranslationKey, string> = {
   'discover.undo': 'Ongedaan maken',
   'discover.likeFailed': 'Je like kon niet worden opgeslagen. Probeer opnieuw.',
   'discover.undoFailed': 'Je like kon niet ongedaan worden gemaakt. Probeer opnieuw.',
+  'discover.swipeHint': 'Swipe naar rechts om te liken, naar links om over te slaan. Scroll omlaag voor meer over deze game.',
   'common.loading': 'Laden',
 
   'myGames.eyebrow': 'JOUW COLLECTIE',
@@ -177,6 +181,8 @@ const nl: Record<TranslationKey, string> = {
   'details.back': 'Terug',
   'details.genres': 'Genres',
   'details.platforms': 'Platformen',
+  'details.playtime': 'Speeltijd',
+  'details.age': 'Leeftijd',
   'details.description': 'Over deze game',
   'details.errorTitle': 'Deze game laden mislukt',
   'details.notFoundTitle': 'Game niet gevonden',

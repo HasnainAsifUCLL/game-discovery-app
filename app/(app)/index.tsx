@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Stack as RouterStack, useRouter } from 'expo-router';
+import { Stack as RouterStack } from 'expo-router';
 import { Screen } from '../../src/components/primitives/Screen';
 import { Stack } from '../../src/components/primitives/Stack';
 import { Row } from '../../src/components/primitives/Row';
@@ -9,6 +9,8 @@ import { Spinner } from '../../src/components/primitives/Spinner';
 import { EmptyState } from '../../src/components/primitives/EmptyState';
 import { StyledButton } from '../../src/components/StyledButton';
 import { GameCard } from '../../src/components/GameCard';
+import { GameDetailsSection } from '../../src/components/GameDetailsSection';
+import { SwipeableCard } from '../../src/components/SwipeableCard';
 import { getDiscoverGames } from '../../src/services/gameService';
 import { Game } from '../../src/types/game';
 import { useGameStore } from '../../src/state/useGameStore';
@@ -17,7 +19,6 @@ import { useTranslation } from '../../src/hooks/useTranslation';
 
 export default function DiscoverScreen() {
   const colors = useColors();
-  const router = useRouter();
   const { t } = useTranslation();
   const [games, setGames] = useState<Game[]>([]);
   const [index, setIndex] = useState<number>(0);
@@ -108,7 +109,7 @@ export default function DiscoverScreen() {
   }
 
   return (
-    <Screen padding="lg">
+    <Screen padding="lg" scrollToTopKey={game === undefined ? '' : game.id}>
       <RouterStack.Screen options={{ title: t('tab.discover') }} />
       <Stack gap="md">
         <Stack>
@@ -177,7 +178,9 @@ export default function DiscoverScreen() {
           />
         ) : (
           <>
-            <GameCard game={game} onPress={() => router.push(`/details/${game.id}`)} />
+            <SwipeableCard onSwipeLeft={skipGame} onSwipeRight={likeCurrentGame} disabled={isSaving}>
+              <GameCard game={game} showDetails={false} />
+            </SwipeableCard>
             <Row gap="md">
               <Stack flex={1}>
                 <StyledButton label={t('discover.skip')} variant="secondary" onPress={skipGame} testID="skip-button" />
@@ -186,6 +189,10 @@ export default function DiscoverScreen() {
                 <StyledButton label={t('discover.like')} onPress={likeCurrentGame} isLoading={isSaving} testID="like-button" />
               </Stack>
             </Row>
+            <Text size="sm" color={colors.muted} align="center">
+              {t('discover.swipeHint')}
+            </Text>
+            <GameDetailsSection game={game} />
           </>
         )}
       </Stack>

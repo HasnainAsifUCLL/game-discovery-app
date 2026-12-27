@@ -6,4 +6,5 @@ export interface Game {
   pegi: number;
   description: string;
   playtimeHours: number;
+  imageUrl?: string;
 }

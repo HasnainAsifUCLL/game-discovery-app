@@ -100,9 +100,9 @@ describe('Discover and My Games', () => {
   it('TC-57: shows a message and keeps the game when saving a like fails', () => {
     cy.intercept('POST', LIKES_URL, { statusCode: 500, body: { message: 'server error' } });
     cy.tid('like-button').click();
-    cy.contains('Could not save your like. Try again.').should('be.visible');
+    cy.contains('Could not save your like. Try again.').scrollIntoView().should('be.visible');
     cy.contains('Added to My Games:').should('not.exist');
-    cy.tid('like-button').should('be.visible');
+    cy.tid('like-button').scrollIntoView().should('be.visible');
     cy.tid('tab-my-games').click();
     cy.contains('No games yet').should('be.visible');
   });

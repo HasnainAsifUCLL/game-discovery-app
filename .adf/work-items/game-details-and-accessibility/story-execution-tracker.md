@@ -11,3 +11,5 @@
 | 7 | Story_043 | Unit tests | Quality | Done |
 | 8 | Story_044 | Pre-commit hook | Quality | Doing |
 | 9 | Story_045 | Comments on the `as` assumptions | Quality | Done |
+| 10 | Story_046 | Game images | Images and swiping | Doing |
+| 11 | Story_047 | Swipe to like or skip | Images and swiping | Doing |
