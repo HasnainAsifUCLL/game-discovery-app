@@ -35,6 +35,14 @@
 - `cypress/e2e/login.cy.ts`: TC-45 now checks that a new user does not see the likes of the previous user (before it checked that the likes were gone after logging in again, which is no longer true).
 - `TESTPLAN.md`: TC-45 changed, TC-56 to TC-61 added (TC-60 and TC-61 are manual).
 
+## Rework after the first phone test (Story_028, Story_034)
+
+The first test of the APK on a phone found two faults:
+- The badge "Database: offline" stayed on screen after the connection was back, because the database was checked only once, when Discover opened. The badge now follows the loading of the games (`app/(app)/index.tsx`). The separate check `checkDatabase` is no longer used by Discover (the service file stays).
+- Without internet the loading did not stop. A request has no time limit by itself. The new `src/services/withTimeout.ts` gives up after 10 seconds with the 'no connection' error. It is used for the games and for the likes (load, add, remove). "Try again" on Discover also loads the likes again when they had failed.
+- New tests: TC-62 and TC-63 in `cypress/e2e/discover.cy.ts` and `TESTPLAN.md`. Not run yet.
+- Known limit: a request that was given up after 10 seconds may still have reached the database, so a like can be saved while the app says it failed. After the next load the list is right again.
+
 ## How it was checked
 
 - `npx tsc --noEmit`: no errors in the app code. The `*.stories.tsx` files give the same Storybook module errors as before in this environment.

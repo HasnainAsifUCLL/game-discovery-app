@@ -1,5 +1,6 @@
 const PASSWORD = 'cypress1234';
 const LIKES_URL = '**/rest/v1/liked_games*';
+const GAMES_URL = '**/rest/v1/games*';
 
 function skipAllGames(attemptsLeft: number): void {
   cy.get('body').then(($body) => {
@@ -127,5 +128,25 @@ describe('Discover and My Games', () => {
     });
     cy.tid('my-games-try-again-button').click();
     cy.contains('No games yet').should('be.visible');
+  });
+
+  it('TC-62: shows the database as offline when the games cannot be loaded and as online after trying again', () => {
+    cy.intercept('GET', GAMES_URL, { statusCode: 500, body: { message: 'server error' } });
+    cy.reload();
+    cy.contains('Could not load games', { timeout: 15000 }).should('be.visible');
+    cy.contains('Database: offline').should('be.visible');
+    cy.intercept('GET', GAMES_URL, (request) => {
+      request.continue();
+    });
+    cy.tid('try-again-button').click();
+    cy.contains('Database: online', { timeout: 15000 }).should('be.visible');
+    cy.get('[data-testid="skip-button"]', { timeout: 15000 }).should('be.visible');
+  });
+
+  it('TC-63: stops waiting and shows a message when the games take too long to load', () => {
+    cy.intercept('GET', GAMES_URL, { delay: 15000, statusCode: 200, body: [] });
+    cy.reload();
+    cy.contains('Could not load games', { timeout: 20000 }).should('be.visible');
+    cy.tid('try-again-button').should('be.visible');
   });
 });

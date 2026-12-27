@@ -11,7 +11,6 @@ import { StyledButton } from '../../src/components/StyledButton';
 import { GameCard } from '../../src/components/GameCard';
 import { getDiscoverGames } from '../../src/services/gameService';
 import { Game } from '../../src/types/game';
-import { checkDatabase } from '../../src/services/databaseService';
 import { useGameStore } from '../../src/state/useGameStore';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from '../../src/hooks/useTranslation';
@@ -29,32 +28,29 @@ export default function DiscoverScreen() {
   const [problem, setProblem] = useState<string>('');
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const likeGame = useGameStore((state) => state.likeGame);
+  const loadLikes = useGameStore((state) => state.loadLikes);
   const unlikeGame = useGameStore((state) => state.unlikeGame);
   const likedGames = useGameStore((state) => state.likedGames);
   const likesStatus = useGameStore((state) => state.likesStatus);
   const likesLoading = likesStatus === 'idle' || likesStatus === 'loading';
 
+  // The database badge follows the loading of the games, so it is right again after "Try again" (Story_028).
   useEffect(() => {
     async function load() {
       setLoadStatus('loading');
+      setDbStatus('checking');
       try {
         const result = await getDiscoverGames();
         setGames(result);
         setLoadStatus('ready');
+        setDbStatus('online');
       } catch {
         setLoadStatus('error');
+        setDbStatus('offline');
       }
     }
     load();
   }, [reloadKey]);
-
-  useEffect(() => {
-    async function check() {
-      const ok = await checkDatabase();
-      setDbStatus(ok ? 'online' : 'offline');
-    }
-    check();
-  }, []);
 
   // Games you already liked are not shown again on Discover (Story_027). When the likes could not be loaded the list is empty, so all games are shown (Story_034).
   const available = games.filter((item) => !likedGames.some((liked) => liked.id === item.id));
@@ -149,7 +145,12 @@ export default function DiscoverScreen() {
             action={
               <StyledButton
                 label={t('discover.tryAgain')}
-                onPress={() => setReloadKey(reloadKey + 1)}
+                onPress={() => {
+                  setReloadKey(reloadKey + 1);
+                  if (likesStatus === 'error') {
+                    void loadLikes();
+                  }
+                }}
                 testID="try-again-button"
               />
             }

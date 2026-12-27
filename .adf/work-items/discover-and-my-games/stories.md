@@ -77,8 +77,9 @@ Source requirements: requirements 1 to 5.
 - **Acceptance criteria:**
   1. Given the catalogue cannot be loaded, then I see "Could not load games" and a "Try again" button.
   2. Given I press "Try again", then the games are loaded again.
-  3. Given the app runs, then a badge shows whether the database is online.
-- **Test scenarios:** Discover without internet (TC-13, manual on the phone).
+  3. Given the app runs, then a badge shows whether the database is online. The badge follows the loading of the games: "offline" after a failed load and "online" after a successful one, also after "Try again".
+  4. Given loading takes longer than 10 seconds, then the user sees "Could not load games" and "Try again" and not a spinner that never stops.
+- **Test scenarios:** Discover without internet (TC-13, manual on the phone); badge after a failed load (TC-62, Cypress); loading takes too long (TC-63, Cypress).
 - **Regression suite:** No (manual).
 - **Requirement:** requirement 5. Analysis: AF-GAM-001.
 - **Out of scope:** none.

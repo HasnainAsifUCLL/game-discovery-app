@@ -35,7 +35,9 @@ The table was created with `supabase/liked_games.sql` in the SQL editor of the S
 | Story_026 | TC-34 Undo a like | Passed | Cypress run |
 | Story_026 | TC-57 Saving a like fails | Passed | Cypress run |
 | Story_027 | TC-11, TC-35 | Passed | Cypress run |
-| Story_028 | TC-13 Discover without internet | Not run | Manual on the phone |
+| Story_028 | TC-13 Discover without internet | Not run | Manual on the phone. The first try found two faults (see Defects), fixed, to be tried again with a new build |
+| Story_028 | TC-62 Badge after a failed load | Not run | Cypress, new |
+| Story_028 | TC-63 Loading takes too long | Not run | Cypress, new |
 | Story_029 | TC-14 My Games is empty at first | Passed | Cypress run |
 | Story_029 | TC-15 A liked game appears | Passed | Cypress run |
 | Story_029 | TC-60 Newest like first | Not run | Manual on the phone |
@@ -52,7 +54,8 @@ The table was created with `supabase/liked_games.sql` in the SQL editor of the S
 ## Defects
 
 - **Test error found and solved:** TC-12 failed in the first run. The screenshot shows the first game (Elden Ring) still on the screen: the test started while the spinner was still shown (the likes load first now), so it found no Skip button and skipped nothing. The app was right. The set-up of the tests now waits until the Skip button is visible. The run was repeated and all 12 tests of `discover.cy.ts` passed.
-- No defects in the app. CR-D01 (a like finishing after a logout) was found in the code review and fixed. It has no automated test.
+- **Found on the phone (first try of the APK):** the badge "Database: offline" stayed after the connection was back, and loading without internet did not stop. Both were fixed (badge follows the loading, time limit of 10 seconds). TC-62 and TC-63 cover them. Not run yet.
+- No other defects in the app. CR-D01 (a like finishing after a logout) was found in the code review and fixed. It has no automated test.
 
 ## Manual steps for the phone
 

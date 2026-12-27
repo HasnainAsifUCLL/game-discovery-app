@@ -429,6 +429,28 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The liked game is in My Games in both cases.
 
+### TC-62: Database badge after a failed load
+
+**Where:** Both · **Cypress:** Yes (the request is made to fail)
+
+**Steps**
+
+1. Make loading the games fail and open Discover.
+2. Look at the badge, then make loading work again and press "Try again".
+
+**Expected result:** "Could not load games" is shown and the badge says "Database: offline". After "Try again" the games are shown and the badge says "Database: online".
+
+### TC-63: Loading takes too long
+
+**Where:** Both · **Cypress:** Yes (the answer is delayed by 15 seconds)
+
+**Steps**
+
+1. Make the games answer very slowly (or use airplane mode on the phone) and open Discover.
+2. Wait about 10 seconds.
+
+**Expected result:** The spinner does not run forever. After about 10 seconds "Could not load games" and "Try again" are shown.
+
 ---
 
 ## 4. Settings and profile
