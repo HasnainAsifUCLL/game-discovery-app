@@ -175,7 +175,7 @@ export default function SettingsScreen() {
           <Text size="sm" weight="bold" color={colors.purple}>
             {t('settings.eyebrow')}
           </Text>
-          <Text size="xl" weight="bold">
+          <Text size="xl" weight="bold" isHeading>
             {t('settings.title')}
           </Text>
         </Stack>

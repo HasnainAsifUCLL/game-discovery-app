@@ -1,5 +1,6 @@
 export const TEST_EMAIL = 'test@gamediscovery.com';
 export const TEST_PASSWORD = 'test1234';
 
-export const INK_LIGHT = 'rgb(36, 34, 48)';
-export const INK_DARK = 'rgb(241, 238, 251)';
+// Text colours of the red and navy theme (ink in src/theme.ts).
+export const INK_LIGHT = 'rgb(20, 23, 43)';
+export const INK_DARK = 'rgb(245, 243, 255)';

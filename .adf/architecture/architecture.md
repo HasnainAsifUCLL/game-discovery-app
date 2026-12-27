@@ -91,6 +91,7 @@ Impacted files for this work item: `app/login.tsx`, `app/register.tsx`, `app/_la
 | ADR005 | Settings persisted with zustand persist, platform specific files |
 | ADR006 | Local notifications with expo-notifications |
 | ADR007 | Likes kept per user in Supabase with row level security |
+| ADR008 | One central theme with a checked contrast; detail screen as a hidden tab; hook in `.githooks` |
 
 ## 10. Diagrams
 
@@ -174,3 +175,34 @@ Inputs: `.adf/work-items/discover-and-my-games/analysis.md`. The building blocks
 ### 13.4 Impacted files
 
 `supabase/liked_games.sql`, `src/services/likedGamesService.ts`, `src/state/useGameStore.ts`, `src/state/useAuthStore.ts`, `app/(app)/index.tsx`, `app/(app)/my-games.tsx`, `src/i18n/translations.ts`, `cypress/e2e/discover.cy.ts`, `cypress/e2e/login.cy.ts` (TC-45), `TESTPLAN.md`.
+
+## 14. Game details, look and accessibility (work item `game-details-and-accessibility`)
+
+### 14.1 Decisions (ADR008)
+
+- The theme stays in `src/theme.ts`. The `Colors` interface gets two keys, `primary` and `onPrimary`, because the accent colour used for text and the colour of a button background need different values in dark mode. Components never use their own colours (BR-DET-004).
+- The detail screen stays the hidden tab `details/[id]` (`href: null`). It gets a back button (`BackButton`) as `headerLeft` and the tabs use `backBehavior="history"`, so back returns to Discover or My Games.
+- The pre-commit hook is a normal script in `.githooks/` (switched on with `core.hooksPath`), so no package is needed and it is part of the repository. `.gitattributes` keeps it on LF line endings.
+
+### 14.2 Code
+
+- `src/services/gameService.ts`: new `getGameById(id)` (undefined when the game does not exist, with `withTimeout`), and a shared `toGame` mapper.
+- `src/hooks/useGameDetails.ts` (new): loading, ready, notFound, error and `reload`. No service call in the component.
+- `app/(app)/details/[id].tsx`: replaces the starter placeholder.
+- `src/components/GameCard.tsx`: platforms; card opens the details; accessibility label with title, PEGI and hours.
+- `src/components/primitives/Text.tsx` (`isHeading`), `Card.tsx` (`accessibilityLabel`, role button). Existing base components are extended, not replaced.
+- `Stack.tsx`, `Row.tsx`, `Divider.tsx`: a comment on each `as keyof typeof styles`.
+- `package.json`: scripts `typecheck` and `unit`.
+
+### 14.3 Risks
+
+| ID | Risk | Effect |
+| --- | --- | --- |
+| R-012 | The hook only works after `git config core.hooksPath .githooks`. | Mentioned in the README. |
+| R-013 | A card with an accessibility label hides its inner texts from TalkBack. | The label contains title, PEGI and hours; the full text is on the detail screen. |
+| R-014 | The red `error` colour and the red `primary` colour look alike. | The error messages are text, the primary colour is on buttons; acceptable. |
+
+### 14.4 Impacted files
+
+`src/theme.ts`, `src/components/StyledButton.tsx`, `src/components/primitives/{Checkbox,Text,Card,Stack,Row,Divider}.tsx`, `src/components/{GameCard,BackButton}.tsx`, `src/hooks/useGameDetails.ts`, `src/services/gameService.ts`, `app/(app)/{_layout,index,my-games,settings}.tsx`, `app/(app)/details/[id].tsx`, `src/i18n/translations.ts`, `cypress/e2e/{details.cy.ts,unit/*}`, `.githooks/pre-commit`, `.gitattributes`, `package.json`, `TESTPLAN.md`.
+

@@ -9,6 +9,7 @@ interface TextProps {
   align?: 'left' | 'center' | 'right';
   numberOfLines?: number;
   liveRegion?: 'polite' | 'assertive';
+  isHeading?: boolean;
 }
 
 export function Text({
@@ -19,6 +20,7 @@ export function Text({
   align = 'left',
   numberOfLines,
   liveRegion,
+  isHeading = false,
 }: TextProps) {
   const colors = useColors();
   return (
@@ -33,6 +35,7 @@ export function Text({
       ]}
       numberOfLines={numberOfLines}
       accessibilityLiveRegion={liveRegion}
+      accessibilityRole={isHeading ? 'header' : undefined}
     >
       {children}
     </RNText>

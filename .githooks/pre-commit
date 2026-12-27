@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs before every commit. Needs: git config core.hooksPath .githooks
+echo "pre-commit: checking types..."
+npm run typecheck || { echo "pre-commit: type check failed, commit stopped."; exit 1; }
+echo "pre-commit: running unit tests..."
+npm run unit || { echo "pre-commit: unit tests failed, commit stopped."; exit 1; }

@@ -6,15 +6,16 @@ import type { Colors } from '../../theme';
 interface CardProps {
   children: React.ReactNode;
   onPress?: () => void;
+  accessibilityLabel?: string;
 }
 
-export function Card({ children, onPress }: CardProps) {
+export function Card({ children, onPress, accessibilityLabel }: CardProps) {
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);
 
   if (onPress !== undefined) {
     return (
-      <Pressable onPress={onPress} style={styles.base}>
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={accessibilityLabel} style={styles.base}>
         {children}
       </Pressable>
     );

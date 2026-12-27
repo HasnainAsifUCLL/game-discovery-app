@@ -36,7 +36,7 @@ export function StyledButton({
       ]}
       testID={testID}
     >
-      {isLoading ? <Spinner size="small" /> : <Text weight="bold" color={variant === 'primary' ? colors.surface : colors.ink}>{label}</Text>}
+      {isLoading ? <Spinner size="small" /> : <Text weight="bold" color={variant === 'primary' ? colors.onPrimary : colors.ink}>{label}</Text>}
     </Pressable>
   );
 }
@@ -50,7 +50,7 @@ function createStyles(colors: Colors) {
     alignItems: 'center',
     justifyContent: 'center',
   },
-  primary: { backgroundColor: colors.purple },
+  primary: { backgroundColor: colors.primary },
   secondary: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
   disabled: { opacity: 0.6 },
   pressed: { opacity: 0.85 },

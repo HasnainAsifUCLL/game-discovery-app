@@ -1,6 +1,7 @@
 import { Redirect, Tabs } from 'expo-router';
 import { Icon } from '../../src/components/primitives/Icon';
 import { useAuthStore } from '../../src/state/useAuthStore';
+import { BackButton } from '../../src/components/BackButton';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from '../../src/hooks/useTranslation';
 
@@ -14,6 +15,7 @@ export default function AppLayout() {
 
   return (
     <Tabs
+      backBehavior="history"
       screenOptions={{
         sceneStyle: { backgroundColor: colors.cream },
         headerStyle: { backgroundColor: colors.cream },
@@ -48,7 +50,10 @@ export default function AppLayout() {
           tabBarIcon: ({ color, size }) => <Icon name="sliders" color={color} size={size} />,
         }}
       />
-      <Tabs.Screen name="details/[id]" options={{ href: null }} />
+      <Tabs.Screen
+        name="details/[id]"
+        options={{ href: null, title: t('details.title'), headerLeft: () => <BackButton /> }}
+      />
     </Tabs>
   );
 }

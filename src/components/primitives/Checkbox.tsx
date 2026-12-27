@@ -24,7 +24,7 @@ export function Checkbox({ label, checked, onChange, testID }: CheckboxProps) {
       testID={testID}
     >
       <View style={[styles.box, checked && styles.boxChecked]}>
-        {checked && <Text size="sm" weight="bold" color={colors.surface}>✓</Text>}
+        {checked && <Text size="sm" weight="bold" color={colors.onPrimary}>✓</Text>}
       </View>
       <Text size="md">{label}</Text>
     </Pressable>
@@ -43,6 +43,6 @@ function createStyles(colors: Colors) {
       alignItems: 'center',
       justifyContent: 'center',
     },
-    boxChecked: { backgroundColor: colors.purple, borderColor: colors.purple },
+    boxChecked: { backgroundColor: colors.primary, borderColor: colors.primary },
   });
 }

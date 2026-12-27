@@ -11,6 +11,7 @@ export function Divider({ orientation = 'horizontal', spacing = 'none' }: Divide
       style={[
         styles.base,
         orientation === 'horizontal' ? styles.horizontal : styles.vertical,
+        // Safe cast: styles has a key for every allowed value of this prop.
         styles[`spacing_${spacing}` as keyof typeof styles],
       ]}
     />

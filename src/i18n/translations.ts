@@ -63,6 +63,16 @@ const en = {
 
   'game.hours': '{hours} hours',
   'game.pegi': 'PEGI {pegi}',
+  'game.open': 'Open details of {title}. PEGI {pegi}, {hours} hours.',
+
+  'details.title': 'Game details',
+  'details.back': 'Back',
+  'details.genres': 'Genres',
+  'details.platforms': 'Platforms',
+  'details.description': 'About this game',
+  'details.errorTitle': 'Could not load this game',
+  'details.notFoundTitle': 'Game not found',
+  'details.notFoundDescription': 'This game does not exist (anymore).',
 
   'settings.eyebrow': 'YOUR PROFILE',
   'settings.title': 'Settings',
@@ -161,6 +171,16 @@ const nl: Record<TranslationKey, string> = {
 
   'game.hours': '{hours} uur',
   'game.pegi': 'PEGI {pegi}',
+  'game.open': 'Details van {title} openen. PEGI {pegi}, {hours} uur.',
+
+  'details.title': 'Gamedetails',
+  'details.back': 'Terug',
+  'details.genres': 'Genres',
+  'details.platforms': 'Platformen',
+  'details.description': 'Over deze game',
+  'details.errorTitle': 'Deze game laden mislukt',
+  'details.notFoundTitle': 'Game niet gevonden',
+  'details.notFoundDescription': 'Deze game bestaat niet (meer).',
 
   'settings.eyebrow': 'JOUW PROFIEL',
   'settings.title': 'Instellingen',

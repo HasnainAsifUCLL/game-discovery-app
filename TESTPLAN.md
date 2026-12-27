@@ -731,7 +731,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 1. Look at the tab bar on each screen.
 
-**Expected result:** The three icons (compass, gamepad, sliders) are visible. The active tab is purple.
+**Expected result:** The three icons (compass, gamepad, sliders) are visible. The active tab is red.
 
 ### TC-33: Consistent look in light and dark mode
 
@@ -742,3 +742,117 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 1. Look at buttons, cards and text on every screen in light and in dark mode.
 
 **Expected result:** Colours, spacing and shapes are consistent. All text is readable.
+
+---
+
+## 8. Game details
+
+### TC-65: Open the details from Discover
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Open Discover and press the game card.
+
+**Expected result:** The detail screen opens with the title, genres, platforms, PEGI rating, playing time and the full description ("About this game").
+
+### TC-66: Open the details from My Games
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Like a game on Discover and open My Games.
+2. Press the game card.
+
+**Expected result:** The detail screen of that game opens.
+
+### TC-67: Back from the detail screen
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Open the details of a game and press "Back".
+
+**Expected result:** You are on the screen you came from.
+
+### TC-68: Game does not exist
+
+**Where:** Web · **Cypress:** Yes
+
+**Steps**
+
+1. Open the address `/details/999999`.
+
+**Expected result:** The message "Game not found" is shown and "Back" goes to Discover.
+
+### TC-69: Details cannot be loaded
+
+**Where:** Both · **Cypress:** Yes (the request is made to fail)
+
+**Steps**
+
+1. Open the details of a game without a connection (phone: flight mode).
+2. Switch the connection on and press "Try again".
+
+**Expected result:** First "Could not load this game" and a "Try again" button, after that the game is shown.
+
+---
+
+## 9. Look, accessibility and unit tests
+
+### TC-70: New red and navy theme
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Open every screen in light mode and then in dark mode.
+
+**Expected result:** The look is the same on every screen (red buttons and active tab, navy background and cards). All text is readable. The colour pairs have a contrast of at least 4.5:1 (checked with a script).
+
+### TC-71: TalkBack on every screen
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Switch TalkBack on (Settings, Accessibility).
+2. Go through the login, register, Discover, My Games, detail and Settings screens by swiping.
+
+**Expected result:** Every button, field, card and switch is read out with a useful name and its role. Screen titles are read as headings. A game card is read as "Open details of (title)". Messages after an action are read out.
+
+### TC-72: Unit tests of the checks
+
+**Where:** Machine · **Cypress:** Yes (`cypress/e2e/unit/validation.cy.ts`)
+
+**Steps**
+
+1. Run `npm run unit`.
+
+**Expected result:** The email check accepts correct addresses and refuses addresses without @, without domain or with a space. A name of 50 characters is allowed, 51 is refused.
+
+### TC-73: Unit tests of the time limit
+
+**Where:** Machine · **Cypress:** Yes (`cypress/e2e/unit/withTimeout.cy.ts`)
+
+**Steps**
+
+1. Run `npm run unit`.
+
+**Expected result:** A fast request gives its value, a failing request passes on its error, a request that takes too long ends with the "no connection" error.
+
+### TC-74: Pre-commit hook
+
+**Where:** Machine · **Cypress:** No
+
+**Steps**
+
+1. Run `git config core.hooksPath .githooks` once.
+2. Make a type error on purpose (for example `const a: number = 'x';`) and run `git commit`.
+3. Remove the error and commit again.
+
+**Expected result:** Step 2: the type check fails and the commit is stopped. Step 3: type check and unit tests pass and the commit is made.
+

@@ -12,11 +12,12 @@ interface GameCardProps {
   onPress?: () => void;
 }
 
+/** Shows a game with its genres, platforms and short description. With onPress the card opens the detail screen (Story_038, Story_040). */
 export function GameCard({ game, onPress }: GameCardProps) {
   const colors = useColors();
   const { t } = useTranslation();
   return (
-    <Card onPress={onPress}>
+    <Card onPress={onPress} accessibilityLabel={t('game.open', { title: game.title, pegi: game.pegi, hours: game.playtimeHours })}>
       <Stack gap="md">
         <Row gap="sm" wrap>
           {game.genres.map((genre) => (
@@ -26,7 +27,12 @@ export function GameCard({ game, onPress }: GameCardProps) {
         <Text size="xl" weight="bold">
           {game.title}
         </Text>
-        <Text color={colors.muted}>{game.description}</Text>
+        <Text color={colors.muted} numberOfLines={4}>{game.description}</Text>
+        <Row gap="sm" wrap>
+          {game.platforms.map((platform) => (
+            <Badge key={platform} label={platform} variant="success" />
+          ))}
+        </Row>
         <Row gap="sm" wrap>
           <Badge label={t('game.pegi', { pegi: game.pegi })} variant="warning" />
           <Badge label={t('game.hours', { hours: game.playtimeHours })} variant="success" />

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Stack as RouterStack } from 'expo-router';
+import { Stack as RouterStack, useRouter } from 'expo-router';
 import { Screen } from '../../src/components/primitives/Screen';
 import { Stack } from '../../src/components/primitives/Stack';
 import { Row } from '../../src/components/primitives/Row';
@@ -17,6 +17,7 @@ import { useTranslation } from '../../src/hooks/useTranslation';
 
 export default function DiscoverScreen() {
   const colors = useColors();
+  const router = useRouter();
   const { t } = useTranslation();
   const [games, setGames] = useState<Game[]>([]);
   const [index, setIndex] = useState<number>(0);
@@ -114,7 +115,7 @@ export default function DiscoverScreen() {
           <Text size="sm" weight="bold" color={colors.purple}>
             {t('discover.eyebrow')}
           </Text>
-          <Text size="xl" weight="bold">
+          <Text size="xl" weight="bold" isHeading>
             {t('discover.title')}
           </Text>
         </Stack>
@@ -176,7 +177,7 @@ export default function DiscoverScreen() {
           />
         ) : (
           <>
-            <GameCard game={game} />
+            <GameCard game={game} onPress={() => router.push(`/details/${game.id}`)} />
             <Row gap="md">
               <Stack flex={1}>
                 <StyledButton label={t('discover.skip')} variant="secondary" onPress={skipGame} testID="skip-button" />

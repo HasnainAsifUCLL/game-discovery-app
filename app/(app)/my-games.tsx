@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Stack as RouterStack } from 'expo-router';
+import { Stack as RouterStack, useRouter } from 'expo-router';
 import { Screen } from '../../src/components/primitives/Screen';
 import { Stack } from '../../src/components/primitives/Stack';
 import { Text } from '../../src/components/primitives/Text';
@@ -14,6 +14,7 @@ import { useTranslation } from '../../src/hooks/useTranslation';
 
 export default function MyGamesScreen() {
   const colors = useColors();
+  const router = useRouter();
   const { t } = useTranslation();
   const [problem, setProblem] = useState<string>('');
   const games = useGameStore((state) => state.likedGames);
@@ -40,7 +41,7 @@ export default function MyGamesScreen() {
           <Text size="sm" weight="bold" color={colors.purple}>
             {t('myGames.eyebrow')}
           </Text>
-          <Text size="xl" weight="bold">
+          <Text size="xl" weight="bold" isHeading>
             {t('myGames.title')}
           </Text>
         </Stack>
@@ -75,7 +76,7 @@ export default function MyGamesScreen() {
         ) : (
           games.map((game) => (
             <Stack key={game.id} gap="sm">
-              <GameCard game={game} />
+              <GameCard game={game} onPress={() => router.push(`/details/${game.id}`)} />
               <StyledButton
                 label={t('myGames.remove')}
                 variant="secondary"
