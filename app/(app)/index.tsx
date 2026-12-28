@@ -48,6 +48,7 @@ export default function DiscoverScreen() {
   const [problem, setProblem] = useState<string>('');
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [genre, setGenre] = useState<string>('');
+  const [genresOpen, setGenresOpen] = useState<boolean>(false);
   const maxPegi = useSettingsStore((state) => state.maxPegi);
   const likeGame = useGameStore((state) => state.likeGame);
   const loadLikes = useGameStore((state) => state.loadLikes);
@@ -104,10 +105,12 @@ export default function DiscoverScreen() {
   useEffect(() => {
     setSkippedIds([]);
     setGenre('');
+    setGenresOpen(false);
   }, [maxPegi]);
 
-  /** Shows only the games of the chosen genre, from the first one. An empty choice shows all genres (Story_044). */
+  /** Shows only the games of the chosen genre, from the first one, and closes the list of genres. An empty choice shows all genres (Story_044, Story_051). */
   function chooseGenre(value: string) {
+    setGenresOpen(false);
     setNotice('');
     setProblem('');
     setLastAction(undefined);
@@ -192,12 +195,22 @@ export default function DiscoverScreen() {
           variant={dbStatus === 'online' ? 'success' : dbStatus === 'offline' ? 'error' : 'default'}
         />
         {loadStatus === 'ready' && (
-          <ChoiceChips
-            choices={genreChoices}
-            selected={[genre]}
-            onToggle={chooseGenre}
-            testIDPrefix="genre-filter"
-          />
+          <Stack gap="sm">
+            <StyledButton
+              label={`${t('discover.genre')}: ${genreChoices.find((choice) => choice.value === genre)?.label ?? ''} ${genresOpen ? '▴' : '▾'}`}
+              variant="secondary"
+              onPress={() => setGenresOpen(!genresOpen)}
+              testID="genre-toggle"
+            />
+            {genresOpen && (
+              <ChoiceChips
+                choices={genreChoices}
+                selected={[genre]}
+                onToggle={chooseGenre}
+                testIDPrefix="genre-filter"
+              />
+            )}
+          </Stack>
         )}
         {problem !== '' && (
           <Text color={colors.error} liveRegion="polite">
