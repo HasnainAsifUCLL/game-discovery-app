@@ -84,12 +84,12 @@ Use this account on the login screen (or choose *Create an account* to register 
 | Screen | File | Description |
 |--------|------|-------------|
 | Login / Register | `app/login.tsx`, `app/register.tsx` | Log in or create an account. The login is kept after a restart, also without internet |
-| Discover | `app/(app)/index.tsx` | One game at a time with its image, genres, title, PEGI rating and playing time. Like or skip with the buttons or by swiping the card (right = like, left = skip). Scroll down for the full description, playing time, platforms and age rating. A badge shows if the database is online |
+| Discover | `app/(app)/index.tsx` | One game at a time with its image, genres, title, PEGI rating and playing time. A row of genre buttons filters the games, and games above the age limit from Settings are hidden. After every like the games that fit your likes come first, and the card says why ("Because you liked ..."). Like or skip with the buttons or by swiping the card (right = like, left = skip). Scroll down for the full description, playing time, platforms and age rating. A badge shows if the database is online |
 | My Games | `app/(app)/my-games.tsx` | The games you liked, newest first, with a Remove button. Press a card for the detail screen |
 | Game details | `app/(app)/details/[id].tsx` | Image, title, genres, full description and the tiles for playing time, platforms and age rating, with a Back button |
 | Settings | `app/(app)/settings.tsx` | Your profile (email and name), appearance (light, dark or the same as the phone), language (English, Dutch or the same as the phone), the age limit for games, *Reset settings* and *Log out* |
 
-**Data:** the games come from a hosted Supabase project (table `games`). The games you like are stored per user in the table `liked_games` with row level security, so they stay after a restart and nobody else can see them. The app needs an internet connection to load games and to save a like.
+**Data:** the 15 games (PEGI 3 to 18) come from a hosted Supabase project (table `games`, with an English and a Dutch description per game). The games you like are stored per user in the table `liked_games` with row level security, so they stay after a restart and nobody else can see them. The app needs an internet connection to load games and to save a like.
 
 **Look:** a red and navy theme in light and dark mode. Every text and background pair has a contrast of at least 4.5:1. All colours are in `src/theme.ts`.
 
@@ -213,8 +213,8 @@ The output is written to `dist/` and is hosted on Vercel (branch `main`).
 ## Testing
 
 * **Test plan:** [TESTPLAN.md](TESTPLAN.md) has step-by-step validation criteria for every feature (TC-01 to TC-80), with where to test (web, phone) and what should happen.
-* **End-to-end tests (Cypress):** `cypress/e2e` has 50 tests (login, Discover and My Games, game details, settings, navigation). Start `npm run web` in one terminal and run `npx cypress run` in another.
-* **Unit tests (Cypress):** `cypress/e2e/unit` has 6 tests for the email and name checks and for the time limit of requests. Run `npm run unit`.
+* **End-to-end tests (Cypress):** `cypress/e2e` has 56 tests (login, Discover and My Games, game details, settings, preferences and recommendations, navigation). Start `npm run web` in one terminal and run `npx cypress run` in another.
+* **Unit tests (Cypress):** `cypress/e2e/unit` has 16 tests for the email and name checks, the time limit of requests, the age and genre filter, the recommendations and the Dutch texts. Run `npm run unit`.
 * **Before every commit:** a pre-commit hook runs the unit tests. Switch it on once with `git config core.hooksPath .githooks`.
 * **Phone tests:** the cases marked *Phone* in the test plan are done by hand on an Android phone. The results are in the `test-results.md` files in `.adf/work-items/`.
 
@@ -287,7 +287,10 @@ Done:
 - [x] My Games screen: the games you liked, with a Remove button (done)
 - [x] Likes stored per user in the database (done)
 - [x] Login, registration and logout (done)
-- [x] Settings: profile name, appearance, language and reset (done)
+- [x] Settings: profile name, appearance, language, age limit and reset (done)
+- [x] 15 games with images, an age limit and a genre filter on Discover (done)
+- [x] Recommendations from your likes, with the reason on the card (done)
+- [x] Genres and descriptions in Dutch (done)
 - [x] More information per game: images, platforms, full description, PEGI rating and playing time on Discover and on a detail screen (done)
 - [x] Accessibility: headings, labels, enough contrast and touch targets (done)
 - [x] New red and navy theme (done)
@@ -300,11 +303,10 @@ Planned before the deadline (3 January 2027):
 Later, after the course (January 2027). These are outside the scope of the final assignment:
 
 - [ ] My Games collections: favourites, want to play, playing now, finished (January 2027)
-- [ ] Filter on genre (January 2027)
-- [ ] Recommendations based on genres, tags and likes, with an explanation of why a game is recommended (January 2027)
+- [ ] Better recommendations that also use tags and the playing time (January 2027)
 - [ ] People: find gamers with a similar taste, with a compatibility score (January 2027)
 - [ ] Chats: contact other gamers. This needs People first (January 2027)
-- [ ] Profile: favourite games, favourite genres and preferences (January 2027)
+- [ ] Profile: favourite games and a profile screen with statistics (January 2027)
 - [ ] Choice at setup: discover games for myself or games suitable for my child (PEGI) (January 2027)
 - [ ] iOS: test and build for iPhone (January 2027)
 
@@ -319,13 +321,14 @@ Later, after the course (January 2027). These are outside the scope of the final
 
 Version numbers follow semantic versioning.
 
-* Android app (APK) with Discover, My Games, game details and Settings.
+* Android app (APK) with Discover, My Games, game details and Settings. 15 games with images.
 * Login and registration with Supabase. The login is kept after a restart, also without internet.
 * Likes are stored per user in the database.
+* An age limit in Settings, a genre filter on Discover, and recommendations from your likes with the reason on the card.
 * Swipe or buttons to like or skip. Images, platforms and the full description per game.
 * Native features: the app follows the dark mode and the language of the phone.
-* English and Dutch. A red and navy theme in light and dark mode.
-* Cypress end-to-end tests, unit tests and a pre-commit hook.
+* English and Dutch, also the genres and the descriptions of the games. A red and navy theme in light and dark mode.
+* 72 Cypress tests (56 end-to-end and 16 unit tests) and a pre-commit hook.
 
 ### 0.1.0 (first assignment)
 
@@ -341,6 +344,8 @@ Version numbers follow semantic versioning.
 * The app is tested on Android (one Xiaomi phone). iOS is not tested.
 * Loading games and saving a like need an internet connection. Without it the app shows a message and a *Try again* button.
 * A new game in the database only gets a stored image when it is added in `src/assets/gameImages.ts`. A link in the column `image_url` is used as a second choice.
+* The recommendations only look at the genres of the games you liked. With few likes the order hardly changes.
+* The age limit is kept on the phone, not in the account.
 * The test plan has cases that can only be done by hand (marked *Phone*).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
