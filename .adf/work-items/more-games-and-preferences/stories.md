@@ -56,8 +56,8 @@
 - **Epic:** Choose what you see
 - **Description:** As a user, I want to filter Discover by genre.
 - **Acceptance criteria:**
-  1. Given Discover, then I see buttons on one or more rows, all in view: "All" and the genres of the games within my age limit.
-  2. Given I choose a genre, then I only see games of that genre, from the first one. Choosing "All" shows all genres.
+  1. Given Discover, then I see one button "Genre: <my choice>". When I press it, the genre buttons open: "All" and the genres of the games within my age limit (Story_051).
+  2. Given I choose a genre, then I only see games of that genre, from the first one, and the list closes. Choosing "All" shows all genres.
 - **Test scenarios:** TC-69, TC-72, TC-74, TC-75.
 - **Requirement:** requirement 5.
 
@@ -128,3 +128,15 @@
   4. Given I do nothing, then the message goes away after a few seconds.
 - **Test scenarios:** TC-29, TC-81, TC-82.
 - **Requirement:** requirement 11.
+
+### Story_051: One genre button that opens the list
+
+- **Epic:** Easier to use
+- **Description:** As a user, I want the card to stay where it is, and still see all genres when I look for one.
+- **Acceptance criteria:**
+  1. Given Discover, then the genres take one row: the button "Genre: <my choice>".
+  2. Given I press the button, then the genre buttons open under it, all in view. Pressing it again closes them.
+  3. Given I choose a genre, then the list closes and the button shows my choice.
+  4. Given I change the age limit, then the list is closed and the genre is "All".
+- **Test scenarios:** TC-72, TC-74, TC-75, TC-80.
+- **Requirement:** requirement 5.

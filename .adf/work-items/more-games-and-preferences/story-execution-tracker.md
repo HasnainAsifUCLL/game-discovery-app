@@ -13,3 +13,4 @@
 | 9 | Story_048 | Genre names in the language of the app | Recommendations and Dutch texts | Done |
 | 10 | Story_049 | Descriptions in the language of the app | Recommendations and Dutch texts | Done |
 | 11 | Story_050 | Undo a skip, with a message that does not move the screen | Easier to use | Done |
+| 12 | Story_051 | One genre button that opens the list | Easier to use | Done |

@@ -826,11 +826,11 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Steps**
 
-1. On Discover press the genre button "Roguelike".
+1. On Discover press the button "Genre" and then the genre "Roguelike".
 2. Like the game that is shown.
 3. Press "Show all genres".
 
-**Expected result:** Step 1 only shows games of that genre. Step 2 shows "No games left in this genre" and the button "Show all genres". Step 3 shows all games again from the first one.
+**Expected result:** Step 1 closes the list, the button says "Genre: Roguelike" and only games of that genre are shown. Step 2 shows "No games left in this genre" and the button "Show all genres". Step 3 shows all games again from the first one.
 
 ### TC-73: Games hidden by the age limit
 
@@ -849,10 +849,10 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Steps**
 
-1. On Discover look at the genre buttons.
-2. In Settings choose "Up to PEGI 3" and go back to Discover.
+1. On Discover press the button "Genre" and look at the genres.
+2. In Settings choose "Up to PEGI 3", go back to Discover and open the button "Genre" again.
 
-**Expected result:** First the button "Roguelike" is there. After step 2 it is gone and "Racing" and "All" are there.
+**Expected result:** First the genre "Roguelike" is there. After step 2 it is gone and "Racing" and "All" are there.
 
 ### TC-75: Age limit and genre row on the phone
 
@@ -861,9 +861,9 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 **Steps**
 
 1. Open Settings, scroll to "Preferences", choose "Up to PEGI 12". Close the app completely and open it again.
-2. On Discover, choose a genre button.
+2. On Discover, press the button "Genre" and choose a genre.
 
-**Expected result:** The choice is still there after step 1. In step 2 all genre buttons are in view (on more rows), the chosen button is red and only games of that genre appear. The buttons are easy to hit.
+**Expected result:** The choice is still there after step 1. In step 2 the list opens with all genres in view and the card stays where it is while the list is closed. After the choice the list closes, the button shows the genre and only games of that genre appear. The buttons are easy to hit.
 
 ### TC-76: Images in their own shape on the phone
 
@@ -913,7 +913,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 **Steps**
 
 1. In Settings choose "Nederlands".
-2. Open Discover and look at the genre buttons.
+2. Open Discover, press the button "Genre" and look at the genres.
 
 **Expected result:** The buttons show "Actie" and "Open wereld" instead of "Action" and "Open world". On a game card the description is in Dutch.
 
@@ -934,7 +934,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Steps**
 
-1. On Discover press "Like" and look at the buttons "Skip" and "Like" and at the genre buttons.
+1. On Discover press "Like" and look at the buttons "Skip" and "Like" and at the button "Genre".
 2. Press "Skip" and look again. Wait a few seconds.
 
 **Expected result:** The message with "Undo" floats over the top of the screen. The card and the buttons stay where they were and are fully in view. The message goes away after a few seconds.
