@@ -87,7 +87,7 @@ Use this account on the login screen (or choose *Create an account* to register 
 | Discover | `app/(app)/index.tsx` | One game at a time with its image, genres, title, PEGI rating and playing time. Like or skip with the buttons or by swiping the card (right = like, left = skip). Scroll down for the full description, playing time, platforms and age rating. A badge shows if the database is online |
 | My Games | `app/(app)/my-games.tsx` | The games you liked, newest first, with a Remove button. Press a card for the detail screen |
 | Game details | `app/(app)/details/[id].tsx` | Image, title, genres, full description and the tiles for playing time, platforms and age rating, with a Back button |
-| Settings | `app/(app)/settings.tsx` | Your profile (email and name), appearance (light, dark or the same as the phone), language (English, Dutch or the same as the phone), the daily reminder, a test notification, *Reset settings* and *Log out* |
+| Settings | `app/(app)/settings.tsx` | Your profile (email and name), appearance (light, dark or the same as the phone), language (English, Dutch or the same as the phone), the age limit for games, *Reset settings* and *Log out* |
 
 **Data:** the games come from a hosted Supabase project (table `games`). The games you like are stored per user in the table `liked_games` with row level security, so they stay after a restart and nobody else can see them. The app needs an internet connection to load games and to save a like.
 
@@ -109,7 +109,7 @@ Use this account on the login screen (or choose *Create an account* to register 
 * [![TypeScript][TypeScript-badge]][TypeScript-url]
 * [![Expo Router][ExpoRouter-badge]][ExpoRouter-url]
 * [![Supabase][Supabase-badge]][Supabase-url]
-* Zustand (state), expo-notifications (reminders), expo-secure-store (login), Cypress (tests)
+* Zustand (state), expo-secure-store (login), Cypress (tests)
 * [![Vercel][Vercel-badge]][Vercel-url]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -157,15 +157,6 @@ The `preview` profile in `eas.json` builds an APK. The build runs on the servers
    npm run web
    ```
 
-### Database setup (Supabase)
-
-The project already uses a hosted Supabase project. To set up your own, run these files once in the SQL editor of Supabase:
-
-* `supabase/liked_games.sql`: the table `liked_games` with row level security (a user only sees and changes their own likes)
-* `supabase/games_image_url.sql`: an optional column `image_url` for the games (a link to an image; the three games also have an image stored in the app)
-
-In Supabase, switch *Confirm email* off, so a new account can log in at once.
-
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
@@ -173,7 +164,7 @@ In Supabase, switch *Confirm email* off, so a new account can log in at once.
 <!-- NATIVE FEATURES -->
 ## Native features and how to test them
 
-The app uses two native features of the phone. Test them on the phone with the APK.
+The app uses one native feature of the phone. Test it on the phone with the APK.
 
 ### 1. The app follows the settings of the phone (dark mode and language)
 
@@ -184,16 +175,6 @@ How to test:
 2. Without closing the app, switch the phone to dark mode (or the other way round). The app changes at once.
 3. Change the language of the phone between English and Dutch. The app changes at once.
 4. Choose *Light*, *Dark*, *English* or *Nederlands* in Settings: the app now uses your choice. Press **Reset settings** to go back to the phone.
-
-### 2. Notifications (a daily reminder and a test notification)
-
-How to test:
-1. Go to **Settings**, section *Notifications*.
-2. Press **Send test notification** and allow notifications when the phone asks. After 5 seconds a notification appears.
-3. Switch **Daily reminder at 18:00** on. At 18:00 the notification "Time to discover a new game!" appears, once a day, also when the app is closed.
-4. If you refuse the permission, the app explains it and shows **Open phone settings**.
-
-> On some phones (for example Xiaomi) the daily reminder only works when the app has the right to start by itself (*Autostart*) and the battery setting is *No restrictions*. Do not restart the phone before 18:00 if you want to see the reminder, or open the app once after the restart.
 
 The login is also stored on the phone in secure storage (`expo-secure-store`), not in plain text.
 
@@ -231,7 +212,7 @@ The output is written to `dist/` and is hosted on Vercel (branch `main`).
 <!-- TESTING -->
 ## Testing
 
-* **Test plan:** [TESTPLAN.md](TESTPLAN.md) has step-by-step validation criteria for every feature (TC-01 to TC-77), with where to test (web, phone) and what should happen.
+* **Test plan:** [TESTPLAN.md](TESTPLAN.md) has step-by-step validation criteria for every feature (TC-01 to TC-80), with where to test (web, phone) and what should happen.
 * **End-to-end tests (Cypress):** `cypress/e2e` has 50 tests (login, Discover and My Games, game details, settings, navigation). Start `npm run web` in one terminal and run `npx cypress run` in another.
 * **Unit tests (Cypress):** `cypress/e2e/unit` has 6 tests for the email and name checks and for the time limit of requests. Run `npm run unit`.
 * **Before every commit:** a pre-commit hook runs the unit tests. Switch it on once with `git config core.hooksPath .githooks`.
@@ -246,7 +227,7 @@ The output is written to `dist/` and is hosted on Vercel (branch `main`).
 
 The project is built with the ADF method (analysis, architecture, stories, development, review, test, documentation).
 
-* `.adf/` holds the project context, the architecture (`.adf/architecture/architecture.md`, with ADR001 to ADR008) and one folder per work item in `.adf/work-items/`: `login-and-account`, `settings-and-notifications`, `discover-and-my-games` and `game-details-and-accessibility`. Each has requirements, analysis, stories, a development summary, a code review, test results and documentation.
+* `.adf/` holds the project context, the architecture (`.adf/architecture/architecture.md`, with ADR001 to ADR007) and one folder per work item in `.adf/work-items/`: `login-and-account`, `settings-and-profile`, `discover-and-my-games` and `game-details-and-accessibility`. Each has requirements, analysis, stories, a development summary, a code review, test results and documentation.
 * `.github/agents/` holds the agents of the course (`adf-*.agent.md`) and three own agents: `features.agent.md` (writes the stories), `develop.agent.md` (builds them with the development guidelines) and `test.agent.md` (writes and runs the tests).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -265,13 +246,12 @@ src/
     primitives/       # Reusable UI primitives + Storybook stories
   hooks/              # useColors, useTranslation, useGameDetails
   i18n/               # English and Dutch texts
-  services/           # Data access (Supabase) and notifications, no API calls in components
+  services/           # Data access (Supabase) and storage, no API calls in components
   state/              # Zustand stores
   types/              # TypeScript types
   utils/              # Pure checks (validation)
   theme.ts            # Colours (light and dark)
 images/               # Images of the games
-supabase/             # SQL files for the database
 cypress/              # End-to-end tests and unit tests
 .adf/                 # ADF: context, architecture and work items
 .github/agents/       # Agents (course agents and own agents)
@@ -308,7 +288,6 @@ Done:
 - [x] Likes stored per user in the database (done)
 - [x] Login, registration and logout (done)
 - [x] Settings: profile name, appearance, language and reset (done)
-- [x] Notifications: a daily reminder and a test notification on the phone (done)
 - [x] More information per game: images, platforms, full description, PEGI rating and playing time on Discover and on a detail screen (done)
 - [x] Accessibility: headings, labels, enough contrast and touch targets (done)
 - [x] New red and navy theme (done)
@@ -344,7 +323,7 @@ Version numbers follow semantic versioning.
 * Login and registration with Supabase. The login is kept after a restart, also without internet.
 * Likes are stored per user in the database.
 * Swipe or buttons to like or skip. Images, platforms and the full description per game.
-* Native features: the app follows the dark mode and the language of the phone; a daily reminder at 18:00 and a test notification.
+* Native features: the app follows the dark mode and the language of the phone.
 * English and Dutch. A red and navy theme in light and dark mode.
 * Cypress end-to-end tests, unit tests and a pre-commit hook.
 
@@ -361,7 +340,6 @@ Version numbers follow semantic versioning.
 
 * The app is tested on Android (one Xiaomi phone). iOS is not tested.
 * Loading games and saving a like need an internet connection. Without it the app shows a message and a *Try again* button.
-* On some phones (Xiaomi) the daily reminder needs the *Autostart* right and a battery setting without restrictions (see Native features).
 * A new game in the database only gets a stored image when it is added in `src/assets/gameImages.ts`. A link in the column `image_url` is used as a second choice.
 * The test plan has cases that can only be done by hand (marked *Phone*).
 

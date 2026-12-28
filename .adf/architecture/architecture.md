@@ -1,6 +1,6 @@
 # Architecture: Game Discovery
 
-> Written by the architecture agent for work item `login-and-account`. It describes the baseline of the whole app, because the other work items build on the same structure. Section 12 was added for work item `settings-and-notifications`. Later work items extend this file.
+> Work item `login-and-account`. It describes the baseline of the whole app, because the other work items build on the same structure. Section 12 was added for work item `settings-and-profile`. Later work items extend this file.
 > Inputs: `.adf/project-context.md` and `.adf/work-items/login-and-account/analysis.md`.
 > The app already exists, so this document records the structure that is there and the rules it follows. Nothing here changes the code.
 
@@ -12,7 +12,7 @@ In scope: the app as a whole (screens, state, data access, storage, platform spl
 
 ## 2. Context
 
-The user opens the app on an Android phone (or in a browser). The app talks to a hosted Supabase project for accounts and the list of games. On the phone it uses the secure storage, a local key-value store and the local notifications of the operating system. See `c4-container.drawio`.
+The user opens the app on an Android phone (or in a browser). The app talks to a hosted Supabase project for accounts and the list of games. On the phone it uses the secure storage, and a local key-value store. See `c4-container.drawio`.
 
 ## 3. Building blocks
 
@@ -22,7 +22,7 @@ The user opens the app on an Android phone (or in a browser). The app talks to a
 | Base components | `src/components/primitives/` | Reusable UI parts with Storybook stories. Screens are built from these. |
 | App components | `src/components/` | Components for this app, for example `GameCard`. |
 | State | `src/state/` | zustand stores: `useAuthStore`, `useGameStore`, `useSettingsStore`. Screens read and change state through these. |
-| Services | `src/services/` | All data access and device access: Supabase (auth, games), storage, notifications. No component calls an API directly. |
+| Services | `src/services/` | All data access and device access: Supabase (auth, games), storage. No component calls an API directly. |
 | Hooks | `src/hooks/` | `useColors` (theme, light and dark) and `useTranslation` (English and Dutch). |
 | Texts | `src/i18n/translations.ts` | Every text in English and Dutch. |
 | Types | `src/types/` | Shared TypeScript types. |
@@ -32,7 +32,7 @@ Rule of flow: screen → store → service → Supabase or device. A screen neve
 
 ## 4. Platform split
 
-Files with the suffix `.native.ts` are used on the phone and the plain `.ts` file is used on the web. This is done for `authStorage`, `settingsStorage` and `notificationService`. Both versions must keep working. Notifications only work on the phone; the web version is a stub.
+Files with the suffix `.native.ts` are used on the phone and the plain `.ts` file is used on the web. This is done for `authStorage` and `settingsStorage`. Both versions must keep working.
 
 ## 5. Authentication and session (work item `login-and-account`)
 
@@ -62,7 +62,6 @@ Impacted files for this work item: `app/login.tsx`, `app/register.tsx`, `app/_la
 | Session in secure storage on the phone | Met (ADR004). |
 | Passwords never stored by the app | Met. |
 | Error messages do not reveal whether an account exists (login) | Met. One message for a wrong email or password. |
-| Permission denial handled (notifications) | Belongs to work item `settings-and-notifications`. |
 
 ## 8. Risks and technical open points
 
@@ -71,14 +70,10 @@ Impacted files for this work item: `app/login.tsx`, `app/register.tsx`, `app/_la
 | R-001 | The libraries force `null` in a few places (Supabase, SecureStore, zustand types), which the starter rules forbid. | Small, accepted. Keep it limited to those places. |
 | R-002 | A failed logout is not caught, so the user sees no message (analysis AF-AUTH-009). | Gap to fix in a story. |
 | R-003 | The email check only looks for `@` (analysis DEC-002). | Gap to fix in a story. |
-| R-004 | The daily reminder text is fixed in the language at the time it is scheduled. | Decided: plan the reminder again when the language changes (settings analysis DEC-001). |
-| R-005 | `remindersEnabled` can differ from the permission in the operating system. | Decided: check the permission when the Settings screen opens (settings analysis DEC-002). |
-| R-006 | Liked games are only kept in memory. | Solved in work item `discover-and-my-games` (ADR007): the likes are kept per user in Supabase. |
+| R-004 | Liked games are only kept in memory. | Solved in work item `discover-and-my-games` (ADR006): the likes are kept per user in Supabase. |
 | TQ-001 | Behaviour of a restart without connection while a session is stored (login-and-account analysis OQ-001). | Answered on a phone: the user stays logged in. |
-| R-007 | Switching the reminder on or off cancels all planned notifications, also a pending test notification (settings analysis DEC-005). | To fix: the reminder gets a fixed identifier. |
-| R-008 | `app/(app)/settings.tsx` is long (about 250 lines) and holds profile, appearance, language, reminders and logout. | Split into smaller components if time allows. |
+| R-005 | `app/(app)/settings.tsx` is long (about 250 lines) and holds profile, appearance, language, the age limit and logout. | Split into smaller components if time allows. |
 | TQ-002 | Does the app follow a change of the dark mode or language of the phone while it is open (settings analysis OQ-001)? | Answered on a phone: yes, at once. |
-| TQ-003 | Does the daily reminder survive a restart of the phone (settings analysis OQ-002)? | Partly answered: not on a Xiaomi phone after a restart. Mitigation: Story_036. |
 
 ## 9. Decisions
 
@@ -89,9 +84,8 @@ Impacted files for this work item: `app/login.tsx`, `app/register.tsx`, `app/_la
 | ADR003 | zustand for state |
 | ADR004 | Session storage per platform |
 | ADR005 | Settings persisted with zustand persist, platform specific files |
-| ADR006 | Local notifications with expo-notifications |
-| ADR007 | Likes kept per user in Supabase with row level security |
-| ADR008 | One central theme with a checked contrast; detail screen as a hidden tab; hook in `.githooks` |
+| ADR006 | Likes kept per user in Supabase with row level security |
+| ADR007 | One central theme with a checked contrast; detail screen as a hidden tab; hook in `.githooks` |
 
 ## 10. Diagrams
 
@@ -107,42 +101,30 @@ Impacted files for this work item: `app/login.tsx`, `app/register.tsx`, `app/_la
 | NFR-SEC-002 | section 6 and 7 |
 | NFR-LOC-001, NFR-USE-001 | section 3 (texts, theme) |
 | settings analysis: CAP-001 | section 12.1, section 3 |
-| settings analysis: CAP-002 to CAP-004, DEC-004 | section 12.2, ADR005 |
-| settings analysis: CAP-005 to CAP-007, DEC-001, DEC-002, DEC-005, INT-SET-001 | section 12.3, ADR006 |
-| settings analysis: CAP-008 | section 12.2 |
+| settings analysis: CAP-002 to CAP-004, DEC-002 | section 12.2, ADR005 |
+| settings analysis: CAP-005 | section 12.2 |
 | games analysis: CAP-001 to CAP-006, CAP-008 | section 13 |
-| games analysis: CAP-007, INV-GAM-003, DEC-001 to DEC-003, NFR-SEC-002 | section 13, ADR007 |
+| games analysis: CAP-007, INV-GAM-003, DEC-001 to DEC-003, NFR-SEC-002 | section 13, ADR006 |
 
-## 12. Settings and notifications (work item `settings-and-notifications`)
+## 12. Settings and profile (work item `settings-and-profile`)
 
-Inputs: `.adf/work-items/settings-and-notifications/analysis.md`. The structure of section 3 and 4 does not change. This section records how the Settings screen works and what the decisions of the analysis change.
+Inputs: `.adf/work-items/settings-and-profile/analysis.md`. The structure of section 3 and 4 does not change. This section records how the Settings screen works and what the decisions of the analysis change.
 
 ### 12.1 Profile name
 
 - `app/(app)/settings.tsx` shows the email address and the name and calls `updateName` in `useAuthStore`, which calls `updateName` in `src/services/authService.ts` (Supabase Auth user data). After saving, the session is read again so the screen shows the stored name.
-- Decision DEC-003 (maximum 50 characters): the check is one shared function in `src/utils/validation.ts`, used by the register screen and the Settings screen, so the rule cannot differ. It needs a new text in `translations.ts` in English and Dutch.
+- Decision DEC-001 (maximum 50 characters): the check is one shared function in `src/utils/validation.ts`, used by the register screen and the Settings screen, so the rule cannot differ. It needs a new text in `translations.ts` in English and Dutch.
 
 ### 12.2 Appearance, language and reset (settings takeover)
 
-- `useSettingsStore` holds `themeMode`, `language` and `remindersEnabled`. It is persisted per device under the key `game-discovery-settings` (ADR005, DEC-004). `reset()` restores the defaults and does not touch the name.
+- `useSettingsStore` holds `themeMode` and `language` (and later `maxPegi`, section 15). It is persisted per device under the key `game-discovery-settings` (ADR005, DEC-002). `reset()` restores the defaults and does not touch the name.
 - Appearance: `useIsDark()` in `src/hooks/useColors.ts` uses the choice, and for `system` it uses `useColorScheme()` of React Native, the dark mode of the phone. Colours come from `src/theme.ts`.
 - Language: `useLanguage()` in `src/hooks/useTranslation.ts` uses the choice. For `system` it reads the locale of the phone (`Intl`), takes Dutch when it starts with `nl` and English otherwise. The locale is read when a screen renders, so the app follows the phone only when it renders again (see TQ-002).
-- Reset: the Settings screen cancels the reminder and then calls `reset()`.
+- Reset: the Settings screen calls `reset()`.
 
-### 12.3 Notifications
+### 12.3 Impacted files
 
-- `src/services/notificationService.native.ts` (phone) and `src/services/notificationService.ts` (web, a stub with `isNotificationsSupported = false`) have the same functions: `enableDailyReminder`, `disableDailyReminder`, `sendTestNotification`, `openPhoneSettings`.
-- The phone version uses expo-notifications (ADR006): an Android channel `daily-reminder`, a handler that shows the notification while the app is open, permission asked at the moment of use, a daily trigger at 18:00 and a test trigger after 5 seconds.
-- Changes that follow from the decisions of the analysis:
-  - DEC-005: the reminder is planned with a fixed identifier and cancelled by that identifier, so other notifications stay.
-  - DEC-001: when the language changes while the reminder is on, the Settings screen (or the store) calls `enableDailyReminder` again with the texts of the new language.
-  - DEC-002: a new function `isNotificationPermissionGranted()` in the service, called when the Settings screen opens. If it returns false and the reminder is on, the reminder is switched off and the "blocked" message is shown. The web version returns false.
-- Story_036 (added after the first phone test): `app/_layout.tsx` plans the reminder again each time the app starts, when the reminder is on and the permission is granted. It uses `enableDailyReminder`, which replaces the reminder with the same identifier, and does not ask for permission. A phone that drops planned notifications after a restart (Xiaomi without Autostart) gets the reminder back as soon as the app is opened.
-- Interfaces stay inside the service layer. The screen never calls expo-notifications directly (rule: no API calls in components).
-
-### 12.4 Impacted files
-
-`app/(app)/settings.tsx`, `app/register.tsx`, `src/state/useSettingsStore.ts`, `src/services/notificationService.native.ts`, `src/services/notificationService.ts`, `src/utils/validation.ts`, `src/i18n/translations.ts`, and for tests `cypress/e2e/settings.cy.ts` and `TESTPLAN.md`.
+`app/(app)/settings.tsx`, `app/register.tsx`, `src/state/useSettingsStore.ts`, `src/utils/validation.ts`, `src/i18n/translations.ts`, and for tests `cypress/e2e/settings.cy.ts` and `TESTPLAN.md`.
 
 ## 13. Discover, My Games and likes per user (work item `discover-and-my-games`)
 
@@ -151,7 +133,7 @@ Inputs: `.adf/work-items/discover-and-my-games/analysis.md`. The building blocks
 ### 13.1 Data
 
 - The catalogue stays in the table `games` (read only, ADR002).
-- New table `liked_games` (`supabase/liked_games.sql`, ADR007): `user_id` (default `auth.uid()`, references `auth.users`, deleted with the user), `game_id` (text, the same as `String(games.id)`), `created_at`. Primary key (`user_id`, `game_id`), so a user cannot like a game twice (INV-GAM-002).
+- New table `liked_games` (ADR006): `user_id` (default `auth.uid()`, references `auth.users`, deleted with the user), `game_id` (text, the same as `String(games.id)`), `created_at`. Primary key (`user_id`, `game_id`), so a user cannot like a game twice (INV-GAM-002).
 - `game_id` is text and has no foreign key to `games`, so it works whatever the type of `games.id` is. A like of a game that is later removed from the catalogue is not shown (the screens only show games that exist in the catalogue).
 - Row level security is on: a user can only read, insert and delete rows with their own `user_id` (INV-GAM-003, NFR-SEC-002). The app never sends a `user_id`; the database fills it in from the session. No secret key is needed (only the publishable key is used).
 
@@ -168,17 +150,17 @@ Inputs: `.adf/work-items/discover-and-my-games/analysis.md`. The building blocks
 
 | ID | Risk | Effect |
 | --- | --- | --- |
-| R-009 | The table `liked_games` must be created by hand in Supabase. Without it the app shows the "could not load" and "could not save" messages. | Run `supabase/liked_games.sql` once. Mention it in the README. |
-| R-010 | `loadLikes()` also fetches the whole catalogue, so Discover and the store both ask for it. | Acceptable for a small catalogue. Share the result later if the catalogue grows. |
-| R-011 | A like needs a connection (DEC-002). | Accepted. |
+| R-006 | The table `liked_games` must be created by hand in Supabase. Without it the app shows the "could not load" and "could not save" messages. | Create the table once by hand in the Supabase SQL editor. |
+| R-007 | `loadLikes()` also fetches the whole catalogue, so Discover and the store both ask for it. | Acceptable for a small catalogue. Share the result later if the catalogue grows. |
+| R-008 | A like needs a connection (DEC-002). | Accepted. |
 
 ### 13.4 Impacted files
 
-`supabase/liked_games.sql`, `src/services/likedGamesService.ts`, `src/state/useGameStore.ts`, `src/state/useAuthStore.ts`, `app/(app)/index.tsx`, `app/(app)/my-games.tsx`, `src/i18n/translations.ts`, `cypress/e2e/discover.cy.ts`, `cypress/e2e/login.cy.ts` (TC-45), `TESTPLAN.md`.
+`src/services/likedGamesService.ts`, `src/state/useGameStore.ts`, `src/state/useAuthStore.ts`, `app/(app)/index.tsx`, `app/(app)/my-games.tsx`, `src/i18n/translations.ts`, `cypress/e2e/discover.cy.ts`, `cypress/e2e/login.cy.ts` (TC-40), `TESTPLAN.md`.
 
 ## 14. Game details, look and accessibility (work item `game-details-and-accessibility`)
 
-### 14.1 Decisions (ADR008)
+### 14.1 Decisions (ADR007)
 
 - The theme stays in `src/theme.ts`. The `Colors` interface gets two keys, `primary` and `onPrimary`, because the accent colour used for text and the colour of a button background need different values in dark mode. Components never use their own colours (BR-DET-004).
 - The detail screen stays the hidden tab `details/[id]` (`href: null`). It gets a back button (`BackButton`) as `headerLeft` and the tabs use `backBehavior="history"`, so back returns to Discover or My Games.
@@ -198,9 +180,9 @@ Inputs: `.adf/work-items/discover-and-my-games/analysis.md`. The building blocks
 
 | ID | Risk | Effect |
 | --- | --- | --- |
-| R-012 | The hook only works after `git config core.hooksPath .githooks`. | Mentioned in the README. |
-| R-013 | A card with an accessibility label hides its inner texts from TalkBack. | The label contains title, PEGI and hours; the full text is on the detail screen. |
-| R-014 | The red `error` colour and the red `primary` colour look alike. | The error messages are text, the primary colour is on buttons; acceptable. |
+| R-009 | The hook only works after `git config core.hooksPath .githooks`. | Mentioned in the README. |
+| R-010 | A card with an accessibility label hides its inner texts from TalkBack. | The label contains title, PEGI and hours; the full text is on the detail screen. |
+| R-011 | The red `error` colour and the red `primary` colour look alike. | The error messages are text, the primary colour is on buttons; acceptable. |
 
 ### 14.4 Impacted files
 
@@ -212,6 +194,32 @@ Inputs: `.adf/work-items/discover-and-my-games/analysis.md`. The building blocks
 - `GameImage` (new component): a fixed wide shape (aspect ratio 460:215, at most 180 high so the buttons stay in view on a wide screen; on a phone it is never that high). It shows the image stored in the app (`src/assets/gameImages.ts`, by game id, files in `images/`), else the link from the database, else a coloured block with the first letter. Hidden from the screen reader. The images are in the app, so they also show without internet.
 - `SwipeableCard` (new component): wraps the card on Discover with `PanResponder` and `Animated` (no extra package). It only reacts to a mostly horizontal movement, so vertical scrolling works. A swipe calls the same functions as the buttons.
 - `Screen` gets `scrollToTopKey`, so the page goes back to the top when the next game is shown.
-- Data: new optional column `games.image_url` (text), see `supabase/games_image_url.sql`. `Game.imageUrl` is optional (no `null` in the app). A new game gets a stored image only when it is added to `gameImages.ts`. The existing read rule of `games` covers the column. R-015: the column must exist before the new app is used, because the app asks for it when it loads the games. R-016: a link in `image_url` points to a picture on another website, so it can disappear; the stored image or the coloured block is the fallback. R-017: the stored images are tied to the ids 1, 2 and 3 of the database.
-- A swipe cannot be tested well with Cypress, so it is a manual test on the phone (TC-75).
+- Data: new optional column `games.image_url` (text), added by hand in the Supabase SQL editor. `Game.imageUrl` is optional (no `null` in the app). A new game gets a stored image only when it is added to `gameImages.ts`. The existing read rule of `games` covers the column. R-012: the column must exist before the new app is used, because the app asks for it when it loads the games. R-013: a link in `image_url` points to a picture on another website, so it can disappear; the stored image or the coloured block is the fallback. R-014: the stored images are tied to the ids 1, 2 and 3 of the database.
+- A swipe cannot be tested well with Cypress, so it is a manual test on the phone (TC-66).
 
+## 15. More games and preferences (work item `more-games-and-preferences`)
+
+### 15.1 Decisions
+
+- The age limit (`maxPegi`) lives in the existing settings store and is kept on the phone like the dark mode and the language. No new table and no new service. Reason: simpler and no extra SQL; the downside is that it is not shared between phones, which is acceptable for this course.
+- Favourite genres chosen by hand (Settings and again on Discover) were built first and removed: it was confusing to choose genres in two places. Discover learns from the likes instead, like other apps do.
+- The filter rules are a pure function `filterGames` in `src/utils/gameFilter.ts`, so they have unit tests and Discover only calls them. The genre buttons on Discover are built from the games that are loaded, so they are always right.
+- The recommendation rule is a pure function `rankGames` in `src/utils/recommendations.ts`: the score of a game is the sum, over its genres, of the number of liked games with that genre; a stable sort puts the highest score first, and the reason is the newest liked game that shares a genre. Discover ranks again after every like. Skipped games are remembered by id until "Start over", so a skipped game does not come back.
+- Dutch texts: the genre names come from a fixed list in `src/utils/gameText.ts` (an unknown genre keeps its own name). The Dutch description is the optional column `games.description_nl`, added by hand in the Supabase SQL editor; `getDescription` falls back to the English text. No SQL file is kept in the project.
+- The image of a game is shown whole, in its own shape (ratio 0.9 to 2.1), to the edges of the card. A blurred copy behind it and a title band over the image were tried and removed (see the development summary).
+
+### 15.2 Code
+
+- New: `src/utils/gameFilter.ts`, `src/utils/recommendations.ts`, `src/utils/gameText.ts`, `src/components/ChoiceChips.tsx`, `src/components/GameHero.tsx`.
+- Changed: `useSettingsStore`, `app/(app)/settings.tsx`, `app/(app)/index.tsx`, `GameImage`, `GameCard`, `GameDetailsSection`, `app/(app)/details/[id].tsx`, `Card` (`flush`), `Radio` (`aria-checked`), `gameImages.ts` (key is the title), `gameService.ts` and `types/game.ts` (`descriptionNl`), `translations.ts`, `cypress.config.js` (window 1000 x 800).
+- Data: twelve new rows in `games` (ids 4 to 15) and the new column `description_nl`, added by hand in the Supabase SQL editor.
+
+### 15.3 Risks
+
+| ID | Risk | Effect |
+| --- | --- | --- |
+| R-015 | A genre that is new in the database has no Dutch name in `gameText.ts`. | It shows with its own (English) name in the Dutch app. |
+| R-016 | The age limit belongs to the phone, not to the account. | Another user on the same phone sees the same limit. Same as dark mode and language. |
+| R-017 | An image is linked by the title. A game that is renamed in the database loses its stored image. | It shows the coloured block until `gameImages.ts` is changed. |
+| R-018 | The app asks for the column `description_nl` when it loads the games. If the column does not exist in Supabase, no game loads. | The column must be added before the new app is used (it exists now). A missing text for one game only falls back to English. |
+| R-019 | The recommendations only use the genres of the liked games. | With few likes the order hardly changes. Accepted. |

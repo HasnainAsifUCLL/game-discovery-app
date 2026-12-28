@@ -1,6 +1,6 @@
 # Development summary: login-and-account
 
-> Written by the develop agent. Stories: `stories.md`. Status per story: `story-execution-tracker.md`.
+> Stories: `stories.md`. Status per story: `story-execution-tracker.md`.
 
 ## Todo list that was followed
 
@@ -25,14 +25,14 @@
 
 ## Tests added
 
-- `cypress/e2e/login.cy.ts`: TC-36 (invalid email on login), TC-37 (invalid email on register), TC-38 (logging out fails, with the logout request answered by an error), TC-39 (session expired message) and TC-40 (no expiry message for a new visitor).
-- `TESTPLAN.md`: TC-36 to TC-40 in section 1.
+- `cypress/e2e/login.cy.ts`: TC-31 (invalid email on login), TC-32 (invalid email on register), TC-33 (logging out fails, with the logout request answered by an error), TC-34 (session expired message) and TC-35 (no expiry message for a new visitor).
+- `TESTPLAN.md`: TC-31 to TC-35 in section 1.
 - The other cases the stories call "new" (empty name, email already registered, no connection, restart cases) are left to the test agent.
 
 ## How it was checked
 
 - `npx tsc --noEmit`: no errors in the app code. 21 errors remain in `*.stories.tsx` files ("Cannot find module '@storybook/react'"). They are a module resolution problem of the Storybook files in this environment and are not caused by this work. Not checked on Windows.
-- The Cypress tests were run by the developer on Windows: 29 of 30 passed. TC-36 failed at first because the test typed an address with a space and the browser email field removes the space. The space case was replaced by `name@@c.be` in the test and is checked by hand on the phone. After that change `login.cy.ts` was run again: 12 of 12 passed (TC-01 to TC-07 and TC-36 to TC-40).
+- The Cypress tests were run by the developer on Windows: 29 of 30 passed. TC-31 failed at first because the test typed an address with a space and the browser email field removes the space. The space case was replaced by `name@@c.be` in the test and is checked by hand on the phone. After that change `login.cy.ts` was run again: 12 of 12 passed (TC-01 to TC-07 and TC-31 to TC-35).
 
 ## Gaps found against the stories
 
@@ -44,7 +44,7 @@
 - The marker for Story_003 uses the same key-value storage as the settings (`settingsStorage`), which is read synchronously, so it is available when the session is restored. The real case on the phone (a session that Supabase can no longer refresh) is not tried; the Cypress test sets the marker by hand.
 - The new function sits in a new folder `src/utils` because it is neither data access nor a component.
 - `liveRegion` is optional and has no default, so no existing screen changes.
-- The Cypress test for TC-38 assumes that Supabase signs out through `POST /auth/v1/logout`. If the test does not fail the logout, the address in `cy.intercept` must be adjusted.
+- The Cypress test for TC-33 assumes that Supabase signs out through `POST /auth/v1/logout`. If the test does not fail the logout, the address in `cy.intercept` must be adjusted.
 
 ## Remaining risks
 

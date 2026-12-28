@@ -26,7 +26,7 @@ Ask the user for the `work-item-id` if it was not given.
 1. Put every acceptance criterion of every story next to a test case in `TESTPLAN.md`. When a criterion has none, add a new case with the next free `TC-` number, in the same format as the existing cases: steps, expected result, where it is tested (web, phone or both), and whether Cypress covers it.
 2. Run `npx tsc --noEmit`.
 3. Run the Cypress tests against `http://localhost:8081`. The web server must be running (`npm run web`). If you cannot run them, say so clearly and let the user run them.
-4. For what Cypress cannot check, write manual steps for the user, with "what to do" and "what you should see". This covers notifications, tab icons, staying logged in after a restart, the phone in dark mode or in Dutch, and TalkBack.
+4. For what Cypress cannot check, write manual steps for the user, with "what to do" and "what you should see". This covers tab icons, staying logged in after a restart, the phone in dark mode or in Dutch, and TalkBack.
 5. Also check the cross-cutting rules in each story: English and Dutch text, light and dark mode, and screen reader labels.
 
 ## Honesty

@@ -6,4 +6,4 @@
 
 ## Action for the developer (not a question)
 
-Run `supabase/liked_games.sql` once in the SQL editor of the Supabase project. Until the table exists, the app cannot save likes (it shows the "could not load" and "could not save" messages).
+Create the table once in the SQL editor of the Supabase project. Until the table exists, the app cannot save likes (it shows the "could not load" and "could not save" messages).

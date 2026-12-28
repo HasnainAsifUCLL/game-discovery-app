@@ -22,7 +22,7 @@
         <mxCell id="db" value="&lt;b&gt;Supabase database&lt;/b&gt;&lt;br&gt;[External system]&lt;br&gt;Table games" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#6b6b6b;" vertex="1" parent="1">
           <mxGeometry x="400" y="520" width="230" height="100" as="geometry"/>
         </mxCell>
-        <mxCell id="device" value="&lt;b&gt;Phone services&lt;/b&gt;&lt;br&gt;[External system: Android]&lt;br&gt;Secure storage, key-value store, local notifications, dark mode and language" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#6b6b6b;" vertex="1" parent="1">
+        <mxCell id="device" value="&lt;b&gt;Phone services&lt;/b&gt;&lt;br&gt;[External system: Android]&lt;br&gt;Secure storage, key-value store, dark mode and language" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#6b6b6b;" vertex="1" parent="1">
           <mxGeometry x="680" y="520" width="260" height="100" as="geometry"/>
         </mxCell>
         <mxCell id="e1" value="Uses" style="endArrow=block;html=1;" edge="1" parent="1" source="user" target="app">
@@ -37,7 +37,7 @@
         <mxCell id="e4" value="Reads games [HTTPS]" style="endArrow=block;html=1;" edge="1" parent="1" source="app" target="db">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e5" value="Stores session and settings, schedules notifications, reads phone settings" style="endArrow=block;html=1;" edge="1" parent="1" source="app" target="device">
+        <mxCell id="e5" value="Stores session and settings, reads phone settings" style="endArrow=block;html=1;" edge="1" parent="1" source="app" target="device">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="e6" value="Register, log in [HTTPS]" style="endArrow=block;html=1;" edge="1" parent="1" source="web" target="auth">

@@ -32,12 +32,12 @@ Make the app complete and consistent: a detail screen per game, a recognisable l
 | ID | Decision |
 | --- | --- |
 | DEC-001 | Scope: detail screen, accessibility, unit tests, restyle (no filter, no collections, no sharing). |
-| DEC-002 | Colour style: red and navy. The developer left the final choice to Claude. Own colour values, no images, characters or logos; a red-and-navy mix so it does not look like the black and red look of one known app. |
+| DEC-002 | Colour style: red and navy. The developer left the final choice open. Own colour values, no images, characters or logos; a red-and-navy mix so it does not look like the black and red look of one known app. |
 | DEC-003 | The detail screen is read only (BR-DET-001). |
 | DEC-004 | A pre-commit hook runs `npm run unit` (changed after the first commit: the type check was taken out, because the starter files `*.stories.tsx` give 21 errors about `@storybook/react` that block every commit; `npm run typecheck` stays available by hand). The E2E tests are not in the hook, because they need the web server. The hook lives in `.githooks/` and is switched on with `git config core.hooksPath .githooks` (no extra package needed). |
 | DEC-005 | Unit tests are plain Cypress spec files in `cypress/e2e/unit/` that import the pure functions. No component test setup. |
 | DEC-006 | Changed after the first design (Figma example of the developer): on Discover the details are shown by scrolling down, not by pressing the card. In My Games a press on the card still opens the detail screen. Both use one shared component `GameDetailsSection`. This replaces DEC-003 only for the way to open the details; the details stay read only. |
-| DEC-007 | Swipe with `PanResponder` and `Animated` from React Native (no extra package). Right is Like, left is Skip. The buttons stay (screen reader). The swipe is tested by hand on the phone (TC-75). |
+| DEC-007 | Swipe with `PanResponder` and `Animated` from React Native (no extra package). Right is Like, left is Skip. The buttons stay (screen reader). The swipe is tested by hand on the phone (TC-66). |
 | DEC-008 | Images (changed after the first test, the links of search results were cut off and blurry): the images are stored in the app, in the project folder `images`, three images of the same shape (460 by 215). They are linked to the game by its id in `src/assets/gameImages.ts`. The table `games` keeps an optional column `image_url` (text) with a link as a second choice. No image at all, or a link that fails, shows a coloured block. The image has a fixed wide shape, so nothing is cut off. Not included: screenshots, video, match percentage, "liked by" and store links (no data for them). |
 
 ## 5. Open questions

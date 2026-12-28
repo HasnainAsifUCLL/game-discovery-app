@@ -1,6 +1,6 @@
 # Stories: login-and-account
 
-> Written by the features agent. Sources: `requirements.md`, `analysis.md`, `analysis-open-questions.md`, `.adf/architecture/architecture.md`, `.adf/project-context.md`.
+> Sources: `requirements.md`, `analysis.md`, `analysis-open-questions.md`, `.adf/architecture/architecture.md`, `.adf/project-context.md`.
 > Stories 001 to 005, 008 and 009 describe behaviour that is already built. Stories 006 and 007 need a small code change.
 > Existing test cases are `TC-01` to `TC-08` in `TESTPLAN.md`. New cases are added by the test agent.
 

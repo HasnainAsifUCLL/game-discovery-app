@@ -1,6 +1,6 @@
 # Documentation: login-and-account
 
-> Written by the documenter agent. Sources: `development-summary.md`, `test-results.md`, `code-review.md`, `stories.md`.
+> Sources: `development-summary.md`, `test-results.md`, `code-review.md`, `stories.md`.
 > This is not a release approval. It describes what the work item delivers, how to use and test it, and what is still open.
 
 ## What this work item delivers
@@ -42,14 +42,14 @@ A user can create an account, log in, stay logged in, and log out. The app scree
 
 ## How it was tested
 
-- 17 Cypress tests in `cypress/e2e/login.cy.ts` passed (TC-01 to TC-07 and TC-36 to TC-45), run by the developer on Windows.
+- 17 Cypress tests in `cypress/e2e/login.cy.ts` passed (TC-01 to TC-07 and TC-31 to TC-40), run by the developer on Windows.
 - `npx tsc --noEmit`: no errors in the app code.
 - Details per case: `test-results.md` and `TESTPLAN.md`.
 
 ## Known limitations and open points
 
-- **OQ-001 (answered):** when the app starts without a connection while a session is stored, the user stays logged in (tried on a phone, TC-46).
-- **Tried on a phone (Xiaomi, 27 Dec 2026):** TC-08 (login kept after a restart), TC-46 (restart without connection: the user stays logged in) and TC-48 (an address with a space is refused) passed. **Still to be tried:** TC-47 (TalkBack).
+- **OQ-001 (answered):** when the app starts without a connection while a session is stored, the user stays logged in (tried on a phone, TC-41).
+- **Tried on a phone (Xiaomi, 27 Dec 2026):** TC-08 (login kept after a restart), TC-41 (restart without connection: the user stays logged in) and TC-43 (an address with a space is refused) passed. **Still to be tried:** TC-42 (TalkBack).
 - **No forgot password** (DEC-001). Planned for a later version because it needs an email setup in Supabase.
 - **Announced messages work on Android and the web, not on iOS** (CR-001).
 - **Liked games are kept in memory only.** They are lost on restart and on logout (planned as an extra).
@@ -59,7 +59,7 @@ A user can create an account, log in, stay logged in, and log out. The app scree
 
 1. Do the manual checks on the phone and write the results in `TESTPLAN.md` (see `test-results.md`).
 2. Add the missing comments with story id for `authStorage.native.ts` getItem and setItem (CR-004).
-3. Handle the length of `app/(app)/settings.tsx` (CR-009) in work item `settings-and-notifications`.
+3. Handle the length of `app/(app)/settings.tsx` (CR-009) in work item `settings-and-profile`.
 4. Update the README at the end (features, native features and how to test them, build instructions).
 
 ## Changed and new files

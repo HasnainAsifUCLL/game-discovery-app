@@ -100,7 +100,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** You are still logged in and the Discover screen opens.
 
-### TC-36: Invalid email address on the login screen
+### TC-31: Invalid email address on the login screen
 
 **Where:** Both · **Cypress:** Yes
 
@@ -111,7 +111,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** For each of them the message "Enter a valid email address." is shown and nothing is sent. An address like `name@domain.be` does not give this message.
 
-### TC-37: Invalid email address on the register screen
+### TC-32: Invalid email address on the register screen
 
 **Where:** Both · **Cypress:** Yes
 
@@ -122,7 +122,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The message "Enter a valid email address." is shown. No account is created.
 
-### TC-38: Logging out fails
+### TC-33: Logging out fails
 
 **Where:** Both · **Cypress:** Yes
 
@@ -134,7 +134,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The message "Logging out failed. Try again." is shown and you stay logged in.
 
-### TC-39: Session expired message
+### TC-34: Session expired message
 
 **Where:** Both · **Cypress:** Yes
 
@@ -145,7 +145,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The login screen opens with the message "Your session has expired. Please log in again.".
 
-### TC-40: No expiry message for a new visitor
+### TC-35: No expiry message for a new visitor
 
 **Where:** Both · **Cypress:** Yes
 
@@ -155,7 +155,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The login screen opens and no expiry message is shown.
 
-### TC-41: Empty name on the register screen
+### TC-36: Empty name on the register screen
 
 **Where:** Both · **Cypress:** Yes
 
@@ -166,7 +166,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The message "Enter your name." is shown. No account is created.
 
-### TC-42: Email address already registered
+### TC-37: Email address already registered
 
 **Where:** Both · **Cypress:** Yes
 
@@ -177,7 +177,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The message "This email already has an account. Try logging in." is shown. No account is created.
 
-### TC-43: Logging in without a connection
+### TC-38: Logging in without a connection
 
 **Where:** Both · **Cypress:** Yes
 
@@ -188,7 +188,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The message "No connection. Check your internet and try again." is shown and you stay on the login screen.
 
-### TC-44: Screens are closed for a visitor
+### TC-39: Screens are closed for a visitor
 
 **Where:** Web · **Cypress:** Yes
 
@@ -199,7 +199,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** Both times the login screen opens. The tabs are not shown.
 
-### TC-45: Another user does not see the liked games of the previous user
+### TC-40: Another user does not see the liked games of the previous user
 
 **Where:** Both · **Cypress:** Yes
 
@@ -211,7 +211,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** My Games of account B is empty ("No games yet"). Nothing of account A is shown.
 
-### TC-46: Restart without a connection (OQ-001)
+### TC-41: Restart without a connection (OQ-001)
 
 **Where:** Phone · **Cypress:** No
 
@@ -223,7 +223,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** Not known yet. Write down what happens: you stay logged in, or you reach the login screen (with or without a message). The result answers OQ-001 and is copied into `analysis.md`.
 
-### TC-47: Login and register screens with TalkBack
+### TC-42: Login and register screens with TalkBack
 
 **Where:** Phone · **Cypress:** No
 
@@ -235,7 +235,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** Every field and button is read out with its label. Error messages are read out when they appear. The loading indicator is read out as loading.
 
-### TC-48: Email address with a space on the phone
+### TC-43: Email address with a space on the phone
 
 **Where:** Phone · **Cypress:** No
 
@@ -246,7 +246,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The message "Enter a valid email address." is shown and nothing is sent.
 
-### TC-50: Name too long on the register screen
+### TC-45: Name too long on the register screen
 
 **Where:** Both · **Cypress:** Yes
 
@@ -339,7 +339,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The liked game is shown as a card.
 
-### TC-34: Undo a Like
+### TC-29: Undo a Like
 
 **Where:** Both · **Cypress:** Yes
 
@@ -350,7 +350,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The message disappears and the same game is shown again on Discover. It is not in My Games.
 
-### TC-35: Remove a game from My Games
+### TC-30: Remove a game from My Games
 
 **Where:** Both · **Cypress:** Yes
 
@@ -361,7 +361,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The game disappears from My Games and the empty state "No games yet" is shown. The game is shown on Discover again.
 
-### TC-56: Liked games are kept per user
+### TC-48: Liked games are kept per user
 
 **Where:** Both · **Cypress:** Yes
 
@@ -373,7 +373,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The liked game is in My Games after the refresh and after logging in again.
 
-### TC-57: Saving a like fails
+### TC-49: Saving a like fails
 
 **Where:** Both · **Cypress:** Yes (the request is made to fail)
 
@@ -384,7 +384,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The message "Could not save your like. Try again." is shown, the same game stays on Discover and nothing is added to My Games.
 
-### TC-58: Removing a game fails
+### TC-50: Removing a game fails
 
 **Where:** Both · **Cypress:** Yes (the request is made to fail)
 
@@ -395,7 +395,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The message "Could not remove the game. Try again." is shown and the game stays in My Games.
 
-### TC-59: The likes cannot be loaded
+### TC-51: The likes cannot be loaded
 
 **Where:** Both · **Cypress:** Yes (the request is made to fail)
 
@@ -407,7 +407,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** Discover still shows games. My Games shows "Could not load your games" with "Try again". After "Try again" the real list (or the empty state) is shown.
 
-### TC-60: Newest like first
+### TC-52: Newest like first
 
 **Where:** Both · **Cypress:** No
 
@@ -418,7 +418,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The game liked last is at the top.
 
-### TC-61: Likes after a restart and on another phone
+### TC-53: Likes after a restart and on another phone
 
 **Where:** Phone · **Cypress:** No
 
@@ -429,7 +429,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The liked game is in My Games in both cases.
 
-### TC-62: Database badge after a failed load
+### TC-54: Database badge after a failed load
 
 **Where:** Both · **Cypress:** Yes (the request is made to fail)
 
@@ -440,7 +440,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** "Could not load games" is shown and the badge says "Database: offline". After "Try again" the games are shown and the badge says "Database: online".
 
-### TC-63: Loading takes too long
+### TC-55: Loading takes too long
 
 **Where:** Both · **Cypress:** Yes (the answer is delayed by 15 seconds)
 
@@ -487,7 +487,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The message "Enter your name." is shown. The name is not changed.
 
-### TC-49: Name length in Settings
+### TC-44: Name length in Settings
 
 **Where:** Both · **Cypress:** Yes
 
@@ -498,7 +498,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The 51 characters give the message "Use at most 50 characters." and nothing is saved. The 50 characters are saved ("Saved.").
 
-### TC-54: Saving the name fails
+### TC-46: Saving the name fails
 
 **Where:** Both · **Cypress:** Yes (the request is made to fail)
 
@@ -557,7 +557,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The tabs, titles, buttons and messages are in Dutch.
 
-### TC-55: Every tab in Dutch
+### TC-47: Every tab in Dutch
 
 **Where:** Both · **Cypress:** Yes
 
@@ -604,116 +604,9 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 ---
 
-## 6. Notifications (native feature)
+## 6. Consistent UX and UI
 
-### TC-26: Notifications card on web
-
-**Where:** Web · **Cypress:** Yes
-
-**Steps**
-
-1. Open Settings.
-2. Look at the Notifications card.
-
-**Expected result:** The text "Notifications only work in the phone app." is shown. There is no switch and no test button.
-
-### TC-27: Send a test notification
-
-**Where:** Phone · **Cypress:** No
-
-**Steps**
-
-1. Open Settings.
-2. Press "Send test notification".
-3. Allow notifications when Android asks.
-4. Wait 5 seconds.
-
-**Expected result:** The message "Test notification coming in 5 seconds." is shown. After 5 seconds a notification "Game Discovery - Time to discover a new game!" appears.
-
-### TC-28: Turn on the daily reminder
-
-**Where:** Phone · **Cypress:** No
-
-**Steps**
-
-1. Tick "Daily reminder at 18:00".
-2. Allow notifications when Android asks.
-
-**Expected result:** The box stays ticked. A reminder is planned for 18:00 every day.
-
-### TC-29: Turn off the daily reminder
-
-**Where:** Phone · **Cypress:** No
-
-**Steps**
-
-1. Untick "Daily reminder at 18:00".
-
-**Expected result:** The box is unticked and the planned reminder is cancelled.
-
-### TC-30: Notifications are blocked
-
-**Where:** Phone · **Cypress:** No
-
-**Steps**
-
-1. Block notifications for the app in the phone settings.
-2. Press "Send test notification".
-
-**Expected result:** The message "Notifications are blocked. Allow them in your phone settings." and the button "Open phone settings" are shown. The button opens the phone settings of the app.
-
-### TC-51: Permission withdrawn later
-
-**Where:** Phone · **Cypress:** No
-
-**Steps**
-
-1. Switch the daily reminder on and allow notifications.
-2. Leave the app and switch off the notifications for the app in the settings of the phone.
-3. Open the app and go to Settings.
-
-**Expected result:** The reminder switch is off and the message that notifications are blocked is shown, with the button to open the settings of the phone.
-
-### TC-52: Reminder follows the language
-
-**Where:** Phone · **Cypress:** No
-
-**Steps**
-
-1. Switch the daily reminder on while the language is English.
-2. Change the language to Dutch.
-3. Press "Testmelding sturen" and compare the text with the reminder (see the notification settings of the phone or wait for 18:00).
-
-**Expected result:** The reminder is planned again with the Dutch text. The reminder switch stays on.
-
-### TC-53: Switching the reminder does not remove a test notification
-
-**Where:** Phone · **Cypress:** No
-
-**Steps**
-
-1. Press "Send test notification".
-2. Within 5 seconds switch the daily reminder on, and then off.
-
-**Expected result:** The test notification still appears after 5 seconds.
-
-### TC-64: Reminder planned again when the app starts
-
-**Where:** Phone · **Cypress:** No
-
-**Steps**
-
-1. Switch the daily reminder on in Settings.
-2. Close the app completely and open it again.
-3. Wait for 18:00 (do not restart the phone).
-
-**Expected result:** The reminder appears at 18:00, once. On a Xiaomi phone, also give the app the "Autostart" right and "No restrictions" for the battery.
-
----
-
-## 7. Consistent UX and UI
-
-### TC-31: Every tab loads
+### TC-26: Every tab loads
 
 **Where:** Both · **Cypress:** Yes
 
@@ -723,7 +616,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** Each tab loads its content and shows its title.
 
-### TC-32: Tab icons are visible
+### TC-27: Tab icons are visible
 
 **Where:** Phone · **Cypress:** No
 
@@ -733,7 +626,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The three icons (compass, gamepad, sliders) are visible. The active tab is red.
 
-### TC-33: Consistent look in light and dark mode
+### TC-28: Consistent look in light and dark mode
 
 **Where:** Both · **Cypress:** No
 
@@ -745,9 +638,9 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 ---
 
-## 8. Game details
+## 7. Game details
 
-### TC-65: Details under the card on Discover
+### TC-56: Details under the card on Discover
 
 **Where:** Both · **Cypress:** Yes
 
@@ -757,7 +650,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** Under the card and the buttons you see "About this game" with the full description and tiles for playing time, platforms and age rating.
 
-### TC-66: Open the details from My Games
+### TC-57: Open the details from My Games
 
 **Where:** Both · **Cypress:** Yes
 
@@ -768,7 +661,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The detail screen of that game opens.
 
-### TC-67: Back from the detail screen
+### TC-58: Back from the detail screen
 
 **Where:** Both · **Cypress:** Yes
 
@@ -778,7 +671,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** You are in My Games again.
 
-### TC-68: Game does not exist
+### TC-59: Game does not exist
 
 **Where:** Web · **Cypress:** Yes
 
@@ -788,7 +681,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The message "Game not found" is shown and "Back" goes to Discover.
 
-### TC-69: Details cannot be loaded
+### TC-60: Details cannot be loaded
 
 **Where:** Both · **Cypress:** Yes (the request is made to fail)
 
@@ -801,9 +694,9 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 ---
 
-## 9. Look, accessibility and unit tests
+## 8. Look, accessibility and unit tests
 
-### TC-70: New red and navy theme
+### TC-61: New red and navy theme
 
 **Where:** Phone · **Cypress:** No
 
@@ -813,7 +706,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The look is the same on every screen (red buttons and active tab, navy background and cards). All text is readable. The colour pairs have a contrast of at least 4.5:1 (checked with a script).
 
-### TC-71: TalkBack on every screen
+### TC-62: TalkBack on every screen
 
 **Where:** Phone · **Cypress:** No
 
@@ -824,7 +717,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** Every button, field, card and switch is read out with a useful name and its role. Screen titles are read as headings. A game card is read as "Open details of (title)". Messages after an action are read out.
 
-### TC-72: Unit tests of the checks
+### TC-63: Unit tests of the checks
 
 **Where:** Machine · **Cypress:** Yes (`cypress/e2e/unit/validation.cy.ts`)
 
@@ -834,7 +727,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** The email check accepts correct addresses and refuses addresses without @, without domain or with a space. A name of 50 characters is allowed, 51 is refused.
 
-### TC-73: Unit tests of the time limit
+### TC-64: Unit tests of the time limit
 
 **Where:** Machine · **Cypress:** Yes (`cypress/e2e/unit/withTimeout.cy.ts`)
 
@@ -844,7 +737,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** A fast request gives its value, a failing request passes on its error, a request that takes too long ends with the "no connection" error.
 
-### TC-74: Pre-commit hook
+### TC-65: Pre-commit hook
 
 **Where:** Machine · **Cypress:** No
 
@@ -856,7 +749,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** Step 2: "pre-commit: unit tests failed, commit stopped." and no commit is made. Step 3: the unit tests pass and the commit is made.
 
-### TC-75: Swipe to like or skip
+### TC-66: Swipe to like or skip
 
 **Where:** Phone · **Cypress:** No
 
@@ -869,7 +762,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Expected result:** 1: the card goes back. 2: the game is liked ("Added to My Games"). 3: the game is skipped. 4: the page scrolls and nothing is liked or skipped. The buttons still work.
 
-### TC-76: Images
+### TC-67: Images
 
 **Where:** Both · **Cypress:** No
 
@@ -877,9 +770,9 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 1. Open Discover, My Games and a detail screen.
 
-**Expected result:** Every game shows its image on the card and on the detail screen. All images have the same wide shape and nothing is cut off.
+**Expected result:** Every game shows its image on the card and on the detail screen, whole and in its own shape, running to the edges of the card. The genres and the title are under the image. Nothing is cut off.
 
-### TC-77: Images without internet
+### TC-68: Images without internet
 
 **Where:** Phone · **Cypress:** No
 
@@ -889,3 +782,137 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 2. Switch on flight mode, close the app completely, open it again and open My Games.
 
 **Expected result:** The images are still shown (they are stored in the app). A game without an image shows a coloured block with the first letter of the title. Nothing breaks.
+
+---
+
+## 9. More games and preferences
+
+### TC-69: Filter rules
+
+**Where:** Machine · **Cypress:** Yes (`unit/gameFilter.cy.ts`)
+
+**Steps**
+
+1. Run `npm run unit`.
+
+**Expected result:** The filter hides liked games, games above the age limit and games of another genre, counts the games hidden by the age limit, and gives the genres within the limit in alphabetical order.
+
+### TC-70: The age limit is kept
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Open Settings and choose the age limit "Up to PEGI 12".
+2. Refresh the page (on the phone: close the app and open it again).
+3. Open Settings.
+
+**Expected result:** The age limit "Up to PEGI 12" is still chosen.
+
+### TC-71: Games above the age limit are hidden
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. In Settings choose "Up to PEGI 3".
+2. Open Discover and skip through all games.
+
+**Expected result:** Only games with PEGI 3 are shown. No game with a higher age rating appears.
+
+### TC-72: Genre filter
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. On Discover press the genre button "Roguelike".
+2. Like the game that is shown.
+3. Press "Show all genres".
+
+**Expected result:** Step 1 only shows games of that genre. Step 2 shows "No games left in this genre" and the button "Show all genres". Step 3 shows all games again from the first one.
+
+### TC-73: Games hidden by the age limit
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. In Settings choose "Up to PEGI 3".
+2. On Discover like every game that is shown.
+
+**Expected result:** The message says that games with a higher age rating than PEGI 3 are hidden and that the limit can be changed in Settings.
+
+### TC-74: Genre buttons follow the age limit
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. On Discover look at the genre buttons.
+2. In Settings choose "Up to PEGI 3" and go back to Discover.
+
+**Expected result:** First the button "Roguelike" is there. After step 2 it is gone and "Racing" and "All" are there.
+
+### TC-75: Age limit and genre row on the phone
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Open Settings, scroll to "Preferences", choose "Up to PEGI 12". Close the app completely and open it again.
+2. On Discover, swipe the row of genre buttons sideways with a finger and choose a genre.
+
+**Expected result:** The choice is still there after step 1. In step 2 the row scrolls, the chosen button is red and only games of that genre appear. The buttons are easy to hit.
+
+### TC-76: Images in their own shape on the phone
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Look at Doom Eternal (tall), Animal Crossing (square) and Overcooked 2 (wide) on Discover, in My Games and on the detail screen.
+
+**Expected result:** Every image is whole and runs to the edges of the card, with the genres and the title under it. On Discover the buttons "Skip" and "Like" are in view or one short scroll away.
+
+### TC-77: Ranking rules
+
+**Where:** Machine · **Cypress:** Yes (`unit/recommendations.cy.ts`)
+
+**Steps**
+
+1. Run `npm run unit`.
+
+**Expected result:** Without likes the order does not change and no reason is given. With likes, the games that share a genre with a liked game come first and name that game. A genre of several liked games counts more. The reason is the newest liked game that shares a genre.
+
+### TC-78: Recommendation after a like
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Open Discover. The first game is Elden Ring and no reason is shown.
+2. Press Like.
+
+**Expected result:** The message "Added to My Games: Elden Ring" appears and the next game says "Because you liked Elden Ring".
+
+### TC-79: Dutch genres and descriptions (rules)
+
+**Where:** Machine · **Cypress:** Yes (`unit/gameText.cy.ts`)
+
+**Steps**
+
+1. Run `npm run unit`.
+
+**Expected result:** A genre becomes its Dutch name and an unknown genre keeps its own name. The Dutch description is used in Dutch and the English one otherwise (also when the Dutch one is empty).
+
+### TC-80: Genre buttons in Dutch
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. In Settings choose "Nederlands".
+2. Open Discover and look at the genre buttons.
+
+**Expected result:** The buttons show "Actie" and "Open wereld" instead of "Action" and "Open world". On a game card the description is in Dutch.

@@ -34,7 +34,7 @@ A person can create an account and use it to enter the app. The lecturer can log
 - Deleting an account.
 - Logging in with other providers (Google, Apple, ...).
 - Roles other than a normal user.
-- The profile name screen in Settings (belongs to `settings-and-notifications`), except that registering sets the name.
+- The profile name screen in Settings (belongs to `settings-and-profile`), except that registering sets the name.
 
 ### 1.5 Actors & Stakeholders
 
@@ -633,4 +633,4 @@ The screens follow the chosen light or dark appearance.
 | CAP-005, BR-AUTH-009 | requirements.md 6 | — | — | TESTPLAN.md section 1 |
 | INT-AUTH-001, NFR-SEC-001, NFR-SEC-002 | requirements.md 4, project-context | — | — | — |
 | Test account | requirements.md 7 | — | — | TESTPLAN.md (test account) |
-| NFR-ACC-001, NFR-ACC-002, NFR-LOC-001, NFR-USE-001 | requirements.md 3, 8 | — | — | TESTPLAN.md section 7 |
+| NFR-ACC-001, NFR-ACC-002, NFR-LOC-001, NFR-USE-001 | requirements.md 3, 8 | — | — | TESTPLAN.md section 6 |

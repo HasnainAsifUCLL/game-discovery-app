@@ -51,18 +51,18 @@ None. Unclear matters are decisions (section 9).
 - The catalogue is filled by the developer in Supabase.
 - A like needs a connection (DEC-002).
 - The login of `login-and-account` must work: the likes belong to the logged in user.
-- The table `liked_games` must exist in Supabase before the app can keep likes (`supabase/liked_games.sql`).
+- The table `liked_games` must exist in Supabase before the app can keep likes (created by hand in the SQL editor).
 
 ### 1.8 Dependencies
 
 - Work item `login-and-account` (the user, the session).
-- Work item `settings-and-notifications` (language and appearance used by both screens).
+- Work item `settings-and-profile` (language and appearance used by both screens).
 
 ### 1.9 Source Material
 
 - `.adf/project-context.md`, `.adf/work-items/discover-and-my-games/requirements.md`
 - Existing code: `app/(app)/index.tsx`, `app/(app)/my-games.tsx`, `src/state/useGameStore.ts`, `src/services/gameService.ts`, `src/components/GameCard.tsx`
-- `TESTPLAN.md` section 2 and 3 (TC-09 to TC-15, TC-34, TC-35)
+- `TESTPLAN.md` section 2 and 3 (TC-09 to TC-15, TC-29, TC-30)
 - Architecture: `.adf/architecture/architecture.md`, ADR002, ADR003
 
 ### Naming Conventions
@@ -718,8 +718,8 @@ Both screens work in light and dark mode and are built from the base components.
 | --- | --- | --- | --- | --- |
 | CAP-001, BR-GAM-001, AF-GAM-001, AF-GAM-002 | requirements.md 1, 4, 5 | architecture.md section 13 | — | TESTPLAN.md section 2 |
 | CAP-002, BR-GAM-002, AF-GAM-003, DEC-004 | requirements.md 2, 4 | architecture.md section 13 | — | TESTPLAN.md section 2 |
-| CAP-003, CAP-004, BR-GAM-003, AF-GAM-004 to 006, DEC-002 | requirements.md 2, 3, 7 | architecture.md section 13, ADR007 | — | TESTPLAN.md TC-11, TC-34, TC-57 |
-| CAP-005, CAP-006, BR-GAM-004, AF-GAM-007 to 009, DEC-005 | requirements.md 6, 7 | architecture.md section 13 | — | TESTPLAN.md TC-14, TC-15, TC-35, TC-58, TC-60 |
-| CAP-007, BR-GAM-005, BR-GAM-006, AF-GAM-010, INV-GAM-003, DEC-001, DEC-003 | requirements.md 7 | architecture.md section 13, ADR007 | — | TESTPLAN.md TC-45, TC-56, TC-61 |
-| CAP-008, BR-GAM-007, AF-GAM-008 | requirements.md 7 | architecture.md section 13 | — | TESTPLAN.md TC-59 |
-| NFR-ACC-001, NFR-LOC-001, NFR-USE-001 | requirements.md 8, 9 | architecture.md section 3 | — | TESTPLAN.md section 7 |
+| CAP-003, CAP-004, BR-GAM-003, AF-GAM-004 to 006, DEC-002 | requirements.md 2, 3, 7 | architecture.md section 13, ADR006 | — | TESTPLAN.md TC-11, TC-29, TC-49 |
+| CAP-005, CAP-006, BR-GAM-004, AF-GAM-007 to 009, DEC-005 | requirements.md 6, 7 | architecture.md section 13 | — | TESTPLAN.md TC-14, TC-15, TC-30, TC-50, TC-52 |
+| CAP-007, BR-GAM-005, BR-GAM-006, AF-GAM-010, INV-GAM-003, DEC-001, DEC-003 | requirements.md 7 | architecture.md section 13, ADR006 | — | TESTPLAN.md TC-40, TC-48, TC-53 |
+| CAP-008, BR-GAM-007, AF-GAM-008 | requirements.md 7 | architecture.md section 13 | — | TESTPLAN.md TC-51 |
+| NFR-ACC-001, NFR-LOC-001, NFR-USE-001 | requirements.md 8, 9 | architecture.md section 3 | — | TESTPLAN.md section 6 |
