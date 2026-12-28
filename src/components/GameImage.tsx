@@ -20,7 +20,7 @@ interface GameImageProps {
 
 /**
  * Shows the image of a game in its own shape, kept between a tall and a wide limit (at most 260 high, so on a wide screen the buttons stay in view) (Story_038).
- * The whole image is shown, nothing is cut off. When the image is very tall, the sides stay in the plain background colour (Story_040).
+ * The whole image is shown, nothing is cut off. When the image is very tall, it is centred and the sides stay in the plain background colour, also on Android where the box gets narrower than the card (Story_040).
  * Uses the image stored in the app first, then the link from the database (a link gets a wide shape). Without both, or when the link cannot be loaded, it shows a block with the first letter of the title.
  */
 export function GameImage({ title, imageUrl, maxHeight = DEFAULT_MAX_HEIGHT }: GameImageProps) {
@@ -35,25 +35,25 @@ export function GameImage({ title, imageUrl, maxHeight = DEFAULT_MAX_HEIGHT }: G
 
   return (
     <View
-      style={[styles.box, { aspectRatio: ratio, maxHeight }]}
+      style={styles.band}
       accessible={false}
       importantForAccessibility="no-hide-descendants"
       accessibilityElementsHidden
     >
-      {source !== undefined ? (
-        <>
+      <View style={[styles.box, { aspectRatio: ratio, maxHeight }]}>
+        {source !== undefined ? (
           <Image
             source={source}
             style={styles.image}
             resizeMode="contain"
             onError={() => setFailedUrl(imageUrl)}
           />
-        </>
-      ) : (
-        <Text size="xl" weight="bold" color={colors.purple}>
-          {title.charAt(0)}
-        </Text>
-      )}
+        ) : (
+          <Text size="xl" weight="bold" color={colors.purple}>
+            {title.charAt(0)}
+          </Text>
+        )}
+      </View>
     </View>
   );
 }
@@ -69,6 +69,11 @@ function getRatio(module: number): number {
 
 function createStyles(colors: Colors) {
   return StyleSheet.create({
+    band: {
+      width: '100%',
+      alignItems: 'center',
+      backgroundColor: colors.cream,
+    },
     box: {
       width: '100%',
       overflow: 'hidden',
