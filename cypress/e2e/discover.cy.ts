@@ -50,6 +50,19 @@ describe('Discover and My Games', () => {
     cy.tid('start-over-button').should('be.visible');
   });
 
+  it('TC-81: undo a skip', () => {
+    cy.tid('skip-button').click();
+    cy.contains('Skipped:')
+      .should('be.visible')
+      .invoke('text')
+      .then((text) => {
+        const title = text.replace('Skipped: ', '');
+        cy.tid('undo-button').click();
+        cy.contains('Skipped:').should('not.exist');
+        cy.contains(title).should('exist');
+      });
+  });
+
   it('TC-29: undo a like', () => {
     cy.tid('like-button').click();
     cy.contains('Added to My Games:').should('be.visible');
