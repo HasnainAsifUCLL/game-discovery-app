@@ -23,7 +23,7 @@ export default function MyGamesScreen() {
   const unlikeGame = useGameStore((state) => state.unlikeGame);
   const likesLoading = likesStatus === 'idle' || likesStatus === 'loading';
 
-  /** Removes a game from My Games. When that fails the game stays and the user sees a message (Story_030). */
+  /** Removes a game from My Games. When that fails the game stays and the user sees a message (Story_023). */
   async function removeGame(id: Game['id']) {
     setProblem('');
     try {

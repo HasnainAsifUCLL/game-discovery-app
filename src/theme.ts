@@ -15,7 +15,7 @@ export interface Colors {
   error: string;
 }
 
-/** Red and navy theme. Every text and background pair has a contrast of at least 4.5:1 (Story_037). */
+/** Red and navy theme. Every text and background pair has a contrast of at least 4.5:1 (Story_029). */
 export const lightColors: Colors = {
   ink: '#14172B',
   muted: '#555A80',

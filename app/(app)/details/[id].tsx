@@ -2,20 +2,17 @@ import { View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { Screen } from '../../../src/components/primitives/Screen';
 import { Stack } from '../../../src/components/primitives/Stack';
-import { Row } from '../../../src/components/primitives/Row';
-import { Text } from '../../../src/components/primitives/Text';
-import { Badge } from '../../../src/components/primitives/Badge';
 import { Card } from '../../../src/components/primitives/Card';
 import { Spinner } from '../../../src/components/primitives/Spinner';
 import { EmptyState } from '../../../src/components/primitives/EmptyState';
 import { StyledButton } from '../../../src/components/StyledButton';
-import { GameImage } from '../../../src/components/GameImage';
+import { GameHero } from '../../../src/components/GameHero';
 import { GameDetailsSection } from '../../../src/components/GameDetailsSection';
 import { useGameDetails } from '../../../src/hooks/useGameDetails';
 import { useColors } from '../../../src/hooks/useColors';
 import { useTranslation } from '../../../src/hooks/useTranslation';
 
-/** Shows all information of one game. Read only (Story_038, Story_039). */
+/** Shows all information of one game. Read only (Story_030, Story_031). */
 export default function DetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const colors = useColors();
@@ -38,15 +35,9 @@ export default function DetailScreen() {
         )}
         {state.status === 'ready' && (
           <View testID="details-content">
-          <Card>
-            <Stack gap="md">
-              <GameImage gameId={state.game.id} title={state.game.title} imageUrl={state.game.imageUrl} />
-              <Text size="xl" weight="bold" isHeading>{state.game.title}</Text>
-              <Row gap="sm" wrap>
-                {state.game.genres.map((genre) => (
-                  <Badge key={genre} label={genre} />
-                ))}
-              </Row>
+          <Card flush>
+            <GameHero title={state.game.title} genres={state.game.genres} imageUrl={state.game.imageUrl} isHeading />
+            <Stack gap="md" padding="md">
               <GameDetailsSection game={state.game} />
             </Stack>
           </Card>

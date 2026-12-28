@@ -6,16 +6,17 @@ import { Text } from './primitives/Text';
 import { Game } from '../types/game';
 import { useColors } from '../hooks/useColors';
 import { useTranslation } from '../hooks/useTranslation';
+import { getDescription } from '../utils/gameText';
 import type { Colors } from '../theme';
 
 interface GameDetailsSectionProps {
   game: Game;
 }
 
-/** The full description and the tiles for playing time, platforms and age rating. Used on Discover (scroll down) and on the detail screen (Story_038). */
+/** The full description and the tiles for playing time, platforms and age rating. Used on Discover (scroll down) and on the detail screen (Story_030). */
 export function GameDetailsSection({ game }: GameDetailsSectionProps) {
   const colors = useColors();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const styles = useMemo(() => createStyles(colors), [colors]);
 
   const tiles = [
@@ -29,7 +30,7 @@ export function GameDetailsSection({ game }: GameDetailsSectionProps) {
       <Text size="lg" weight="bold" isHeading>
         {t('details.description')}
       </Text>
-      <Text size="lg">{game.description}</Text>
+      <Text size="lg">{getDescription(game, language)}</Text>
       <Row gap="sm" wrap align="stretch">
         {tiles.map((tile) => (
           <View key={tile.label} style={styles.tile}>

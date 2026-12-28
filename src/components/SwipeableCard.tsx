@@ -10,7 +10,7 @@ interface SwipeableCardProps {
   disabled?: boolean;
 }
 
-/** Lets the user swipe the card: right calls onSwipeRight (Like), left calls onSwipeLeft (Skip). A vertical movement is left to the page, so scrolling still works (Story_047). */
+/** Lets the user swipe the card: right calls onSwipeRight (Like), left calls onSwipeLeft (Skip). A vertical movement is left to the page, so scrolling still works (Story_039). */
 export function SwipeableCard({ children, onSwipeLeft, onSwipeRight, disabled = false }: SwipeableCardProps) {
   const { width } = useWindowDimensions();
   const x = useRef(new Animated.Value(0)).current;

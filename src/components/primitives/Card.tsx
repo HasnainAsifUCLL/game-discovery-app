@@ -7,21 +7,23 @@ interface CardProps {
   children: React.ReactNode;
   onPress?: () => void;
   accessibilityLabel?: string;
+  flush?: boolean;
 }
 
-export function Card({ children, onPress, accessibilityLabel }: CardProps) {
+/** With flush the content runs to the edges of the card (no padding), for a picture that fills the top of the card (Story_040). */
+export function Card({ children, onPress, accessibilityLabel, flush = false }: CardProps) {
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);
 
   if (onPress !== undefined) {
     return (
-      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={accessibilityLabel} style={styles.base}>
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={accessibilityLabel} style={[styles.base, flush && styles.flush]}>
         {children}
       </Pressable>
     );
   }
 
-  return <View style={styles.base}>{children}</View>;
+  return <View style={[styles.base, flush && styles.flush]}>{children}</View>;
 }
 
 function createStyles(colors: Colors) {
@@ -32,6 +34,10 @@ function createStyles(colors: Colors) {
     borderWidth: 1,
     borderColor: colors.line,
     padding: 20,
+  },
+  flush: {
+    padding: 0,
+    overflow: 'hidden',
   },
   });
 }

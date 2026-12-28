@@ -4,7 +4,7 @@ import { Text } from './primitives/Text';
 import { useColors } from '../hooks/useColors';
 import { useTranslation } from '../hooks/useTranslation';
 
-/** Back button for the detail screen. Goes to the previous screen, or to Discover when there is none (Story_040). */
+/** Back button for the detail screen. Goes to the previous screen, or to Discover when there is none (Story_032). */
 export function BackButton() {
   const colors = useColors();
   const { t } = useTranslation();

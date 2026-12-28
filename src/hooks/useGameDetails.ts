@@ -8,7 +8,7 @@ export type GameDetailsState =
   | { status: 'notFound' }
   | { status: 'error' };
 
-/** Loads one game by id and tells the screen if it is loading, ready, not found or failed (Story_039). */
+/** Loads one game by id and tells the screen if it is loading, ready, not found or failed (Story_031). */
 export function useGameDetails(id: string | undefined): { state: GameDetailsState; reload: () => void } {
   const [state, setState] = useState<GameDetailsState>({ status: 'loading' });
   const [reloadKey, setReloadKey] = useState<number>(0);
