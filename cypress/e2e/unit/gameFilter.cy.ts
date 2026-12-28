@@ -1,0 +1,37 @@
+import { filterGames, getGenresWithin } from '../../../src/utils/gameFilter';
+import type { Game } from '../../../src/types/game';
+
+function makeGame(id: string, pegi: number, genres: string[]): Game {
+  return { id, title: `Game ${id}`, genres, platforms: ['PC'], pegi, description: 'Test', playtimeHours: 1 };
+}
+
+const games: Game[] = [
+  makeGame('1', 3, ['Racing', 'Party']),
+  makeGame('2', 12, ['Action', 'Platformer']),
+  makeGame('3', 18, ['Shooter', 'Action']),
+];
+
+describe('Unit: game filter', () => {
+  it('TC-69: shows all games that are not liked when nothing is filtered', () => {
+    const result = filterGames(games, ['2'], 18, '');
+    expect(result.available.map((game) => game.id)).to.deep.eq(['1', '3']);
+    expect(result.hiddenByPegi).to.eq(0);
+  });
+
+  it('TC-69: hides the games above the age limit and counts them', () => {
+    const result = filterGames(games, [], 12, '');
+    expect(result.available.map((game) => game.id)).to.deep.eq(['1', '2']);
+    expect(result.hiddenByPegi).to.eq(1);
+  });
+
+  it('TC-69: keeps only the games of the chosen genre', () => {
+    expect(filterGames(games, [], 18, 'Action').available.map((game) => game.id)).to.deep.eq(['2', '3']);
+    expect(filterGames(games, [], 12, 'Action').available.map((game) => game.id)).to.deep.eq(['2']);
+    expect(filterGames(games, [], 18, 'Cozy').available).to.have.length(0);
+  });
+
+  it('TC-69: gives the genres within the age limit in alphabetical order', () => {
+    expect(getGenresWithin(games, 3)).to.deep.eq(['Party', 'Racing']);
+    expect(getGenresWithin(games, 18)).to.deep.eq(['Action', 'Party', 'Platformer', 'Racing', 'Shooter']);
+  });
+});

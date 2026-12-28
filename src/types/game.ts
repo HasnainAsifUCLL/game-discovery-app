@@ -5,6 +5,7 @@ export interface Game {
   platforms: string[];
   pegi: number;
   description: string;
+  descriptionNl?: string;
   playtimeHours: number;
   imageUrl?: string;
 }

@@ -23,7 +23,7 @@ export async function getDiscoverGames(): Promise<Game[]> {
   return (data ?? []).map(toGame);
 }
 
-/** Loads one game by its id. Gives back undefined when that game does not exist (Story_039). */
+/** Loads one game by its id. Gives back undefined when that game does not exist (Story_031). */
 export async function getGameById(id: string): Promise<Game | undefined> {
   if (supabase === undefined) {
     throw new Error('error.notConnected');
@@ -40,7 +40,7 @@ export async function getGameById(id: string): Promise<Game | undefined> {
   return data ? toGame(data) : undefined;
 }
 
-const GAME_COLUMNS = 'id, title, pegi, description, playtime_hours, genres, platforms, image_url';
+const GAME_COLUMNS = 'id, title, pegi, description, description_nl, playtime_hours, genres, platforms, image_url';
 
 interface GameRow {
   id: number | string;
@@ -49,6 +49,7 @@ interface GameRow {
   platforms?: string[];
   pegi: number;
   description: string;
+  description_nl?: string | null;
   playtime_hours: number;
   image_url?: string;
 }
@@ -61,6 +62,7 @@ function toGame(row: GameRow): Game {
     platforms: row.platforms ?? [],
     pegi: row.pegi,
     description: row.description,
+    descriptionNl: row.description_nl ?? undefined,
     playtimeHours: row.playtime_hours,
     imageUrl: row.image_url ?? undefined,
   };
