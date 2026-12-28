@@ -17,7 +17,7 @@
 <h3 align="center">Game Discovery</h3>
 
   <p align="center">
-    Discover games you'll love. Connect with people who love them too.
+    Discover games you'll love.
     <br />
     <em>"Game Discovery" is a working title and the name is subject to change.</em>
     <br />
