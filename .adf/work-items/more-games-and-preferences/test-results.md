@@ -11,6 +11,7 @@ Runs of 28 December 2026 on the web version (`npm run web` and `npx cypress run`
 | `settings.cy.ts` and `navigation.cy.ts` | Web | Passed (11 of 11 and 1 of 1) |
 | TC-69 (`unit/gameFilter.cy.ts`) | Machine | Passed (4 of 4) |
 | **All specs together** (`npx cypress run`, branch `feature/v1`) | Web and machine | **Passed: 72 of 72** (56 end-to-end and 16 unit tests), before undo for skip was added |
+| **All specs together after undo for skip** (`npx cypress run`) | Web and machine | **Passed: 73 of 73** (57 end-to-end and 16 unit tests). The first full run had 72 of 73: TC-73 failed because its helper `likeAllGames` clicked "Like" again before the last like was saved. After the helper waits for the new message, `preferences.cy.ts` passed 7 of 7 and the other specs 66 of 66 |
 | TC-81 and the other Discover tests (`discover.cy.ts`, after undo for skip) | Web | Passed (15 of 15) |
 | TC-67, TC-75, TC-76 and TC-82 on the phone | Phone | Not done yet (after the new APK) |
 
