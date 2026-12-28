@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { View } from 'react-native';
 import { Stack as RouterStack } from 'expo-router';
 import { Screen } from '../../src/components/primitives/Screen';
 import { Stack } from '../../src/components/primitives/Stack';
@@ -12,6 +13,7 @@ import { ChoiceChips } from '../../src/components/ChoiceChips';
 import { GameCard } from '../../src/components/GameCard';
 import { GameDetailsSection } from '../../src/components/GameDetailsSection';
 import { SwipeableCard } from '../../src/components/SwipeableCard';
+import { UndoToast } from '../../src/components/UndoToast';
 import { getDiscoverGames } from '../../src/services/gameService';
 import { Game } from '../../src/types/game';
 import { useGameStore } from '../../src/state/useGameStore';
@@ -25,6 +27,14 @@ import { useTranslation } from '../../src/hooks/useTranslation';
 // A lower image on Discover, so the buttons stay in view on most phones (Story_040).
 const DISCOVER_IMAGE_MAX_HEIGHT = 200;
 
+// How long the message with "Undo" stays on the screen, in milliseconds (Story_050).
+const NOTICE_DURATION = 6000;
+
+interface LastAction {
+  kind: 'like' | 'skip';
+  id: Game['id'];
+}
+
 export default function DiscoverScreen() {
   const colors = useColors();
   const { t, language } = useTranslation();
@@ -34,7 +44,7 @@ export default function DiscoverScreen() {
   const [loadStatus, setLoadStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [reloadKey, setReloadKey] = useState<number>(0);
   const [notice, setNotice] = useState<string>('');
-  const [lastLikedId, setLastLikedId] = useState<Game['id'] | undefined>(undefined);
+  const [lastAction, setLastAction] = useState<LastAction | undefined>(undefined);
   const [problem, setProblem] = useState<string>('');
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [genre, setGenre] = useState<string>('');
@@ -78,6 +88,18 @@ export default function DiscoverScreen() {
   const game = unseen[0];
   const likedTitle = ranked.find((item) => item.game.id === game?.id)?.likedTitle;
 
+  // The message with "Undo" goes away by itself after a few seconds (Story_050).
+  useEffect(() => {
+    if (notice === '') {
+      return;
+    }
+    const timer = setTimeout(() => {
+      setNotice('');
+      setLastAction(undefined);
+    }, NOTICE_DURATION);
+    return () => clearTimeout(timer);
+  }, [notice]);
+
   // A new age limit can hide the genre that was chosen, and starts the list from the first game again.
   useEffect(() => {
     setSkippedIds([]);
@@ -88,19 +110,19 @@ export default function DiscoverScreen() {
   function chooseGenre(value: string) {
     setNotice('');
     setProblem('');
-    setLastLikedId(undefined);
+    setLastAction(undefined);
     setSkippedIds([]);
     setGenre(value);
   }
 
-  /** Shows the next game. A skip is not saved (Story_018). */
+  /** Shows the next game and the message with "Undo". A skip is not saved (Story_018, Story_050). */
   function skipGame() {
     if (game === undefined) {
       return;
     }
-    setNotice('');
     setProblem('');
-    setLastLikedId(undefined);
+    setLastAction({ kind: 'skip', id: game.id });
+    setNotice(t('discover.skipped', { title: game.title }));
     setSkippedIds([...skippedIds, game.id]);
   }
 
@@ -114,7 +136,7 @@ export default function DiscoverScreen() {
     try {
       // The liked game leaves the list, and the games that are left are put in a new order.
       await likeGame(game);
-      setLastLikedId(game.id);
+      setLastAction({ kind: 'like', id: game.id });
       setNotice(t('discover.added', { title: game.title }));
     } catch {
       setProblem(t('discover.likeFailed'));
@@ -123,15 +145,21 @@ export default function DiscoverScreen() {
     }
   }
 
-  /** Removes the last like again. When that fails the like stays and the user sees a message (Story_019). */
-  async function undoLike() {
-    if (lastLikedId === undefined) {
+  /** Takes back the last like or the last skip. When removing the like fails the like stays and the user sees a message (Story_019, Story_050). */
+  async function undoLast() {
+    if (lastAction === undefined) {
       return;
     }
     setProblem('');
+    if (lastAction.kind === 'skip') {
+      setSkippedIds(skippedIds.filter((id) => id !== lastAction.id));
+      setLastAction(undefined);
+      setNotice('');
+      return;
+    }
     try {
-      await unlikeGame(lastLikedId);
-      setLastLikedId(undefined);
+      await unlikeGame(lastAction.id);
+      setLastAction(undefined);
       setNotice('');
     } catch {
       setProblem(t('discover.undoFailed'));
@@ -142,11 +170,12 @@ export default function DiscoverScreen() {
   function startOver() {
     setNotice('');
     setProblem('');
-    setLastLikedId(undefined);
+    setLastAction(undefined);
     setSkippedIds([]);
   }
 
   return (
+    <View style={{ flex: 1 }}>
     <Screen padding="lg" scrollToTopKey={game === undefined ? '' : game.id}>
       <RouterStack.Screen options={{ title: t('tab.discover') }} />
       <Stack gap="md">
@@ -168,22 +197,12 @@ export default function DiscoverScreen() {
             selected={[genre]}
             onToggle={chooseGenre}
             testIDPrefix="genre-filter"
-            scrollable
-            accessibilityLabel={t('discover.genreFilter')}
           />
         )}
         {problem !== '' && (
           <Text color={colors.error} liveRegion="polite">
             {problem}
           </Text>
-        )}
-        {notice !== '' && (
-          <Stack gap="sm">
-            <Badge label={notice} variant="success" announce />
-            {lastLikedId !== undefined && (
-              <StyledButton label={t('discover.undo')} variant="secondary" onPress={undoLike} testID="undo-button" />
-            )}
-          </Stack>
         )}
 
         {loadStatus === 'loading' || likesLoading ? (
@@ -261,5 +280,9 @@ export default function DiscoverScreen() {
         )}
       </Stack>
     </Screen>
+    {notice !== '' && lastAction !== undefined && (
+      <UndoToast message={notice} undoLabel={t('discover.undo')} onUndo={undoLast} />
+    )}
+    </View>
   );
 }
