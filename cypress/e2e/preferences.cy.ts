@@ -22,6 +22,10 @@ function likeAllGames(attemptsLeft: number): void {
   });
 }
 
+function openGenres(): void {
+  cy.tid('genre-toggle').click();
+}
+
 function setAgeLimit(level: number): void {
   cy.tid('tab-settings').click();
   cy.tid(`max-pegi-${level}`).scrollIntoView().click();
@@ -57,7 +61,10 @@ describe('Preferences and genre filter', () => {
   });
 
   it('TC-72: shows only the games of the chosen genre and goes back to all genres', () => {
+    openGenres();
     cy.tid('genre-filter-Roguelike').click();
+    cy.tid('genre-filter-Roguelike').should('not.exist');
+    cy.tid('genre-toggle').should('contain', 'Roguelike');
     cy.contains('Hades').should('exist');
     cy.tid('like-button').click();
     cy.contains('No games left in this genre').should('be.visible');
@@ -73,8 +80,10 @@ describe('Preferences and genre filter', () => {
   });
 
   it('TC-74: shows only the genre buttons of the games within the age limit', () => {
+    openGenres();
     cy.tid('genre-filter-Roguelike').should('exist');
     setAgeLimit(3);
+    openGenres();
     cy.tid('genre-filter-Racing').should('exist');
     cy.tid('genre-filter-Roguelike').should('not.exist');
     cy.tid('genre-filter-all').should('exist');
@@ -92,6 +101,7 @@ describe('Preferences and genre filter', () => {
     cy.tid('tab-settings').click();
     cy.tid('language-nl').scrollIntoView().click();
     cy.tid('tab-discover').click();
+    openGenres();
     cy.tid('genre-filter-Action').should('contain', 'Actie');
     cy.tid('genre-filter-Open world').should('contain', 'Open wereld');
   });
