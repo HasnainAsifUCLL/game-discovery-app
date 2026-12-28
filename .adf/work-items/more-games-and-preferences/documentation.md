@@ -4,9 +4,10 @@
 
 - 15 games to discover, from PEGI 3 to PEGI 18, each with an image that is shown whole.
 - In Settings, a card "Preferences" with the age limit (PEGI 3, 7, 12, 16 or 18). It is kept on the phone.
-- On Discover, one row of genre buttons that scrolls sideways, and no games above the age limit.
+- On Discover, genre buttons on rows under each other (all in view), and no games above the age limit.
 - Recommendations: after every like the games that fit the liked games come first, and the card says "Because you liked ...".
 - The genre names and the descriptions in Dutch when the app is in Dutch.
+- "Undo" after a like and after a skip. The message floats over the top and goes away by itself.
 - A clear message when nothing is left: no games left in the genre ("Show all genres"), or games hidden by the age limit.
 
 ## What the developer gets
@@ -18,10 +19,11 @@
 
 ## How to test
 
-See `TESTPLAN.md`, section 9 (TC-69 to TC-80).
+See `TESTPLAN.md`, section 9 (TC-69 to TC-82).
 
 ## Known limits
 
 - The recommendations only use the genres of the liked games. With few likes the order hardly changes.
 - The age limit belongs to the phone, not to the account: another user on the same phone sees the same limit. Like the dark mode and the language.
-- The swipe, the sideways scrolling and the images on the phone are checked by hand (TC-75, TC-76).
+- The swipe, the genre buttons and the images on the phone are checked by hand (TC-75, TC-76, TC-82).
+- The app needs internet for the games and the likes. Games that are already loaded stay on the screen when the connection drops, but after closing the app without internet there are no games and My Games is empty. Skipping works without internet; liking does not.

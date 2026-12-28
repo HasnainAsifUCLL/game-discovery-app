@@ -56,7 +56,7 @@
 - **Epic:** Choose what you see
 - **Description:** As a user, I want to filter Discover by genre.
 - **Acceptance criteria:**
-  1. Given Discover, then I see one row of buttons that scrolls sideways: "All" and the genres of the games within my age limit.
+  1. Given Discover, then I see buttons on one or more rows, all in view: "All" and the genres of the games within my age limit.
   2. Given I choose a genre, then I only see games of that genre, from the first one. Choosing "All" shows all genres.
 - **Test scenarios:** TC-69, TC-72, TC-74, TC-75.
 - **Requirement:** requirement 5.
@@ -115,3 +115,16 @@
   2. Given the language is English, or the game has no Dutch description, then the English description is shown.
 - **Test scenarios:** TC-79 (unit).
 - **Requirement:** requirement 9.
+
+## Epic 5: Easier to use
+### Story_050: Undo a skip, with a message that does not move the screen
+
+- **Epic:** Easier to use
+- **Description:** As a user, I want to take back a skip as well as a like, without the buttons moving.
+- **Acceptance criteria:**
+  1. Given I skipped a game, then I see "Skipped: <title>" and the button "Undo". "Undo" shows that game again.
+  2. Given I liked a game, then I see the message and "Undo" in the same place, and "Undo" removes the like (Story_019).
+  3. Given the message is shown, then it floats over the top of the screen. The genre buttons, the card and the buttons "Skip" and "Like" do not move.
+  4. Given I do nothing, then the message goes away after a few seconds.
+- **Test scenarios:** TC-29, TC-81, TC-82.
+- **Requirement:** requirement 11.

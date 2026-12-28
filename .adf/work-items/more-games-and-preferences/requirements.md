@@ -9,12 +9,13 @@
 2. Every game with an image stored in the app shows it whole, in its own shape (between tall and wide), running to the edges of the card, with the genres and the title under it. Nothing is cut off. This holds on Discover, in My Games and on the detail screen.
 3. In Settings the user can choose an age limit (PEGI 3, 7, 12, 16 or 18, default 18). It is kept on the phone after closing the app.
 4. Discover does not show games above the age limit.
-5. Discover has a row of genre buttons ("All" and the genres of the games within the age limit). The row scrolls sideways. Choosing a genre shows only the games of that genre.
+5. Discover has a row of genre buttons ("All" and the genres of the games within the age limit). The buttons wrap onto more rows, so every genre is in view at once. Choosing a genre shows only the games of that genre.
 6. When nothing is left to show, the user sees why: the genre has no games left (with a button to show all genres) or the rest is hidden by the age limit (with a hint to change it in Settings).
 7. Discover learns from the likes: after every like, the games that share a genre with the liked games come first. The user does not have to choose genres in advance.
 8. A recommended game says why: "Because you liked <title>", with the newest liked game that shares a genre.
 9. The genre names and the descriptions follow the language of the app. A game without a Dutch description shows the English one.
 10. The new rules are covered by unit tests and Cypress tests, and added to the test plan.
+11. After a like and after a skip, Discover shows a message with an "Undo" button. The message floats over the top of the screen, so the buttons do not move, and it goes away after a few seconds.
 
 ## Not included here
 

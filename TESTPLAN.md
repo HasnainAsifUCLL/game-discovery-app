@@ -861,9 +861,9 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 **Steps**
 
 1. Open Settings, scroll to "Preferences", choose "Up to PEGI 12". Close the app completely and open it again.
-2. On Discover, swipe the row of genre buttons sideways with a finger and choose a genre.
+2. On Discover, choose a genre button.
 
-**Expected result:** The choice is still there after step 1. In step 2 the row scrolls, the chosen button is red and only games of that genre appear. The buttons are easy to hit.
+**Expected result:** The choice is still there after step 1. In step 2 all genre buttons are in view (on more rows), the chosen button is red and only games of that genre appear. The buttons are easy to hit.
 
 ### TC-76: Images in their own shape on the phone
 
@@ -916,3 +916,25 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 2. Open Discover and look at the genre buttons.
 
 **Expected result:** The buttons show "Actie" and "Open wereld" instead of "Action" and "Open world". On a game card the description is in Dutch.
+
+### TC-81: Undo a skip
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. On Discover press "Skip" and note the title in "Skipped: <title>".
+2. Press "Undo".
+
+**Expected result:** Step 1 shows the next game and the message "Skipped: <title>" with the button "Undo". Step 2 shows the skipped game again and the message is gone.
+
+### TC-82: The message does not move the screen
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. On Discover press "Like" and look at the buttons "Skip" and "Like" and at the genre buttons.
+2. Press "Skip" and look again. Wait a few seconds.
+
+**Expected result:** The message with "Undo" floats over the top of the screen. The card and the buttons stay where they were and are fully in view. The message goes away after a few seconds.

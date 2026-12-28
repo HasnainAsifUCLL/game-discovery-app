@@ -11,7 +11,8 @@ Runs of 28 December 2026 on the web version (`npm run web` and `npx cypress run`
 | `settings.cy.ts` and `navigation.cy.ts` | Web | Passed (11 of 11 and 1 of 1) |
 | TC-69 (`unit/gameFilter.cy.ts`) | Machine | Passed (4 of 4) |
 | **All specs together** (`npx cypress run`, branch `feature/v1`) | Web and machine | **Passed: 72 of 72** (56 end-to-end and 16 unit tests) |
-| TC-67, TC-75 and TC-76 on the phone | Phone | Not done yet (after the new APK) |
+| TC-81 (`discover.cy.ts`) | Web | Not run yet |
+| TC-67, TC-75, TC-76 and TC-82 on the phone | Phone | Not done yet (after the new APK) |
 
 Faults found, all in the tests or small web details, not in the rules of the app:
 

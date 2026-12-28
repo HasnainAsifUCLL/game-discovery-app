@@ -84,7 +84,7 @@ Use this account on the login screen (or choose *Create an account* to register 
 | Screen | File | Description |
 |--------|------|-------------|
 | Login / Register | `app/login.tsx`, `app/register.tsx` | Log in or create an account. The login is kept after a restart, also without internet |
-| Discover | `app/(app)/index.tsx` | One game at a time with its image, genres, title, PEGI rating and playing time. A row of genre buttons filters the games, and games above the age limit from Settings are hidden. After every like the games that fit your likes come first, and the card says why ("Because you liked ..."). Like or skip with the buttons or by swiping the card (right = like, left = skip). Scroll down for the full description, playing time, platforms and age rating. A badge shows if the database is online |
+| Discover | `app/(app)/index.tsx` | One game at a time with its image, genres, title, PEGI rating and playing time. The genre buttons filter the games, and games above the age limit from Settings are hidden. After every like the games that fit your likes come first, and the card says why ("Because you liked ..."). Like or skip with the buttons or by swiping the card (right = like, left = skip); "Undo" takes back the last like or skip. Scroll down for the full description, playing time, platforms and age rating. A badge shows if the database is online |
 | My Games | `app/(app)/my-games.tsx` | The games you liked, newest first, with a Remove button. Press a card for the detail screen |
 | Game details | `app/(app)/details/[id].tsx` | Image, title, genres, full description and the tiles for playing time, platforms and age rating, with a Back button |
 | Settings | `app/(app)/settings.tsx` | Your profile (email and name), appearance (light, dark or the same as the phone), language (English, Dutch or the same as the phone), the age limit for games, *Reset settings* and *Log out* |
@@ -212,8 +212,8 @@ The output is written to `dist/` and is hosted on Vercel (branch `main`).
 <!-- TESTING -->
 ## Testing
 
-* **Test plan:** [TESTPLAN.md](TESTPLAN.md) has step-by-step validation criteria for every feature (TC-01 to TC-80), with where to test (web, phone) and what should happen.
-* **End-to-end tests (Cypress):** `cypress/e2e` has 56 tests (login, Discover and My Games, game details, settings, preferences and recommendations, navigation). Start `npm run web` in one terminal and run `npx cypress run` in another.
+* **Test plan:** [TESTPLAN.md](TESTPLAN.md) has step-by-step validation criteria for every feature (TC-01 to TC-82), with where to test (web, phone) and what should happen.
+* **End-to-end tests (Cypress):** `cypress/e2e` has 57 tests (login, Discover and My Games, game details, settings, preferences and recommendations, navigation). Start `npm run web` in one terminal and run `npx cypress run` in another.
 * **Unit tests (Cypress):** `cypress/e2e/unit` has 16 tests for the email and name checks, the time limit of requests, the age and genre filter, the recommendations and the Dutch texts. Run `npm run unit`.
 * **Before every commit:** a pre-commit hook runs the unit tests. Switch it on once with `git config core.hooksPath .githooks`.
 * **Phone tests:** the cases marked *Phone* in the test plan are done by hand on an Android phone. The results are in the `test-results.md` files in `.adf/work-items/`.
@@ -328,7 +328,7 @@ Version numbers follow semantic versioning.
 * Swipe or buttons to like or skip. Images, platforms and the full description per game.
 * Native features: the app follows the dark mode and the language of the phone.
 * English and Dutch, also the genres and the descriptions of the games. A red and navy theme in light and dark mode.
-* 72 Cypress tests (56 end-to-end and 16 unit tests) and a pre-commit hook.
+* 73 Cypress tests (57 end-to-end and 16 unit tests) and a pre-commit hook.
 
 ### 0.1.0 (first assignment)
 
@@ -342,7 +342,7 @@ Version numbers follow semantic versioning.
 ## Known limits
 
 * The app is tested on Android (one Xiaomi phone). iOS is not tested.
-* Loading games and saving a like need an internet connection. Without it the app shows a message and a *Try again* button.
+* Loading games and saving a like need an internet connection. Without it the app shows a message and a *Try again* button. Games that are already on the screen stay there when the connection drops, but after closing the app without internet there are no games and My Games is empty. Skipping works without internet; liking does not.
 * A new game in the database only gets a stored image when it is added in `src/assets/gameImages.ts`. A link in the column `image_url` is used as a second choice.
 * The recommendations only look at the genres of the games you liked. With few likes the order hardly changes.
 * The age limit is kept on the phone, not in the account.
