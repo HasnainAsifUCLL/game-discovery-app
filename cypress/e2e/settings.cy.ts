@@ -33,7 +33,7 @@ describe('Settings and profile', () => {
     cy.contains('Enter your name.').scrollIntoView().should('be.visible');
   });
 
-  it('TC-49: accepts a name of 50 characters and rejects one of 51', () => {
+  it('TC-44: accepts a name of 50 characters and rejects one of 51', () => {
     cy.registerUser('Cypress Tester');
     cy.tid('tab-settings').click();
     cy.tid('settings-name-input').clear().type('a'.repeat(51));
@@ -44,7 +44,7 @@ describe('Settings and profile', () => {
     cy.contains('Saved.').scrollIntoView().should('be.visible');
   });
 
-  it('TC-54: tells the user when saving the name fails and keeps the old name', () => {
+  it('TC-46: tells the user when saving the name fails and keeps the old name', () => {
     cy.registerUser('Cypress Tester');
     cy.tid('tab-settings').click();
     cy.intercept('PUT', '**/auth/v1/user*', { statusCode: 500, body: { message: 'server error' } });
@@ -84,7 +84,7 @@ describe('Settings takeover: dark mode and language', () => {
     cy.tid('tab-my-games').should('contain.text', 'Mijn games');
   });
 
-  it('TC-55: shows every tab in Dutch', () => {
+  it('TC-47: shows every tab in Dutch', () => {
     cy.tid('language-nl').click();
     cy.tid('tab-discover').should('contain.text', 'Ontdekken').click();
     cy.tid('tab-my-games').should('contain.text', 'Mijn games').click();
@@ -107,10 +107,5 @@ describe('Settings takeover: dark mode and language', () => {
     systemInk().then((ink) => {
       cy.contains('Appearance').should('have.css', 'color', ink);
     });
-  });
-
-  it('TC-26: explains that notifications only work in the phone app', () => {
-    cy.contains('Notifications only work in the phone app.').scrollIntoView().should('be.visible');
-    cy.tid('test-notification-button').should('not.exist');
   });
 });

@@ -1,28 +1,20 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Stack as RouterStack, useFocusEffect } from 'expo-router';
+import { useState } from 'react';
+import { Stack as RouterStack } from 'expo-router';
 import { useAuthStore } from '../../src/state/useAuthStore';
 import { useSettingsStore } from '../../src/state/useSettingsStore';
 import type { LanguageChoice, ThemeMode } from '../../src/state/useSettingsStore';
 import type { TranslationKey } from '../../src/i18n/translations';
 import { Card } from '../../src/components/primitives/Card';
-import { Checkbox } from '../../src/components/primitives/Checkbox';
 import { InputField } from '../../src/components/primitives/InputField';
 import { Radio } from '../../src/components/primitives/Radio';
 import { Screen } from '../../src/components/primitives/Screen';
 import { Stack } from '../../src/components/primitives/Stack';
 import { Text } from '../../src/components/primitives/Text';
 import { StyledButton } from '../../src/components/StyledButton';
-import {
-  disableDailyReminder,
-  enableDailyReminder,
-  isNotificationPermissionGranted,
-  isNotificationsSupported,
-  openPhoneSettings,
-  sendTestNotification,
-} from '../../src/services/notificationService';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from '../../src/hooks/useTranslation';
 import { isNameTooLong } from '../../src/utils/validation';
+import { PEGI_LEVELS } from '../../src/utils/gameFilter';
 
 const themeOptions: { value: ThemeMode; label: TranslationKey }[] = [
   { value: 'system', label: 'theme.system' },
@@ -48,7 +40,7 @@ function isLanguageChoice(value: string): value is LanguageChoice {
 
 export default function SettingsScreen() {
   const colors = useColors();
-  const { t, tError, language: activeLanguage } = useTranslation();
+  const { t, tError } = useTranslation();
   const user = useAuthStore((state) => state.user);
   const updateName = useAuthStore((state) => state.updateName);
   const logout = useAuthStore((state) => state.logout);
@@ -56,45 +48,14 @@ export default function SettingsScreen() {
   const language = useSettingsStore((state) => state.language);
   const setThemeMode = useSettingsStore((state) => state.setThemeMode);
   const setLanguage = useSettingsStore((state) => state.setLanguage);
-  const remindersEnabled = useSettingsStore((state) => state.remindersEnabled);
-  const setRemindersEnabled = useSettingsStore((state) => state.setRemindersEnabled);
   const resetSettings = useSettingsStore((state) => state.reset);
+  const maxPegi = useSettingsStore((state) => state.maxPegi);
+  const setMaxPegi = useSettingsStore((state) => state.setMaxPegi);
   const [name, setName] = useState(user?.name ?? '');
   const [nameError, setNameError] = useState<string | undefined>(undefined);
   const [message, setMessage] = useState('');
   const [isSaving, setIsSaving] = useState(false);
-  const [notificationMessage, setNotificationMessage] = useState('');
-  const [permissionDenied, setPermissionDenied] = useState(false);
   const [logoutFailed, setLogoutFailed] = useState(false);
-  const previousLanguage = useRef(activeLanguage);
-
-  /** Checks the notification permission each time Settings is shown. When it is gone, the reminder is switched off and the blocked message is shown (Story_020). */
-  useFocusEffect(
-    useCallback(() => {
-      if (!isNotificationsSupported || !remindersEnabled) {
-        return;
-      }
-      void (async () => {
-        if (await isNotificationPermissionGranted()) {
-          return;
-        }
-        await disableDailyReminder();
-        setRemindersEnabled(false);
-        setPermissionDenied(true);
-      })();
-    }, [remindersEnabled, setRemindersEnabled]),
-  );
-
-  /** Plans the reminder again in the new language when the language changes while the reminder is on (Story_021). */
-  useEffect(() => {
-    if (previousLanguage.current === activeLanguage) {
-      return;
-    }
-    previousLanguage.current = activeLanguage;
-    if (isNotificationsSupported && remindersEnabled) {
-      void enableDailyReminder(t('notification.title'), t('notification.body'));
-    }
-  }, [activeLanguage, remindersEnabled, t]);
 
   /** Saves the name after checking it: not empty and at most 50 characters. Shows a message when saving fails (Story_010, Story_011). */
   const handleSave = async () => {
@@ -129,42 +90,9 @@ export default function SettingsScreen() {
     }
   };
 
-  /** Switches the daily reminder on or off. Asks for permission and shows the blocked message when it is denied (Story_016, Story_019). */
-  const handleReminderChange = async (checked: boolean) => {
-    setNotificationMessage('');
-    setPermissionDenied(false);
-    if (!checked) {
-      await disableDailyReminder();
-      setRemindersEnabled(false);
-      return;
-    }
-    const result = await enableDailyReminder(t('notification.title'), t('notification.body'));
-    if (result === 'denied') {
-      setPermissionDenied(true);
-      setRemindersEnabled(false);
-      return;
-    }
-    setRemindersEnabled(true);
-  };
-
-  /** Sends a test notification and tells the user, or shows the blocked message (Story_017, Story_019). */
-  const handleTestNotification = async () => {
-    setNotificationMessage('');
-    setPermissionDenied(false);
-    const result = await sendTestNotification(t('notification.title'), t('notification.body'));
-    if (result === 'denied') {
-      setPermissionDenied(true);
-      return;
-    }
-    setNotificationMessage(t('settings.testSent'));
-  };
-
-  /** Puts appearance, language and the reminder back to the defaults. The name does not change (Story_015). */
+  /** Puts appearance and language back to the defaults. The name does not change (Story_015). */
   const handleReset = () => {
-    void disableDailyReminder();
     resetSettings();
-    setNotificationMessage('');
-    setPermissionDenied(false);
   };
 
   return (
@@ -195,6 +123,29 @@ export default function SettingsScreen() {
             />
             {message !== '' && <Text color={colors.purple} liveRegion="polite">{message}</Text>}
             <StyledButton label={t('settings.saveName')} onPress={handleSave} isLoading={isSaving} testID="save-name-button" />
+          </Stack>
+        </Card>
+
+        <Card>
+          <Stack gap="md">
+            <Stack gap="sm">
+              <Text weight="bold" isHeading>{t('settings.preferences')}</Text>
+              <Text size="sm" color={colors.muted}>{t('settings.preferencesHint')}</Text>
+            </Stack>
+            <Stack gap="sm">
+              <Text weight="bold">{t('settings.maxPegi')}</Text>
+              <Text size="sm" color={colors.muted}>{t('settings.maxPegiHint')}</Text>
+              {PEGI_LEVELS.map((level) => (
+                <Radio
+                  key={level}
+                  label={t('settings.pegiOption', { pegi: level })}
+                  value={String(level)}
+                  testID={`max-pegi-${level}`}
+                  selected={maxPegi === level}
+                  onSelect={() => setMaxPegi(level)}
+                />
+              ))}
+            </Stack>
           </Stack>
         </Card>
 
@@ -237,42 +188,6 @@ export default function SettingsScreen() {
                 }}
               />
             ))}
-          </Stack>
-        </Card>
-
-        <Card>
-          <Stack gap="sm">
-            <Text weight="bold">{t('settings.notifications')}</Text>
-            <Text size="sm" color={colors.muted}>{t('settings.notificationsHint')}</Text>
-            {isNotificationsSupported ? (
-              <>
-                <Checkbox
-                  label={t('settings.dailyReminder')}
-                  checked={remindersEnabled}
-                  testID="daily-reminder-checkbox"
-                  onChange={(checked) => void handleReminderChange(checked)}
-                />
-                <StyledButton
-                  label={t('settings.testNotification')}
-                  variant="secondary"
-                  onPress={() => void handleTestNotification()}
-                  testID="test-notification-button"
-                />
-                {notificationMessage !== '' && <Text color={colors.purple} liveRegion="polite">{notificationMessage}</Text>}
-                {permissionDenied && (
-                  <>
-                    <Text color={colors.error} liveRegion="polite">{t('settings.notificationsDenied')}</Text>
-                    <StyledButton
-                      label={t('settings.openPhoneSettings')}
-                      variant="secondary"
-                      onPress={() => void openPhoneSettings()}
-                    />
-                  </>
-                )}
-              </>
-            ) : (
-              <Text size="sm">{t('settings.notificationsWebOnly')}</Text>
-            )}
           </Stack>
         </Card>
 

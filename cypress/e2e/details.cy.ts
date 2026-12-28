@@ -17,33 +17,33 @@ describe('Game details', () => {
     cy.get('[data-testid="skip-button"]', { timeout: 15000 }).should('be.visible');
   });
 
-  it('TC-65: shows the details under the card on Discover', () => {
+  it('TC-56: shows the details under the card on Discover', () => {
     cy.contains('About this game').scrollIntoView().should('be.visible');
     cy.contains('Playtime').should('be.visible');
     cy.contains('Platforms').should('be.visible');
     cy.contains('Age rating').should('be.visible');
   });
 
-  it('TC-66: opens the details of a game from My Games', () => {
+  it('TC-57: opens the details of a game from My Games', () => {
     likeFirstGameAndOpenItsDetails();
     cy.tid('details-content').should('contain', 'Playtime').and('contain', 'Platforms').and('contain', 'Age rating');
   });
 
-  it('TC-67: the back button returns to My Games', () => {
+  it('TC-58: the back button returns to My Games', () => {
     likeFirstGameAndOpenItsDetails();
     cy.tid('back-button').click();
     cy.get(CARD).first().should('be.visible');
     cy.contains('No games yet').should('not.exist');
   });
 
-  it('TC-68: shows a message when the game does not exist', () => {
+  it('TC-59: shows a message when the game does not exist', () => {
     cy.visit('/details/999999');
     cy.contains('Game not found', { timeout: 15000 }).should('be.visible');
     cy.tid('back-button').click();
     cy.get('[data-testid="skip-button"]', { timeout: 15000 }).should('be.visible');
   });
 
-  it('TC-69: shows a message when the game cannot be loaded and loads it after trying again', () => {
+  it('TC-60: shows a message when the game cannot be loaded and loads it after trying again', () => {
     likeFirstGameAndOpenItsDetails();
     cy.intercept('GET', GAMES_URL, { statusCode: 500, body: { message: 'server error' } });
     cy.reload();

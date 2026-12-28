@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Stack as RouterStack } from 'expo-router';
 import { Screen } from '../../src/components/primitives/Screen';
 import { Stack } from '../../src/components/primitives/Stack';
@@ -8,20 +8,28 @@ import { Badge } from '../../src/components/primitives/Badge';
 import { Spinner } from '../../src/components/primitives/Spinner';
 import { EmptyState } from '../../src/components/primitives/EmptyState';
 import { StyledButton } from '../../src/components/StyledButton';
+import { ChoiceChips } from '../../src/components/ChoiceChips';
 import { GameCard } from '../../src/components/GameCard';
 import { GameDetailsSection } from '../../src/components/GameDetailsSection';
 import { SwipeableCard } from '../../src/components/SwipeableCard';
 import { getDiscoverGames } from '../../src/services/gameService';
 import { Game } from '../../src/types/game';
 import { useGameStore } from '../../src/state/useGameStore';
+import { useSettingsStore } from '../../src/state/useSettingsStore';
+import { filterGames, getGenresWithin } from '../../src/utils/gameFilter';
+import { rankGames } from '../../src/utils/recommendations';
+import { translateGenre } from '../../src/utils/gameText';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from '../../src/hooks/useTranslation';
 
+// A lower image on Discover, so the buttons stay in view on most phones (Story_040).
+const DISCOVER_IMAGE_MAX_HEIGHT = 200;
+
 export default function DiscoverScreen() {
   const colors = useColors();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const [games, setGames] = useState<Game[]>([]);
-  const [index, setIndex] = useState<number>(0);
+  const [skippedIds, setSkippedIds] = useState<string[]>([]);
   const [dbStatus, setDbStatus] = useState<'checking' | 'online' | 'offline'>('checking');
   const [loadStatus, setLoadStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [reloadKey, setReloadKey] = useState<number>(0);
@@ -29,6 +37,8 @@ export default function DiscoverScreen() {
   const [lastLikedId, setLastLikedId] = useState<Game['id'] | undefined>(undefined);
   const [problem, setProblem] = useState<string>('');
   const [isSaving, setIsSaving] = useState<boolean>(false);
+  const [genre, setGenre] = useState<string>('');
+  const maxPegi = useSettingsStore((state) => state.maxPegi);
   const likeGame = useGameStore((state) => state.likeGame);
   const loadLikes = useGameStore((state) => state.loadLikes);
   const unlikeGame = useGameStore((state) => state.unlikeGame);
@@ -36,7 +46,7 @@ export default function DiscoverScreen() {
   const likesStatus = useGameStore((state) => state.likesStatus);
   const likesLoading = likesStatus === 'idle' || likesStatus === 'loading';
 
-  // The database badge follows the loading of the games, so it is right again after "Try again" (Story_028).
+  // The database badge follows the loading of the games, so it is right again after "Try again" (Story_021).
   useEffect(() => {
     async function load() {
       setLoadStatus('loading');
@@ -54,19 +64,47 @@ export default function DiscoverScreen() {
     load();
   }, [reloadKey]);
 
-  // Games you already liked are not shown again on Discover (Story_027). When the likes could not be loaded the list is empty, so all games are shown (Story_034).
-  const available = games.filter((item) => !likedGames.some((liked) => liked.id === item.id));
-  const game = available[index];
+  // Games you already liked are not shown again on Discover (Story_020). When the likes could not be loaded the list is empty, so all games are shown (Story_027).
+  // Games above the age limit of Settings are hidden and the genre buttons filter the list (Story_043, Story_044).
+  // The order follows the likes, so after each like the games that are left are put in a new order. Skipped games are not shown again until "Start over" (Story_046).
+  const ranked = useMemo(() => rankGames(games, likedGames), [games, likedGames]);
+  const { available, hiddenByPegi } = filterGames(ranked.map((item) => item.game), likedGames.map((liked) => liked.id), maxPegi, genre);
+  const unseen = available.filter((item) => !skippedIds.includes(item.id));
+  const genres = getGenresWithin(games, maxPegi);
+  const genreChoices = [
+    { value: '', label: t('discover.allGenres') },
+    ...genres.map((name) => ({ value: name, label: translateGenre(name, language) })),
+  ];
+  const game = unseen[0];
+  const likedTitle = ranked.find((item) => item.game.id === game?.id)?.likedTitle;
 
-  /** Shows the next game. A skip is not saved (Story_025). */
-  function skipGame() {
+  // A new age limit can hide the genre that was chosen, and starts the list from the first game again.
+  useEffect(() => {
+    setSkippedIds([]);
+    setGenre('');
+  }, [maxPegi]);
+
+  /** Shows only the games of the chosen genre, from the first one. An empty choice shows all genres (Story_044). */
+  function chooseGenre(value: string) {
     setNotice('');
     setProblem('');
     setLastLikedId(undefined);
-    setIndex(index + 1);
+    setSkippedIds([]);
+    setGenre(value);
   }
 
-  /** Saves the like and then shows the message. When saving fails the game stays and the user sees a message (Story_026, Story_031). */
+  /** Shows the next game. A skip is not saved (Story_018). */
+  function skipGame() {
+    if (game === undefined) {
+      return;
+    }
+    setNotice('');
+    setProblem('');
+    setLastLikedId(undefined);
+    setSkippedIds([...skippedIds, game.id]);
+  }
+
+  /** Saves the like and then shows the message. When saving fails the game stays and the user sees a message (Story_019, Story_024). */
   async function likeCurrentGame() {
     if (game === undefined) {
       return;
@@ -74,7 +112,7 @@ export default function DiscoverScreen() {
     setProblem('');
     setIsSaving(true);
     try {
-      // The liked game leaves the list, so the same index now points to the next game.
+      // The liked game leaves the list, and the games that are left are put in a new order.
       await likeGame(game);
       setLastLikedId(game.id);
       setNotice(t('discover.added', { title: game.title }));
@@ -85,7 +123,7 @@ export default function DiscoverScreen() {
     }
   }
 
-  /** Removes the last like again. When that fails the like stays and the user sees a message (Story_026). */
+  /** Removes the last like again. When that fails the like stays and the user sees a message (Story_019). */
   async function undoLike() {
     if (lastLikedId === undefined) {
       return;
@@ -100,12 +138,12 @@ export default function DiscoverScreen() {
     }
   }
 
-  /** Shows the skipped games again from the first one (Story_025). */
+  /** Shows the skipped games again from the first one (Story_018). */
   function startOver() {
     setNotice('');
     setProblem('');
     setLastLikedId(undefined);
-    setIndex(0);
+    setSkippedIds([]);
   }
 
   return (
@@ -124,6 +162,16 @@ export default function DiscoverScreen() {
           label={t('discover.database', { status: t(`discover.status.${dbStatus}`) })}
           variant={dbStatus === 'online' ? 'success' : dbStatus === 'offline' ? 'error' : 'default'}
         />
+        {loadStatus === 'ready' && (
+          <ChoiceChips
+            choices={genreChoices}
+            selected={[genre]}
+            onToggle={chooseGenre}
+            testIDPrefix="genre-filter"
+            scrollable
+            accessibilityLabel={t('discover.genreFilter')}
+          />
+        )}
         {problem !== '' && (
           <Text color={colors.error} liveRegion="polite">
             {problem}
@@ -163,7 +211,11 @@ export default function DiscoverScreen() {
             description={
               available.length > 0
                 ? t('discover.skippedRest')
-                : t('discover.likedAll')
+                : genre !== ''
+                  ? t('discover.noMatchGenre')
+                  : hiddenByPegi > 0
+                    ? t('discover.noMatchPegi', { pegi: maxPegi })
+                    : t('discover.likedAll')
             }
             action={
               available.length > 0 ? (
@@ -173,13 +225,25 @@ export default function DiscoverScreen() {
                   onPress={startOver}
                   testID="start-over-button"
                 />
+              ) : genre !== '' ? (
+                <StyledButton
+                  label={t('discover.showAllGenres')}
+                  variant="secondary"
+                  onPress={() => chooseGenre('')}
+                  testID="show-all-genres-button"
+                />
               ) : undefined
             }
           />
         ) : (
           <>
             <SwipeableCard onSwipeLeft={skipGame} onSwipeRight={likeCurrentGame} disabled={isSaving}>
-              <GameCard game={game} showDetails={false} />
+              <GameCard
+                game={game}
+                showDetails={false}
+                imageMaxHeight={DISCOVER_IMAGE_MAX_HEIGHT}
+                reason={likedTitle === undefined ? undefined : t('discover.becauseLiked', { title: likedTitle })}
+              />
             </SwipeableCard>
             <Row gap="md">
               <Stack flex={1}>

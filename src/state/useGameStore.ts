@@ -20,7 +20,7 @@ let latestLoad = 0;
 export const useGameStore = create<GameState>((set) => ({
   likedGames: [],
   likesStatus: 'idle',
-  /** Loads the likes of the logged in user, newest first. While it runs the status is 'loading'; on a failure it is 'error' (Story_032, Story_034). */
+  /** Loads the likes of the logged in user, newest first. While it runs the status is 'loading'; on a failure it is 'error' (Story_025, Story_027). */
   loadLikes: async () => {
     latestLoad += 1;
     const thisLoad = latestLoad;
@@ -40,7 +40,7 @@ export const useGameStore = create<GameState>((set) => ({
       }
     }
   },
-  /** Saves the like first and only then shows the game in My Games. When saving fails the error is passed on and nothing changes (Story_026, Story_031). */
+  /** Saves the like first and only then shows the game in My Games. When saving fails the error is passed on and nothing changes (Story_019, Story_024). */
   likeGame: async (game) => {
     const loadAtStart = latestLoad;
     await addLikedGame(game.id);
@@ -53,7 +53,7 @@ export const useGameStore = create<GameState>((set) => ({
         : { likedGames: [game, ...state.likedGames] },
     );
   },
-  /** Removes the like first and only then removes the game from the list. When it fails the error is passed on and nothing changes (Story_026, Story_030). */
+  /** Removes the like first and only then removes the game from the list. When it fails the error is passed on and nothing changes (Story_019, Story_023). */
   unlikeGame: async (id) => {
     const loadAtStart = latestLoad;
     await removeLikedGame(id);
@@ -62,7 +62,7 @@ export const useGameStore = create<GameState>((set) => ({
     }
     set((state) => ({ likedGames: state.likedGames.filter((liked) => liked.id !== id) }));
   },
-  /** Forgets the likes in memory, for example at logout, and ignores a load that is still running (Story_033). */
+  /** Forgets the likes in memory, for example at logout, and ignores a load that is still running (Story_026). */
   clear: () => {
     latestLoad += 1;
     set({ likedGames: [], likesStatus: 'idle' });

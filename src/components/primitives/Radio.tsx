@@ -21,6 +21,7 @@ export function Radio({ label, value, selected, onSelect, testID }: RadioProps) 
       onPress={() => onSelect(value)}
       accessibilityRole="radio"
       accessibilityState={{ selected }}
+      aria-checked={selected}
       style={styles.container}
       testID={testID}
     >

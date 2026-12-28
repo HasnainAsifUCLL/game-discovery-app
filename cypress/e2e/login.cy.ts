@@ -49,7 +49,7 @@ describe('Login and account', () => {
     cy.tid('tab-discover').should('not.exist');
   });
 
-  it('TC-36: rejects an invalid email address on the login screen', () => {
+  it('TC-31: rejects an invalid email address on the login screen', () => {
     cy.visit('/login');
     cy.tid('password-input').type('whatever1');
     ['a@b', 'name@@c.be', '@c.be', 'name@domain'].forEach((email) => {
@@ -59,7 +59,7 @@ describe('Login and account', () => {
     });
   });
 
-  it('TC-37: accepts a valid email address and rejects an invalid one on the register screen', () => {
+  it('TC-32: accepts a valid email address and rejects an invalid one on the register screen', () => {
     cy.visit('/register');
     cy.tid('name-input').type('Cypress Tester');
     cy.tid('password-input').type('cypress1234', { log: false });
@@ -78,7 +78,7 @@ describe('Login and account', () => {
     cy.tid('login-button').should('be.visible');
   });
 
-  it('TC-39: tells the user when the session expired', () => {
+  it('TC-34: tells the user when the session expired', () => {
     cy.visit('/', {
       onBeforeLoad: (win) => {
         win.localStorage.setItem('game-discovery-session-marker', JSON.stringify({ state: { wasLoggedIn: true }, version: 0 }));
@@ -88,13 +88,13 @@ describe('Login and account', () => {
     cy.contains('Your session has expired. Please log in again.').should('be.visible');
   });
 
-  it('TC-40: shows no expiry message when nobody was logged in', () => {
+  it('TC-35: shows no expiry message when nobody was logged in', () => {
     cy.visit('/');
     cy.url().should('include', '/login');
     cy.contains('Your session has expired').should('not.exist');
   });
 
-  it('TC-50: rejects a name of more than 50 characters on the register screen', () => {
+  it('TC-45: rejects a name of more than 50 characters on the register screen', () => {
     cy.visit('/register');
     cy.tid('name-input').type('a'.repeat(51));
     cy.tid('email-input').type('long.name@gamediscovery.com');
@@ -104,7 +104,7 @@ describe('Login and account', () => {
     cy.tid('tab-discover').should('not.exist');
   });
 
-  it('TC-38: tells the user when logging out fails', () => {
+  it('TC-33: tells the user when logging out fails', () => {
     cy.intercept('POST', '**/auth/v1/logout*', { statusCode: 500, body: { message: 'server error' } });
     cy.login(TEST_EMAIL, TEST_PASSWORD);
     cy.visit('/');
@@ -114,7 +114,7 @@ describe('Login and account', () => {
     cy.tid('tab-settings').should('be.visible');
   });
 
-  it('TC-41: rejects an empty name on the register screen', () => {
+  it('TC-36: rejects an empty name on the register screen', () => {
     cy.visit('/register');
     cy.tid('email-input').type('no.name@gamediscovery.com');
     cy.tid('password-input').type('cypress1234', { log: false });
@@ -123,7 +123,7 @@ describe('Login and account', () => {
     cy.tid('tab-discover').should('not.exist');
   });
 
-  it('TC-42: tells the user an email address already has an account', () => {
+  it('TC-37: tells the user an email address already has an account', () => {
     cy.visit('/register');
     cy.tid('name-input').type('Cypress Tester');
     cy.tid('email-input').type(TEST_EMAIL);
@@ -133,7 +133,7 @@ describe('Login and account', () => {
     cy.tid('tab-discover').should('not.exist');
   });
 
-  it('TC-43: tells the user when there is no connection', () => {
+  it('TC-38: tells the user when there is no connection', () => {
     cy.intercept('POST', '**/auth/v1/token*', { forceNetworkError: true });
     cy.visit('/login');
     cy.tid('email-input').type(TEST_EMAIL);
@@ -143,7 +143,7 @@ describe('Login and account', () => {
     cy.url().should('include', '/login');
   });
 
-  it('TC-44: closes My Games and Settings for a visitor', () => {
+  it('TC-39: closes My Games and Settings for a visitor', () => {
     cy.visit('/my-games');
     cy.url().should('include', '/login');
     cy.visit('/settings');
@@ -151,7 +151,7 @@ describe('Login and account', () => {
     cy.tid('tab-my-games').should('not.exist');
   });
 
-  it('TC-45: another user does not see the liked games of the previous user', () => {
+  it('TC-40: another user does not see the liked games of the previous user', () => {
     cy.registerUser('Cypress First');
     cy.contains('Database: online', { timeout: 15000 }).should('be.visible');
     cy.tid('like-button').click();

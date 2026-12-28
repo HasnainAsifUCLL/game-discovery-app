@@ -50,7 +50,7 @@ describe('Discover and My Games', () => {
     cy.tid('start-over-button').should('be.visible');
   });
 
-  it('TC-34: undo a like', () => {
+  it('TC-29: undo a like', () => {
     cy.tid('like-button').click();
     cy.contains('Added to My Games:').should('be.visible');
     cy.tid('undo-button').click();
@@ -69,17 +69,17 @@ describe('Discover and My Games', () => {
     cy.tid('like-button').click();
     cy.tid('tab-my-games').click();
     cy.contains('No games yet').should('not.exist');
-    cy.contains('PEGI').should('be.visible');
+    cy.contains('PEGI').scrollIntoView().should('be.visible');
   });
 
-  it('TC-35: remove a game from My Games', () => {
+  it('TC-30: remove a game from My Games', () => {
     cy.tid('like-button').click();
     cy.tid('tab-my-games').click();
     cy.contains('button', 'Remove').click();
     cy.contains('No games yet').should('be.visible');
   });
 
-  it('TC-56: keeps the liked games after a refresh and after logging in again', () => {
+  it('TC-48: keeps the liked games after a refresh and after logging in again', () => {
     cy.tid('like-button').click();
     cy.contains('Added to My Games:').should('be.visible');
     cy.reload();
@@ -97,7 +97,7 @@ describe('Discover and My Games', () => {
     cy.contains('PEGI').should('be.visible');
   });
 
-  it('TC-57: shows a message and keeps the game when saving a like fails', () => {
+  it('TC-49: shows a message and keeps the game when saving a like fails', () => {
     cy.intercept('POST', LIKES_URL, { statusCode: 500, body: { message: 'server error' } });
     cy.tid('like-button').click();
     cy.contains('Could not save your like. Try again.').scrollIntoView().should('be.visible');
@@ -107,17 +107,17 @@ describe('Discover and My Games', () => {
     cy.contains('No games yet').should('be.visible');
   });
 
-  it('TC-58: shows a message and keeps the game when removing fails', () => {
+  it('TC-50: shows a message and keeps the game when removing fails', () => {
     cy.tid('like-button').click();
     cy.contains('Added to My Games:').should('be.visible');
     cy.tid('tab-my-games').click();
     cy.intercept('DELETE', LIKES_URL, { statusCode: 500, body: { message: 'server error' } });
     cy.contains('button', 'Remove').click();
-    cy.contains('Could not remove the game. Try again.').should('be.visible');
-    cy.contains('PEGI').should('be.visible');
+    cy.contains('Could not remove the game. Try again.').scrollIntoView().should('be.visible');
+    cy.contains('PEGI').scrollIntoView().should('be.visible');
   });
 
-  it('TC-59: tells the user when the likes cannot be loaded and can try again', () => {
+  it('TC-51: tells the user when the likes cannot be loaded and can try again', () => {
     cy.intercept('GET', LIKES_URL, { statusCode: 500, body: { message: 'server error' } });
     cy.reload();
     cy.tid('like-button').should('be.visible');
@@ -130,7 +130,7 @@ describe('Discover and My Games', () => {
     cy.contains('No games yet').should('be.visible');
   });
 
-  it('TC-62: shows the database as offline when the games cannot be loaded and as online after trying again', () => {
+  it('TC-54: shows the database as offline when the games cannot be loaded and as online after trying again', () => {
     cy.intercept('GET', GAMES_URL, { statusCode: 500, body: { message: 'server error' } });
     cy.reload();
     cy.contains('Could not load games', { timeout: 15000 }).should('be.visible');
@@ -143,7 +143,7 @@ describe('Discover and My Games', () => {
     cy.get('[data-testid="skip-button"]', { timeout: 15000 }).should('be.visible');
   });
 
-  it('TC-63: stops waiting and shows a message when the games take too long to load', () => {
+  it('TC-55: stops waiting and shows a message when the games take too long to load', () => {
     cy.intercept('GET', GAMES_URL, { delay: 15000, statusCode: 200, body: [] });
     cy.reload();
     cy.contains('Could not load games', { timeout: 20000 }).should('be.visible');
