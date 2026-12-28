@@ -10,8 +10,13 @@ function skipAllGames(attemptsLeft: number): void {
 function likeAllGames(attemptsLeft: number): void {
   cy.get('body').then(($body) => {
     if ($body.find('[data-testid="like-button"]').length > 0 && attemptsLeft > 0) {
+      // The message names the game, so a new text means this like is saved and the next game is shown.
+      const before = $body.find('[data-testid="undo-toast"]').text();
       cy.tid('like-button').click();
-      cy.contains('Added to My Games:').should('be.visible');
+      cy.tid('undo-toast').should(($toast) => {
+        expect($toast.text()).to.contain('Added to My Games:');
+        expect($toast.text()).to.not.equal(before);
+      });
       likeAllGames(attemptsLeft - 1);
     }
   });

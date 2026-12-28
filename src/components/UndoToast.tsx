@@ -16,7 +16,7 @@ export function UndoToast({ message, undoLabel, onUndo }: UndoToastProps) {
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);
   return (
-    <View style={styles.toast} accessibilityLiveRegion="polite">
+    <View style={styles.toast} accessibilityLiveRegion="polite" testID="undo-toast">
       <View style={styles.message}>
         <Text size="sm" weight="bold" color={colors.ink}>
           {message}
