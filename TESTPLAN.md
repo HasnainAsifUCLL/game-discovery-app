@@ -51,7 +51,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 1. Enter the test account.
 2. Press "Log in".
 
-**Expected result:** The Discover screen opens with three tabs: Discover, My Games, Settings.
+**Expected result:** The Discover screen opens with three tabs: Discover, My Games, Profile.
 
 ### TC-05: Register a new account
 
@@ -83,7 +83,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 **Steps**
 
 1. Log in.
-2. Open Settings.
+2. Open Settings (tab Profile, then "Settings").
 3. Press "Log out".
 
 **Expected result:** The login screen opens. The tabs are no longer reachable.
@@ -128,7 +128,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Steps**
 
-1. Log in and open Settings.
+1. Log in and open Settings (tab Profile, then "Settings").
 2. Make logging out fail (in Cypress the logout request is answered with an error; on the phone use flight mode).
 3. Press "Log out".
 
@@ -461,7 +461,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Steps**
 
-1. Open the Settings tab.
+1. Open the tab Profile and press "Settings".
 
 **Expected result:** The email of the logged-in user and the current name are shown.
 
@@ -519,7 +519,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Steps**
 
-1. Open Settings.
+1. Open Settings (tab Profile, then "Settings").
 2. Under "Appearance" choose "Dark".
 
 **Expected result:** The whole app turns dark (background, cards, tab bar, text).
@@ -624,7 +624,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 1. Look at the tab bar on each screen.
 
-**Expected result:** The three icons (compass, gamepad, sliders) are visible. The active tab is red.
+**Expected result:** The three icons (compass, gamepad, person) are visible. The active tab is red.
 
 ### TC-28: Consistent look in light and dark mode
 
@@ -803,9 +803,9 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Steps**
 
-1. Open Settings and choose the age limit "Up to PEGI 12".
+1. Open Settings (tab Profile, then "Settings") and choose the age limit "Up to PEGI 12".
 2. Refresh the page (on the phone: close the app and open it again).
-3. Open Settings.
+3. Open Settings (tab Profile, then "Settings").
 
 **Expected result:** The age limit "Up to PEGI 12" is still chosen.
 
@@ -860,7 +860,7 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 
 **Steps**
 
-1. Open Settings, scroll to "Preferences", choose "Up to PEGI 12". Close the app completely and open it again.
+1. Open Settings (tab Profile, then "Settings"), scroll to "Preferences", choose "Up to PEGI 12". Close the app completely and open it again.
 2. On Discover, press the button "Genre" and choose a genre.
 
 **Expected result:** The choice is still there after step 1. In step 2 the list opens with all genres in view and the card stays where it is while the list is closed. After the choice the list closes, the button shows the genre and only games of that genre appear. The buttons are easy to hit.
@@ -938,3 +938,162 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 2. Press "Skip" and look again. Wait a few seconds.
 
 **Expected result:** The message with "Undo" floats over the top of the screen. The card and the buttons stay where they were and are fully in view. The message goes away after a few seconds.
+
+---
+
+## 10. Profile and who the games are for
+
+### TC-83: Statistics and initials (rules)
+
+**Where:** Machine · **Cypress:** Yes
+
+**Steps**
+
+1. Run `npm run unit`.
+
+**Expected result:** Without likes there is no favourite genre and no age rating. With likes the games are counted, the genre that comes up most is found and the highest PEGI is given. With a tie the genre that comes first in the alphabet wins. "Cypress Tester" gives "CT" and an empty name gives "?".
+
+### TC-84: Statistics on the profile
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Log in with a new account and open the tab Profile.
+2. Go to Discover, like a game and open the tab Profile again.
+
+**Expected result:** In step 1 the number of liked games is 0 and the genre and the PEGI show a dash. In step 2 the number is 1 and the genre and the highest PEGI are filled in.
+
+### TC-85: "For myself"
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Register a new account.
+2. On "Who are you finding games for?" choose "For myself" and press "Start exploring".
+3. Open Settings through the profile.
+
+**Expected result:** The question is shown in step 1. After step 2 the tabs are shown. In step 3 the age limit "Up to PEGI 18" is chosen.
+
+### TC-86: "For my child"
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Register a new account.
+2. Choose "For my child" (the age is 10) and press "Start exploring".
+3. Look at Discover and open Settings through the profile.
+
+**Expected result:** After step 2 the tabs are shown. Discover does not show games above PEGI 7 (for example "Elden Ring"). In Settings "Up to PEGI 7" is chosen.
+
+### TC-87: The question is asked once
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Register a new account and answer the question.
+2. Refresh the page.
+
+**Expected result:** After step 2 the tabs are shown and the question is not asked again.
+
+### TC-88: Profile and question on the phone
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Install the new APK and log in. Look at the first screen.
+2. Choose "For my child", press the plus button twice and press "Start exploring".
+3. Look at the button at the top of Discover, at Discover itself and at the tab bar.
+4. Open the tab Profile. Like a game on Discover and look at the statistics again. Switch the language to Dutch and look again.
+5. Press "Settings" on the profile and go back.
+6. Close the app completely, open it again and log out and in.
+
+**Expected result:** The question fits on the screen, under the status bar, and the buttons are easy to hit. The age is 12 and the text says games above PEGI 12 are hidden. The button at the top says "For my child" and no games above PEGI 12 are shown. The tab bar has three tabs (Discover, My Games, Profile). The statistics change after a like and are in Dutch. Settings opens from the profile and the back button returns. The question does not come back in step 6.
+
+### TC-89: Age to PEGI (rules)
+
+**Where:** Machine · **Cypress:** Yes
+
+**Steps**
+
+1. Run `npm run unit`.
+
+**Expected result:** Ages 3 to 6 give PEGI 3, 7 to 11 give PEGI 7, 12 to 15 give PEGI 12 and 16 to 17 give PEGI 16.
+
+### TC-90: The age of the child sets the limit
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Register a new account and choose "For my child".
+2. Press the plus button twice, then the minus button six times, then the plus button six times.
+3. Press "Start exploring" and open Settings through the profile.
+
+**Expected result:** After the first plus presses the age is 12 and the text says games above PEGI 12 are hidden. After the minus presses the age is 6 and it says PEGI 3. At the end the age is 12 and in Settings "Up to PEGI 12" is chosen.
+
+### TC-91: The profile shows the last liked game
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Register a new account, like a game and open the tab Profile.
+2. Press the game under "Recently liked".
+
+**Expected result:** The profile shows the name, the initials and the liked game. Step 2 opens the detail screen of that game.
+
+### TC-92: Open the question again
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. On Discover press the button at the top ("For myself").
+2. Choose "For my child" and press "Start exploring".
+3. Open the tab Profile and press the row "Discovering for ...", choose again and press "Start exploring".
+
+**Expected result:** Step 1 opens the question with "For myself" chosen. After step 2 the button says "For my child" and no games above PEGI 7 are shown. In step 3 the profile row says "Discovering for my child (10 years)".
+
+### TC-93: Settings opens from the profile
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Look at the tab bar.
+2. Open the tab Profile and press "Settings".
+3. Press "Back".
+
+**Expected result:** The tab bar has no tab Settings. Step 2 shows Settings (name field and preferences). Step 3 returns to the profile.
+
+### TC-94: Options for the profile picture
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Log in with a new account and open the tab Profile.
+2. Press "Change photo".
+
+**Expected result:** First the round picture shows the initials and no options are shown. After step 2 the buttons "Take a photo" and "Choose from gallery" are shown, and no button "Remove photo", because there is no picture yet.
+
+### TC-95: Profile picture on the phone (native feature)
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Install the new APK, log in and open the tab Profile.
+2. Press "Change photo" and then "Take a photo". Allow the camera, take a photo and confirm it (make it square if asked).
+3. Press "Change photo" and then "Choose from gallery", choose a picture and confirm.
+4. Close the app completely and open it again. Look at the profile.
+5. Press "Change photo" and "Remove photo".
+6. Press "Change photo", "Take a photo" and refuse the permission (if the phone asks again, refuse; if it does not ask any more, take the permission away in the settings of the phone first).
+7. Log out, register or log in as another user on the same phone and open the profile.
+
+**Expected result:** After step 2 and 3 the round picture shows the photo instead of the initials. After step 4 the picture is still there. After step 5 the initials are back and the button "Remove photo" is gone. After step 6 the message "No permission for the camera ..." is shown and the picture stays as it was. In step 7 the other user does not see the picture of the first user.

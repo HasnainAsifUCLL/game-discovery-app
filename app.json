@@ -28,7 +28,15 @@
       "expo-sqlite",
       "expo-font",
       "expo-asset",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Game Discovery uses your photos to set your profile picture.",
+          "cameraPermission": "Game Discovery uses the camera to take your profile picture.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

@@ -8,14 +8,14 @@ describe('Settings and profile', () => {
   it('TC-16: shows the email and the name of the user', () => {
     cy.login(TEST_EMAIL, TEST_PASSWORD);
     cy.visit('/');
-    cy.tid('tab-settings').click();
+    cy.openSettings();
     cy.contains(TEST_EMAIL).should('be.visible');
     cy.tid('settings-name-input').should('be.visible');
   });
 
   it('TC-17: changes the name and keeps it after a refresh', () => {
     cy.registerUser('Cypress Tester');
-    cy.tid('tab-settings').click();
+    cy.openSettings();
     cy.tid('settings-name-input').should('have.value', 'Cypress Tester');
     cy.tid('settings-name-input').clear().type('Renamed Tester');
     cy.tid('save-name-button').click();
@@ -27,7 +27,7 @@ describe('Settings and profile', () => {
   it('TC-18: rejects an empty name', () => {
     cy.login(TEST_EMAIL, TEST_PASSWORD);
     cy.visit('/');
-    cy.tid('tab-settings').click();
+    cy.openSettings();
     cy.tid('settings-name-input').clear();
     cy.tid('save-name-button').click();
     cy.contains('Enter your name.').scrollIntoView().should('be.visible');
@@ -35,7 +35,7 @@ describe('Settings and profile', () => {
 
   it('TC-44: accepts a name of 50 characters and rejects one of 51', () => {
     cy.registerUser('Cypress Tester');
-    cy.tid('tab-settings').click();
+    cy.openSettings();
     cy.tid('settings-name-input').clear().type('a'.repeat(51));
     cy.tid('save-name-button').click();
     cy.contains('Use at most 50 characters.').scrollIntoView().should('be.visible');
@@ -46,7 +46,7 @@ describe('Settings and profile', () => {
 
   it('TC-46: tells the user when saving the name fails and keeps the old name', () => {
     cy.registerUser('Cypress Tester');
-    cy.tid('tab-settings').click();
+    cy.openSettings();
     cy.intercept('PUT', '**/auth/v1/user*', { statusCode: 500, body: { message: 'server error' } });
     cy.tid('settings-name-input').clear().type('Other Name');
     cy.tid('save-name-button').click();
@@ -61,7 +61,7 @@ describe('Settings takeover: dark mode and language', () => {
   beforeEach(() => {
     cy.login(TEST_EMAIL, TEST_PASSWORD);
     cy.visit('/');
-    cy.tid('tab-settings').click();
+    cy.openSettings();
   });
 
   it('TC-19: switches to dark mode', () => {
@@ -80,7 +80,7 @@ describe('Settings takeover: dark mode and language', () => {
   it('TC-22: switches to Dutch', () => {
     cy.tid('language-nl').click();
     cy.contains('Weergave').scrollIntoView().should('be.visible');
-    cy.tid('tab-settings').should('contain.text', 'Instellingen');
+    cy.tid('tab-profile').should('contain.text', 'Profiel');
     cy.tid('tab-my-games').should('contain.text', 'Mijn games');
   });
 
@@ -88,7 +88,8 @@ describe('Settings takeover: dark mode and language', () => {
     cy.tid('language-nl').click();
     cy.tid('tab-discover').should('contain.text', 'Ontdekken').click();
     cy.tid('tab-my-games').should('contain.text', 'Mijn games').click();
-    cy.tid('tab-settings').should('contain.text', 'Instellingen').click();
+    cy.tid('tab-profile').should('contain.text', 'Profiel');
+    cy.openSettings();
     cy.contains('Weergave').scrollIntoView().should('be.visible');
   });
 

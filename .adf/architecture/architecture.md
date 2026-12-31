@@ -223,3 +223,30 @@ Inputs: `.adf/work-items/discover-and-my-games/analysis.md`. The building blocks
 | R-017 | An image is linked by the title. A game that is renamed in the database loses its stored image. | It shows the coloured block until `gameImages.ts` is changed. |
 | R-018 | The app asks for the column `description_nl` when it loads the games. If the column does not exist in Supabase, no game loads. | The column must be added before the new app is used (it exists now). A missing text for one game only falls back to English. |
 | R-019 | The recommendations only use the genres of the liked games. | With few likes the order hardly changes. Accepted. |
+
+## 16. Profile and who the games are for (work item `profile-and-setup`)
+
+### 16.1 Decisions
+
+- The statistics are a pure function `getProfileStats` in `src/utils/profileStats.ts`, calculated from the liked games that are already in `useGameStore`. No new table and no new service, so no extra SQL. The initials of the name come from `getInitials` in the same file.
+- Navigation: three tabs (Discover, My Games, Profile). Settings and the question are routes inside the tab navigator with `href: null`, so they are not in the tab bar, and a `BackButton` brings the user back. Settings is opened from the profile.
+- Who the games are for is stored in the existing settings store as `audience` and `childAge`, next to `setupDone` and the age limit (`maxPegi`). `completeSetup` sets all of them: for a child the age limit is `pegiForAge(age)` (a pure function in `gameFilter.ts`), for myself it is PEGI 18. `reset` leaves them alone.
+- The same component `SetupChoice` is the first question (shown by `AppLayout` instead of the tabs while `setupDone` is false) and the screen that Discover and the profile open later (route `setup`). One component, so both look the same.
+- The age is chosen with a minus and a plus button, not a slider: no extra native package, and it is easy to test and to use with a screen reader.
+- The settings are read synchronously (web: `localStorage`, phone: `expo-sqlite` key-value store), so a user who answered before does not see the question flash.
+- The profile picture (native feature: camera and gallery) uses `expo-image-picker` through `photoService.ts`. The uri of the picture is kept on the phone by user id in `usePhotoStore` (own key, same storage as the settings). No upload and no database column; a picture that cannot be shown falls back to the initials. The plugin in `app.json` gives the texts of the permissions and leaves out the microphone.
+- Cypress writes `setupDone` in the settings of the browser before each test (`cypress/support/e2e.ts`); only `setup.cy.ts` switches that off. `cy.openSettings()` goes to Settings through the profile.
+
+### 16.2 Code
+
+- New: `src/services/photoService.ts`, `src/state/usePhotoStore.ts`, `src/components/ProfileAvatar.tsx`, `src/utils/profileStats.ts`, `src/components/SetupChoice.tsx`, `src/components/RowLink.tsx`, `src/components/AudienceChip.tsx`, `app/(app)/profile.tsx`, `app/(app)/setup.tsx`, `cypress/e2e/profile.cy.ts`, `cypress/e2e/setup.cy.ts`, `cypress/e2e/unit/profileStats.cy.ts`.
+- Changed: `useSettingsStore` (`setupDone`, `audience`, `childAge`, `completeSetup`), `app/(app)/_layout.tsx`, `app/(app)/settings.tsx`, `app/(app)/index.tsx` (the button at the top), `gameFilter.ts` (`pegiForAge` and the age limits), `Icon` (`user`), `translations.ts`, `cypress/support/commands.ts` and `e2e.ts`, and the tests that opened the tab Settings.
+
+### 16.3 Risks
+
+| ID | Risk | Effect |
+| --- | --- | --- |
+| R-020 | The answer belongs to the phone, not to the account. | A second user on the same phone is not asked and has the same age limit. Same as the age limit, dark mode and language. Accepted. |
+| R-021 | A phone that already had the app has no `setupDone`. | The question is shown once after the update. Accepted. |
+| R-022 | The age limit in Settings can be changed by hand after the question. | The profile still shows the last answer. Accepted. |
+| R-023 | The picture is a file in the cache of the app and is not uploaded. | The system or the user can clear it, and another phone does not have it. The initials show instead. Accepted. |

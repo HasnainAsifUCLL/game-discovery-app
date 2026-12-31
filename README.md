@@ -84,10 +84,12 @@ Use this account on the login screen (or choose *Create an account* to register 
 | Screen | File | Description |
 |--------|------|-------------|
 | Login / Register | `app/login.tsx`, `app/register.tsx` | Log in or create an account. The login is kept after a restart, also without internet |
-| Discover | `app/(app)/index.tsx` | One game at a time with its image, genres, title, PEGI rating and playing time. The button "Genre" opens a list of genres that filters the games, and games above the age limit from Settings are hidden. After every like the games that fit your likes come first, and the card says why ("Because you liked ..."). Like or skip with the buttons or by swiping the card (right = like, left = skip); "Undo" takes back the last like or skip. Scroll down for the full description, playing time, platforms and age rating. A badge shows if the database is online |
+| Discover | `app/(app)/index.tsx` | One game at a time with its image, genres, title, PEGI rating and playing time. The button "Genre" opens a list of genres that filters the games, and games above the age limit from Settings are hidden. After every like the games that fit your likes come first, and the card says why ("Because you liked ..."). A button at the top says who the games are for ("For myself" or "For my child") and opens the question again. Like or skip with the buttons or by swiping the card (right = like, left = skip); "Undo" takes back the last like or skip. Scroll down for the full description, playing time, platforms and age rating. A badge shows if the database is online |
 | My Games | `app/(app)/my-games.tsx` | The games you liked, newest first, with a Remove button. Press a card for the detail screen |
 | Game details | `app/(app)/details/[id].tsx` | Image, title, genres, full description and the tiles for playing time, platforms and age rating, with a Back button |
-| Settings | `app/(app)/settings.tsx` | Your profile (email and name), appearance (light, dark or the same as the phone), language (English, Dutch or the same as the phone), the age limit for games, *Reset settings* and *Log out* |
+| Profile | `app/(app)/profile.tsx` | Your initials, name and email, three statistics (games liked, favourite genre, highest PEGI), the two games you liked last, who the games are for (opens the question) and the way to Settings |
+| Who the games are for | `app/(app)/setup.tsx`, `src/components/SetupChoice.tsx` | Asked at the first login and opened again from Discover or the profile: for myself (all games) or for a child of 3 to 17 years (the matching PEGI) |
+| Settings | `app/(app)/settings.tsx` | Opened from the profile. Your name, appearance (light, dark or the same as the phone), language (English, Dutch or the same as the phone), the age limit for games, *Reset settings* and *Log out* |
 
 **Data:** the 15 games (PEGI 3 to 18) come from a hosted Supabase project (table `games`, with an English and a Dutch description per game). The games you like are stored per user in the table `liked_games` with row level security, so they stay after a restart and nobody else can see them. The app needs an internet connection to load games and to save a like.
 
@@ -164,17 +166,29 @@ The `preview` profile in `eas.json` builds an APK. The build runs on the servers
 <!-- NATIVE FEATURES -->
 ## Native features and how to test them
 
-The app uses one native feature of the phone. Test it on the phone with the APK.
+The app uses two native features of the phone: it follows the settings of the phone (dark mode and language), and the profile picture uses the camera and the gallery. Test them on the phone with the APK.
 
 ### 1. The app follows the settings of the phone (dark mode and language)
 
 By default *Appearance* and *Language* are set to **Same as my phone**.
 
 How to test:
-1. Open the app and go to **Settings**. Check that Appearance and Language show *Same as my phone*.
+1. Open the app, go to **Profile** and press **Settings**. Check that Appearance and Language show *Same as my phone*.
 2. Without closing the app, switch the phone to dark mode (or the other way round). The app changes at once.
 3. Change the language of the phone between English and Dutch. The app changes at once.
 4. Choose *Light*, *Dark*, *English* or *Nederlands* in Settings: the app now uses your choice. Press **Reset settings** to go back to the phone.
+
+### 2. Profile picture with the camera or the gallery
+
+The profile picture uses the camera and the photos of the phone (`expo-image-picker`). The picture stays on the phone, it is not uploaded.
+
+How to test:
+1. Open the tab **Profile** and press **Change photo**.
+2. Press **Take a photo**, allow the camera, take a photo and confirm. The round picture now shows your photo instead of your initials.
+3. Press **Change photo** and **Choose from gallery**, choose a picture and confirm.
+4. Close the app and open it again. The picture is still there.
+5. Press **Change photo** and **Remove photo**. The initials are back.
+6. Refuse the permission for the camera: a message is shown and nothing changes.
 
 The login is also stored on the phone in secure storage (`expo-secure-store`), not in plain text.
 
@@ -212,8 +226,8 @@ The output is written to `dist/` and is hosted on Vercel (branch `main`).
 <!-- TESTING -->
 ## Testing
 
-* **Test plan:** [TESTPLAN.md](TESTPLAN.md) has step-by-step validation criteria for every feature (TC-01 to TC-82), with where to test (web, phone) and what should happen.
-* **End-to-end tests (Cypress):** `cypress/e2e` has 57 tests (login, Discover and My Games, game details, settings, preferences and recommendations, navigation). Start `npm run web` in one terminal and run `npx cypress run` in another.
+* **Test plan:** [TESTPLAN.md](TESTPLAN.md) has step-by-step validation criteria for every feature (TC-01 to TC-95), with where to test (web, phone) and what should happen.
+* **End-to-end tests (Cypress):** `cypress/e2e` has 67 tests (login, Discover and My Games, game details, settings, profile, who the games are for, preferences and recommendations, navigation). Start `npm run web` in one terminal and run `npx cypress run` in another.
 * **Unit tests (Cypress):** `cypress/e2e/unit` has 16 tests for the email and name checks, the time limit of requests, the age and genre filter, the recommendations and the Dutch texts. Run `npm run unit`.
 * **Before every commit:** a pre-commit hook runs the unit tests. Switch it on once with `git config core.hooksPath .githooks`.
 * **Phone tests:** the cases marked *Phone* in the test plan are done by hand on an Android phone. The results are in the `test-results.md` files in `.adf/work-items/`.
@@ -239,7 +253,7 @@ The project is built with the ADF method (analysis, architecture, stories, devel
 
 ```
 app/                  # Screens & routing (expo-router, file-based)
-  (app)/              # Discover, My Games, Settings and the game details with the tab bar
+  (app)/              # Discover, My Games and Profile in the tab bar, and Settings, the question and the game details
 src/
   assets/             # Links between a game and its stored image
   components/         # App components (GameCard, GameImage, GameDetailsSection, SwipeableCard, ...)
@@ -288,6 +302,9 @@ Done:
 - [x] Likes stored per user in the database (done)
 - [x] Login, registration and logout (done)
 - [x] Settings: profile name, appearance, language, age limit and reset (done)
+- [x] Profile tab with initials, statistics (games liked, favourite genre, highest PEGI) and the last liked games; Settings opens from the profile (done)
+- [x] Profile picture: take a photo with the camera or choose one from the gallery, and remove it again (done)
+- [x] Who the games are for: games for myself or for a child of a chosen age, asked at the start and changeable from Discover and the profile; sets the age limit (done)
 - [x] 15 games with images, an age limit and a genre filter on Discover (done)
 - [x] Recommendations from your likes, with the reason on the card (done)
 - [x] Genres and descriptions in Dutch (done)
@@ -300,15 +317,12 @@ Planned before the deadline (3 January 2027):
 
 - [ ] Final version 1.0.0 and upload of the APK on Toledo (deadline 3 January 2027)
 
-Later, after the course (January 2027). These are outside the scope of the final assignment:
+Later, after the course (2027). These are outside the scope of the final assignment:
 
-- [ ] My Games collections: favourites, want to play, playing now, finished (January 2027)
-- [ ] Better recommendations that also use tags and the playing time (January 2027)
-- [ ] People: find gamers with a similar taste, with a compatibility score (January 2027)
-- [ ] Chats: contact other gamers. This needs People first (January 2027)
-- [ ] Profile: favourite games and a profile screen with statistics (January 2027)
-- [ ] Choice at setup: discover games for myself or games suitable for my child (PEGI) (January 2027)
-- [ ] iOS: test and build for iPhone (January 2027)
+- [ ] My Games collections: favourites, want to play, playing now, finished (later in 2027)
+- [ ] Better recommendations that also use tags and the playing time (later in 2027)
+- [ ] People: find gamers with a similar taste, with a compatibility score (later in 2027)
+- [ ] Chats: contact other gamers. This needs People first (later in 2027)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -325,10 +339,11 @@ Version numbers follow semantic versioning.
 * Login and registration with Supabase. The login is kept after a restart, also without internet.
 * Likes are stored per user in the database.
 * An age limit in Settings, a genre filter on Discover, and recommendations from your likes with the reason on the card.
+* A profile tab with your statistics, and a question (games for myself, or for a child of a chosen age) that sets the age limit. Settings opens from the profile.
 * Swipe or buttons to like or skip. Images, platforms and the full description per game.
-* Native features: the app follows the dark mode and the language of the phone.
+* Native features: the app follows the dark mode and the language of the phone, and the profile picture can be taken with the camera or chosen from the gallery.
 * English and Dutch, also the genres and the descriptions of the games. A red and navy theme in light and dark mode.
-* 73 Cypress tests (57 end-to-end and 16 unit tests) and a pre-commit hook.
+* 88 Cypress tests (67 end-to-end and 21 unit tests) and a pre-commit hook.
 
 ### 0.1.0 (first assignment)
 

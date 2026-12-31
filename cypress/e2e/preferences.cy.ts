@@ -27,7 +27,7 @@ function openGenres(): void {
 }
 
 function setAgeLimit(level: number): void {
-  cy.tid('tab-settings').click();
+  cy.openSettings();
   cy.tid(`max-pegi-${level}`).scrollIntoView().click();
   cy.tid('tab-discover').click();
 }
@@ -40,7 +40,7 @@ describe('Preferences and genre filter', () => {
   });
 
   it('TC-70: keeps the age limit after a refresh', () => {
-    cy.tid('tab-settings').click();
+    cy.openSettings();
     cy.contains('Preferences').scrollIntoView().should('be.visible');
     cy.tid('max-pegi-18').scrollIntoView().should('have.attr', 'aria-checked', 'true');
     cy.tid('max-pegi-12').click().should('have.attr', 'aria-checked', 'true');
@@ -98,7 +98,7 @@ describe('Preferences and genre filter', () => {
   });
 
   it('TC-80: shows the genre buttons in Dutch when the language is Dutch', () => {
-    cy.tid('tab-settings').click();
+    cy.openSettings();
     cy.tid('language-nl').scrollIntoView().click();
     cy.tid('tab-discover').click();
     openGenres();

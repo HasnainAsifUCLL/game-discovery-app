@@ -5,6 +5,7 @@ declare global {
       tid(id: string): Chainable<JQuery<HTMLElement>>;
       login(email: string, password: string): Chainable<void>;
       registerUser(name: string): Chainable<string>;
+      openSettings(): Chainable<void>;
     }
   }
 }
@@ -30,6 +31,12 @@ Cypress.Commands.add('registerUser', (name: string) => {
   cy.tid('register-button').click();
   cy.tid('tab-discover').should('exist');
   return cy.wrap(email);
+});
+
+// Settings is no tab: it opens from the profile.
+Cypress.Commands.add('openSettings', () => {
+  cy.tid('tab-profile').click();
+  cy.tid('open-settings-button').click();
 });
 
 export {};
