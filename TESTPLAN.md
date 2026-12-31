@@ -938,3 +938,76 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 2. Press "Skip" and look again. Wait a few seconds.
 
 **Expected result:** The message with "Undo" floats over the top of the screen. The card and the buttons stay where they were and are fully in view. The message goes away after a few seconds.
+
+---
+
+## 10. Profile and first question
+
+### TC-83: Statistics rules
+
+**Where:** Machine · **Cypress:** Yes
+
+**Steps**
+
+1. Run `npm run unit`.
+
+**Expected result:** Without likes there is no favourite genre and no age rating. With likes the games are counted, the genre that comes up most is found and the highest PEGI is given. With a tie the genre that comes first in the alphabet wins.
+
+### TC-84: Statistics in Settings
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Log in with a new account and open Settings.
+2. Go to Discover, like a game and open Settings again.
+
+**Expected result:** In step 1 the card "Your statistics" says to like some games on Discover. In step 2 it shows "Games you liked: 1", the favourite genre and the highest age rating.
+
+### TC-85: "For myself"
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Register a new account.
+2. On "Who are you finding games for?" press "For myself".
+3. Open Settings.
+
+**Expected result:** The question is shown in step 1. After step 2 the tabs are shown. In step 3 the age limit "Up to PEGI 18" is chosen.
+
+### TC-86: "For my child"
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Register a new account.
+2. Press "For my child".
+3. Look at Discover and open Settings.
+
+**Expected result:** After step 2 the tabs are shown. Discover does not show games above PEGI 7 (for example "Elden Ring"). In Settings "Up to PEGI 7" is chosen.
+
+### TC-87: The question is asked once
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Register a new account and answer the question.
+2. Refresh the page.
+
+**Expected result:** After step 2 the tabs are shown and the question is not asked again.
+
+### TC-88: Question and statistics on the phone
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Install the new APK and log in. Look at the first screen.
+2. Press "For my child" and look at Discover and at the age limit in Settings.
+3. Like a game and look at "Your statistics" in Settings. Switch the language to Dutch and look again.
+4. Close the app completely, open it again and log out and in.
+
+**Expected result:** The question fits on the screen, under the status bar, and both buttons are easy to hit. The age limit is PEGI 7 and no games above it are shown. The statistics change after a like and are in Dutch in step 3. The question does not come back in step 4.
