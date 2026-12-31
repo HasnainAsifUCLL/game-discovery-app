@@ -2,6 +2,7 @@ import type { Game } from '../types/game';
 
 export const PEGI_LEVELS: number[] = [3, 7, 12, 16, 18];
 export const DEFAULT_MAX_PEGI = 18;
+export const CHILD_MAX_PEGI = 7;
 
 export interface FilteredGames {
   available: Game[];
