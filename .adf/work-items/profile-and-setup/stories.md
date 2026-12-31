@@ -73,3 +73,28 @@
   3. Given I choose and press "Start exploring", then I go back and the button, the row and the age limit show my new choice.
 - **Test scenarios:** TC-92.
 - **Requirement:** requirement 8.
+
+## Epic 3: Profile picture
+
+### Story_058: Change the profile picture
+
+- **Epic:** Profile picture
+- **Description:** As a user, I want my own picture on my profile.
+- **Acceptance criteria:**
+  1. Given the profile, then the button "Change photo" shows "Take a photo" and "Choose from gallery".
+  2. Given I take a photo or choose one, then I can make it square and it replaces my initials in the round picture.
+  3. Given I refuse the permission for the camera, then I see a message and my picture stays as it was.
+  4. Given I close the picture selection without choosing, then nothing changes.
+- **Test scenarios:** TC-94, TC-95.
+- **Requirement:** requirements 10 and 11.
+
+### Story_059: Keep and remove the picture
+
+- **Epic:** Profile picture
+- **Description:** As a user, I want my picture to stay, and to remove it when I want.
+- **Acceptance criteria:**
+  1. Given I have a picture, then it is still there after I close and open the app.
+  2. Given another user logs in on the same phone, then that user sees the initials or their own picture.
+  3. Given I have a picture, then "Remove photo" is shown and brings back the initials. Without a picture the button is not shown.
+- **Test scenarios:** TC-95.
+- **Requirement:** requirement 12.

@@ -1070,3 +1070,30 @@ This is the test plan of Game Discovery. Every feature has step-by-step validati
 3. Press "Back".
 
 **Expected result:** The tab bar has no tab Settings. Step 2 shows Settings (name field and preferences). Step 3 returns to the profile.
+
+### TC-94: Options for the profile picture
+
+**Where:** Both · **Cypress:** Yes
+
+**Steps**
+
+1. Log in with a new account and open the tab Profile.
+2. Press "Change photo".
+
+**Expected result:** First the round picture shows the initials and no options are shown. After step 2 the buttons "Take a photo" and "Choose from gallery" are shown, and no button "Remove photo", because there is no picture yet.
+
+### TC-95: Profile picture on the phone (native feature)
+
+**Where:** Phone · **Cypress:** No
+
+**Steps**
+
+1. Install the new APK, log in and open the tab Profile.
+2. Press "Change photo" and then "Take a photo". Allow the camera, take a photo and confirm it (make it square if asked).
+3. Press "Change photo" and then "Choose from gallery", choose a picture and confirm.
+4. Close the app completely and open it again. Look at the profile.
+5. Press "Change photo" and "Remove photo".
+6. Press "Change photo", "Take a photo" and refuse the permission (if the phone asks again, refuse; if it does not ask any more, take the permission away in the settings of the phone first).
+7. Log out, register or log in as another user on the same phone and open the profile.
+
+**Expected result:** After step 2 and 3 the round picture shows the photo instead of the initials. After step 4 the picture is still there. After step 5 the initials are back and the button "Remove photo" is gone. After step 6 the message "No permission for the camera ..." is shown and the picture stays as it was. In step 7 the other user does not see the picture of the first user.

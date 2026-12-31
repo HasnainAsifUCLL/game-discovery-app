@@ -14,12 +14,14 @@
 7. The answer sets the age limit of Settings: all games (PEGI 18) for myself, and for a child the PEGI that suits the age (under 7: PEGI 3, from 7: PEGI 7, from 12: PEGI 12, from 16: PEGI 16).
 8. At the top of Discover a button shows who the games are for ("For myself" or "For my child") and opens the question again. The question can also be opened from the profile. The user can change the age limit in Settings as before.
 9. The question is asked once per phone. It is not asked again after a restart or a new login. "Reset settings" does not bring it back.
-10. The new rules are covered by unit tests and Cypress tests, and added to the test plan.
+10. On the profile the user can change the round picture: take a photo with the camera or choose one from the gallery. The picture is square and replaces the initials. This is the second native feature of the app (camera and gallery).
+11. The camera asks the permission of the user. When it is refused the user sees a message and nothing else changes.
+12. The picture is kept on the phone for each user and can be removed, so the initials show again. It is not stored in the database.
+13. The new rules are covered by unit tests and Cypress tests, and added to the test plan.
 
 ## Not included here
 
 - Collections in My Games (they follow in their own work item).
-- A profile picture from the camera (it follows as the native feature of the final version).
-- Statistics stored in the database or shared between users.
+- Statistics or pictures stored in the database or shared between users or phones.
 - A question per user: the answer belongs to the phone, like the age limit, dark mode and language.
 - People and Chats, a play style and match percentages.

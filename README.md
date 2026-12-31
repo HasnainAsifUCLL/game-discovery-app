@@ -166,7 +166,7 @@ The `preview` profile in `eas.json` builds an APK. The build runs on the servers
 <!-- NATIVE FEATURES -->
 ## Native features and how to test them
 
-The app uses one native feature of the phone. Test it on the phone with the APK.
+The app uses two native features of the phone: it follows the settings of the phone (dark mode and language), and the profile picture uses the camera and the gallery. Test them on the phone with the APK.
 
 ### 1. The app follows the settings of the phone (dark mode and language)
 
@@ -177,6 +177,18 @@ How to test:
 2. Without closing the app, switch the phone to dark mode (or the other way round). The app changes at once.
 3. Change the language of the phone between English and Dutch. The app changes at once.
 4. Choose *Light*, *Dark*, *English* or *Nederlands* in Settings: the app now uses your choice. Press **Reset settings** to go back to the phone.
+
+### 2. Profile picture with the camera or the gallery
+
+The profile picture uses the camera and the photos of the phone (`expo-image-picker`). The picture stays on the phone, it is not uploaded.
+
+How to test:
+1. Open the tab **Profile** and press **Change photo**.
+2. Press **Take a photo**, allow the camera, take a photo and confirm. The round picture now shows your photo instead of your initials.
+3. Press **Change photo** and **Choose from gallery**, choose a picture and confirm.
+4. Close the app and open it again. The picture is still there.
+5. Press **Change photo** and **Remove photo**. The initials are back.
+6. Refuse the permission for the camera: a message is shown and nothing changes.
 
 The login is also stored on the phone in secure storage (`expo-secure-store`), not in plain text.
 
@@ -214,8 +226,8 @@ The output is written to `dist/` and is hosted on Vercel (branch `main`).
 <!-- TESTING -->
 ## Testing
 
-* **Test plan:** [TESTPLAN.md](TESTPLAN.md) has step-by-step validation criteria for every feature (TC-01 to TC-93), with where to test (web, phone) and what should happen.
-* **End-to-end tests (Cypress):** `cypress/e2e` has 66 tests (login, Discover and My Games, game details, settings, profile, who the games are for, preferences and recommendations, navigation). Start `npm run web` in one terminal and run `npx cypress run` in another.
+* **Test plan:** [TESTPLAN.md](TESTPLAN.md) has step-by-step validation criteria for every feature (TC-01 to TC-95), with where to test (web, phone) and what should happen.
+* **End-to-end tests (Cypress):** `cypress/e2e` has 67 tests (login, Discover and My Games, game details, settings, profile, who the games are for, preferences and recommendations, navigation). Start `npm run web` in one terminal and run `npx cypress run` in another.
 * **Unit tests (Cypress):** `cypress/e2e/unit` has 16 tests for the email and name checks, the time limit of requests, the age and genre filter, the recommendations and the Dutch texts. Run `npm run unit`.
 * **Before every commit:** a pre-commit hook runs the unit tests. Switch it on once with `git config core.hooksPath .githooks`.
 * **Phone tests:** the cases marked *Phone* in the test plan are done by hand on an Android phone. The results are in the `test-results.md` files in `.adf/work-items/`.
@@ -329,9 +341,9 @@ Version numbers follow semantic versioning.
 * An age limit in Settings, a genre filter on Discover, and recommendations from your likes with the reason on the card.
 * A profile tab with your statistics, and a question (games for myself, or for a child of a chosen age) that sets the age limit. Settings opens from the profile.
 * Swipe or buttons to like or skip. Images, platforms and the full description per game.
-* Native features: the app follows the dark mode and the language of the phone.
+* Native features: the app follows the dark mode and the language of the phone, and the profile picture can be taken with the camera or chosen from the gallery.
 * English and Dutch, also the genres and the descriptions of the games. A red and navy theme in light and dark mode.
-* 87 Cypress tests (66 end-to-end and 21 unit tests) and a pre-commit hook.
+* 88 Cypress tests (67 end-to-end and 21 unit tests) and a pre-commit hook.
 
 ### 0.1.0 (first assignment)
 
