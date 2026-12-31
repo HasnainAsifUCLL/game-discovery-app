@@ -30,6 +30,16 @@ describe('Profile', () => {
     cy.get('[data-testid="details-content"]', { timeout: 15000 }).should('exist');
   });
 
+  it('TC-94: shows the options for the profile picture', () => {
+    cy.tid('tab-profile').click();
+    cy.tid('profile-photo').should('not.exist');
+    cy.tid('photo-camera-button').should('not.exist');
+    cy.tid('change-photo-button').click();
+    cy.tid('photo-camera-button').should('be.visible');
+    cy.tid('photo-gallery-button').should('be.visible');
+    cy.tid('photo-remove-button').should('not.exist');
+  });
+
   it('TC-93: opens Settings from the profile and Settings is no tab', () => {
     cy.tid('tab-settings').should('not.exist');
     cy.tid('tab-profile').click();
