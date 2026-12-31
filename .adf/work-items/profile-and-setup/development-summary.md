@@ -4,9 +4,12 @@ Follows `stories.md` and architecture section 16.
 
 | Story | What was built |
 | --- | --- |
-| Story_052 | `getProfileStats` (new, `src/utils/profileStats.ts`) counts the liked games, finds the genre that comes up most (a tie goes to the first in the alphabet) and the highest PEGI. Settings has a new card "Your statistics" that reads the liked games from `useGameStore` and uses `translateGenre` for the genre. |
-| Story_053 | `SetupChoice` (new component) with the two answers. `useSettingsStore` has `setupDone` and `completeSetup(maxPegi)`, which sets the age limit and `setupDone` together. `app/(app)/_layout.tsx` shows `SetupChoice` instead of the tabs while `setupDone` is false. `CHILD_MAX_PEGI` (7) is in `gameFilter.ts`. |
-| Story_054 | `setupDone` is kept with the other settings and `reset` leaves it alone, so the question is asked once per phone. The age limit can still be changed in Settings. |
+| Story_052 | `getProfileStats` (`src/utils/profileStats.ts`) counts the liked games, finds the genre that comes up most (a tie goes to the first in the alphabet) and the highest PEGI. The profile shows them in three columns (`stat-liked`, `stat-genre`, `stat-pegi`). |
+| Story_055 | New tab `app/(app)/profile.tsx` (initials from `getInitials`, name, email, statistics, the two last liked games, the rows "Discovering for ..." and "Settings"). `RowLink` (new component) is the row. In `app/(app)/_layout.tsx` Settings and the question are hidden tab routes (`href: null`) with a `BackButton`, so they are no tabs. Icon `user` added. The statistics card was removed from Settings. |
+| Story_053 | `SetupChoice` (new component): two `Radio` cards, the age stepper for a child and the button "Start exploring". `useSettingsStore` has `setupDone`, `audience`, `childAge` and `completeSetup(audience, childAge)`. `AppLayout` shows `SetupChoice` instead of the tabs while `setupDone` is false. |
+| Story_057 | `pegiForAge` (`gameFilter.ts`): under 7 gives PEGI 3, from 7 PEGI 7, from 12 PEGI 12, from 16 PEGI 16. The stepper runs from `MIN_CHILD_AGE` (3) to `MAX_CHILD_AGE` (17) and starts at `DEFAULT_CHILD_AGE` (10). |
+| Story_054 | The three values are kept with the other settings and `reset` leaves them alone. |
+| Story_056 | `AudienceChip` (new component) at the top of Discover and the row on the profile open the route `app/(app)/setup.tsx`, which shows `SetupChoice` with the saved choice and goes back when the user presses "Start exploring". |
 
 Checks done: `npx tsc --noEmit -p tsconfig.typecheck.json` has no errors. The texts exist in English and Dutch.
 
@@ -14,4 +17,6 @@ Decisions:
 
 - The storage of the settings reads synchronously on the web and on the phone, so the question does not flash for a user who answered before.
 - A phone that already had the app (and no `setupDone`) sees the question once after the update.
-- Cypress: `cypress/support/e2e.ts` writes `setupDone` in the settings of the browser before every test, so the existing tests go straight to the tabs. The tests of the question itself switch that off (`Cypress.env('showSetup', true)`).
+- The age limit in Settings can still be changed by hand. It does not change "For my child" or the age; the profile shows the last answer to the question.
+- The age is a minus and a plus button, not a slider: no extra package, easy to test and easy to use with a screen reader.
+- Cypress: `cypress/support/e2e.ts` writes `setupDone` in the settings of the browser before every test, so the existing tests go straight to the tabs. The tests of the question itself switch that off (`Cypress.env('showSetup', true)`). `cy.openSettings()` (new command) goes to Settings through the profile.
