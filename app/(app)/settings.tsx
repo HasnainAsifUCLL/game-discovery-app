@@ -15,9 +15,6 @@ import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from '../../src/hooks/useTranslation';
 import { isNameTooLong } from '../../src/utils/validation';
 import { PEGI_LEVELS } from '../../src/utils/gameFilter';
-import { useGameStore } from '../../src/state/useGameStore';
-import { getProfileStats } from '../../src/utils/profileStats';
-import { translateGenre } from '../../src/utils/gameText';
 
 const themeOptions: { value: ThemeMode; label: TranslationKey }[] = [
   { value: 'system', label: 'theme.system' },
@@ -43,7 +40,7 @@ function isLanguageChoice(value: string): value is LanguageChoice {
 
 export default function SettingsScreen() {
   const colors = useColors();
-  const { t, tError, language: appLanguage } = useTranslation();
+  const { t, tError } = useTranslation();
   const user = useAuthStore((state) => state.user);
   const updateName = useAuthStore((state) => state.updateName);
   const logout = useAuthStore((state) => state.logout);
@@ -54,8 +51,6 @@ export default function SettingsScreen() {
   const resetSettings = useSettingsStore((state) => state.reset);
   const maxPegi = useSettingsStore((state) => state.maxPegi);
   const setMaxPegi = useSettingsStore((state) => state.setMaxPegi);
-  const likedGames = useGameStore((state) => state.likedGames);
-  const stats = getProfileStats(likedGames);
   const [name, setName] = useState(user?.name ?? '');
   const [nameError, setNameError] = useState<string | undefined>(undefined);
   const [message, setMessage] = useState('');
@@ -128,21 +123,6 @@ export default function SettingsScreen() {
             />
             {message !== '' && <Text color={colors.purple} liveRegion="polite">{message}</Text>}
             <StyledButton label={t('settings.saveName')} onPress={handleSave} isLoading={isSaving} testID="save-name-button" />
-          </Stack>
-        </Card>
-
-        <Card>
-          <Stack gap="sm">
-            <Text weight="bold" isHeading>{t('settings.statsTitle')}</Text>
-            {stats.likedCount === 0 ? (
-              <Text size="sm" color={colors.muted}>{t('settings.statsEmpty')}</Text>
-            ) : (
-              <>
-                <Text>{t('settings.statsLiked', { count: stats.likedCount })}</Text>
-                <Text>{t('settings.statsGenre', { genre: translateGenre(stats.favouriteGenre ?? '', appLanguage) })}</Text>
-                <Text>{t('settings.statsPegi', { pegi: stats.highestPegi ?? 0 })}</Text>
-              </>
-            )}
           </Stack>
         </Card>
 

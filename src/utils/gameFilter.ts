@@ -2,7 +2,23 @@ import type { Game } from '../types/game';
 
 export const PEGI_LEVELS: number[] = [3, 7, 12, 16, 18];
 export const DEFAULT_MAX_PEGI = 18;
-export const CHILD_MAX_PEGI = 7;
+export const MIN_CHILD_AGE = 3;
+export const MAX_CHILD_AGE = 17;
+export const DEFAULT_CHILD_AGE = 10;
+
+/** Gives the highest PEGI rating that suits a child of this age: PEGI 3 under 7, PEGI 7 from 7, PEGI 12 from 12 and PEGI 16 from 16 (Story_057). */
+export function pegiForAge(age: number): number {
+  if (age < 7) {
+    return 3;
+  }
+  if (age < 12) {
+    return 7;
+  }
+  if (age < 16) {
+    return 12;
+  }
+  return 16;
+}
 
 export interface FilteredGames {
   available: Game[];

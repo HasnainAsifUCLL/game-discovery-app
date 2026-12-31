@@ -1,20 +1,23 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { settingsStorage } from '../services/settingsStorage';
-import { DEFAULT_MAX_PEGI } from '../utils/gameFilter';
+import { DEFAULT_CHILD_AGE, DEFAULT_MAX_PEGI, pegiForAge } from '../utils/gameFilter';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 export type LanguageChoice = 'system' | 'en' | 'nl';
+export type Audience = 'me' | 'child';
 
 interface SettingsState {
   themeMode: ThemeMode;
   language: LanguageChoice;
   maxPegi: number;
   setupDone: boolean;
+  audience: Audience;
+  childAge: number;
   setThemeMode: (themeMode: ThemeMode) => void;
   setLanguage: (language: LanguageChoice) => void;
   setMaxPegi: (maxPegi: number) => void;
-  completeSetup: (maxPegi: number) => void;
+  completeSetup: (audience: Audience, childAge: number) => void;
   reset: () => void;
 }
 
@@ -28,14 +31,17 @@ export const useSettingsStore = create<SettingsState>()(
       language: defaultLanguage,
       maxPegi: DEFAULT_MAX_PEGI,
       setupDone: false,
+      audience: 'me',
+      childAge: DEFAULT_CHILD_AGE,
       /** Sets the appearance choice (Story_012). */
       setThemeMode: (themeMode) => set({ themeMode }),
       /** Sets the language choice (Story_013). */
       setLanguage: (language) => set({ language }),
       /** Sets the highest age rating (PEGI) of the games that are shown on Discover (Story_041). */
       setMaxPegi: (maxPegi) => set({ maxPegi }),
-      /** Saves the answer of the first question (who the games are for) as the age limit, so the question is not asked again (Story_053, Story_054). */
-      completeSetup: (maxPegi) => set({ maxPegi, setupDone: true }),
+      /** Saves who the games are for. For a child the age limit becomes the PEGI that suits the age, for myself it is the highest one. The question is not asked again at the first login (Story_053, Story_054, Story_057). */
+      completeSetup: (audience, childAge) =>
+        set({ audience, childAge, maxPegi: audience === 'child' ? pegiForAge(childAge) : DEFAULT_MAX_PEGI, setupDone: true }),
       /** Puts appearance and language back to the defaults. The preferences and the answer of the first question stay (Story_015, Story_041, Story_054). */
       reset: () => set({ themeMode: defaultThemeMode, language: defaultLanguage }),
     }),
@@ -47,6 +53,8 @@ export const useSettingsStore = create<SettingsState>()(
         language: state.language,
         maxPegi: state.maxPegi,
         setupDone: state.setupDone,
+        audience: state.audience,
+        childAge: state.childAge,
       }),
     },
   ),

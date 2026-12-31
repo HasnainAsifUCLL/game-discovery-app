@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
-import { Stack as RouterStack } from 'expo-router';
+import { Stack as RouterStack, useRouter } from 'expo-router';
 import { Screen } from '../../src/components/primitives/Screen';
 import { Stack } from '../../src/components/primitives/Stack';
 import { Row } from '../../src/components/primitives/Row';
@@ -12,6 +12,7 @@ import { StyledButton } from '../../src/components/StyledButton';
 import { ChoiceChips } from '../../src/components/ChoiceChips';
 import { GameCard } from '../../src/components/GameCard';
 import { GameDetailsSection } from '../../src/components/GameDetailsSection';
+import { AudienceChip } from '../../src/components/AudienceChip';
 import { SwipeableCard } from '../../src/components/SwipeableCard';
 import { UndoToast } from '../../src/components/UndoToast';
 import { getDiscoverGames } from '../../src/services/gameService';
@@ -38,6 +39,7 @@ interface LastAction {
 export default function DiscoverScreen() {
   const colors = useColors();
   const { t, language } = useTranslation();
+  const router = useRouter();
   const [games, setGames] = useState<Game[]>([]);
   const [skippedIds, setSkippedIds] = useState<string[]>([]);
   const [dbStatus, setDbStatus] = useState<'checking' | 'online' | 'offline'>('checking');
@@ -50,6 +52,7 @@ export default function DiscoverScreen() {
   const [genre, setGenre] = useState<string>('');
   const [genresOpen, setGenresOpen] = useState<boolean>(false);
   const maxPegi = useSettingsStore((state) => state.maxPegi);
+  const audience = useSettingsStore((state) => state.audience);
   const likeGame = useGameStore((state) => state.likeGame);
   const loadLikes = useGameStore((state) => state.loadLikes);
   const unlikeGame = useGameStore((state) => state.unlikeGame);
@@ -182,14 +185,17 @@ export default function DiscoverScreen() {
     <Screen padding="lg" scrollToTopKey={game === undefined ? '' : game.id}>
       <RouterStack.Screen options={{ title: t('tab.discover') }} />
       <Stack gap="md">
-        <Stack>
-          <Text size="sm" weight="bold" color={colors.purple}>
-            {t('discover.eyebrow')}
-          </Text>
-          <Text size="xl" weight="bold" isHeading>
-            {t('discover.title')}
-          </Text>
-        </Stack>
+        <Row justify="space-between" align="flex-start" gap="md">
+          <Stack flex={1}>
+            <Text size="sm" weight="bold" color={colors.purple}>
+              {t('discover.eyebrow')}
+            </Text>
+            <Text size="xl" weight="bold" isHeading>
+              {t('discover.title')}
+            </Text>
+          </Stack>
+          <AudienceChip label={audience === 'child' ? t('setup.child') : t('setup.self')} onPress={() => router.push('/setup')} />
+        </Row>
         <Badge
           label={t('discover.database', { status: t(`discover.status.${dbStatus}`) })}
           variant={dbStatus === 'online' ? 'success' : dbStatus === 'offline' ? 'error' : 'default'}
