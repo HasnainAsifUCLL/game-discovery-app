@@ -13,6 +13,19 @@ describe('Settings and profile', () => {
     cy.tid('settings-name-input').should('be.visible');
   });
 
+  it('TC-84: shows the statistics of the liked games', () => {
+    cy.registerUser('Cypress Tester');
+    cy.tid('tab-settings').click();
+    cy.contains('Like some games on Discover to see your statistics.').scrollIntoView().should('be.visible');
+    cy.tid('tab-discover').click();
+    cy.tid('like-button').click();
+    cy.contains('Added to My Games:').should('be.visible');
+    cy.tid('tab-settings').click();
+    cy.contains('Games you liked: 1').scrollIntoView().should('be.visible');
+    cy.contains('Favourite genre:').should('be.visible');
+    cy.contains('Highest age rating you liked: PEGI').should('be.visible');
+  });
+
   it('TC-17: changes the name and keeps it after a refresh', () => {
     cy.registerUser('Cypress Tester');
     cy.tid('tab-settings').click();
