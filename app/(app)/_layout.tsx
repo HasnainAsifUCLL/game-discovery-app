@@ -31,19 +31,19 @@ export default function AppLayout() {
       }}
     >
       <Tabs.Screen
-        name="index"
-        options={{
-          title: t('tab.discover'),
-          tabBarButtonTestID: 'tab-discover',
-          tabBarIcon: ({ color, size }) => <Icon name="compass" color={color} size={size} />,
-        }}
-      />
-      <Tabs.Screen
         name="my-games"
         options={{
           title: t('tab.myGames'),
           tabBarButtonTestID: 'tab-my-games',
           tabBarIcon: ({ color, size }) => <Icon name="gamepad" color={color} size={size} />,
+        }}
+      />
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: t('tab.discover'),
+          tabBarButtonTestID: 'tab-discover',
+          tabBarIcon: ({ color, size }) => <Icon name="compass" color={color} size={size} />,
         }}
       />
       <Tabs.Screen

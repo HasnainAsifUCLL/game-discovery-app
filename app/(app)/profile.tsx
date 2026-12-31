@@ -68,8 +68,8 @@ export default function ProfileScreen() {
       } else if (result.status === 'denied') {
         setPhotoMessage(t('profile.photoDenied'));
       }
-    } catch (error) {
-      setPhotoMessage(`${t('profile.photoFailed')} ${String(error)}`);
+    } catch {
+      setPhotoMessage(t('profile.photoFailed'));
     }
   }
 
