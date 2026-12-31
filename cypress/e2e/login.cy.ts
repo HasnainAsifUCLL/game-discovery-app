@@ -31,7 +31,7 @@ describe('Login and account', () => {
     cy.tid('login-button').click();
     cy.tid('tab-discover').should('be.visible');
     cy.tid('tab-my-games').should('be.visible');
-    cy.tid('tab-settings').should('be.visible');
+    cy.tid('tab-profile').should('be.visible');
   });
 
   it('TC-05: registers a new account', () => {
@@ -72,7 +72,7 @@ describe('Login and account', () => {
   it('TC-07: logs out', () => {
     cy.login(TEST_EMAIL, TEST_PASSWORD);
     cy.visit('/');
-    cy.tid('tab-settings').click();
+    cy.openSettings();
     cy.tid('logout-button').click();
     cy.url().should('include', '/login');
     cy.tid('login-button').should('be.visible');
@@ -108,10 +108,10 @@ describe('Login and account', () => {
     cy.intercept('POST', '**/auth/v1/logout*', { statusCode: 500, body: { message: 'server error' } });
     cy.login(TEST_EMAIL, TEST_PASSWORD);
     cy.visit('/');
-    cy.tid('tab-settings').click();
+    cy.openSettings();
     cy.tid('logout-button').click();
     cy.contains('Logging out failed. Try again.').should('be.visible');
-    cy.tid('tab-settings').should('be.visible');
+    cy.tid('tab-profile').should('be.visible');
   });
 
   it('TC-36: rejects an empty name on the register screen', () => {
@@ -156,7 +156,7 @@ describe('Login and account', () => {
     cy.contains('Database: online', { timeout: 15000 }).should('be.visible');
     cy.tid('like-button').click();
     cy.contains('Added to My Games:').should('be.visible');
-    cy.tid('tab-settings').click();
+    cy.openSettings();
     cy.tid('logout-button').click();
     cy.url().should('include', '/login');
     cy.registerUser('Cypress Second');

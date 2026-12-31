@@ -99,7 +99,7 @@ describe('Discover and My Games', () => {
     cy.tid('tab-my-games').click();
     cy.contains('No games yet').should('not.exist');
     cy.contains('PEGI').should('be.visible');
-    cy.tid('tab-settings').click();
+    cy.openSettings();
     cy.tid('logout-button').click();
     cy.url().should('include', '/login');
     cy.tid('email-input').type(email);

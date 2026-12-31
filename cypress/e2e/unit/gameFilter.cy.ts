@@ -1,4 +1,4 @@
-import { filterGames, getGenresWithin } from '../../../src/utils/gameFilter';
+import { filterGames, getGenresWithin, pegiForAge } from '../../../src/utils/gameFilter';
 import type { Game } from '../../../src/types/game';
 
 function makeGame(id: string, pegi: number, genres: string[]): Game {
@@ -33,5 +33,16 @@ describe('Unit: game filter', () => {
   it('TC-69: gives the genres within the age limit in alphabetical order', () => {
     expect(getGenresWithin(games, 3)).to.deep.eq(['Party', 'Racing']);
     expect(getGenresWithin(games, 18)).to.deep.eq(['Action', 'Party', 'Platformer', 'Racing', 'Shooter']);
+  });
+
+  it('TC-89: gives the PEGI that suits the age of a child', () => {
+    expect(pegiForAge(3)).to.eq(3);
+    expect(pegiForAge(6)).to.eq(3);
+    expect(pegiForAge(7)).to.eq(7);
+    expect(pegiForAge(10)).to.eq(7);
+    expect(pegiForAge(12)).to.eq(12);
+    expect(pegiForAge(15)).to.eq(12);
+    expect(pegiForAge(16)).to.eq(16);
+    expect(pegiForAge(17)).to.eq(16);
   });
 });

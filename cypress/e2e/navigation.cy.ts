@@ -7,7 +7,9 @@ describe('Navigation', () => {
     cy.contains('Find something fun.').should('be.visible');
     cy.tid('tab-my-games').click();
     cy.contains('Games for every mood.').should('be.visible');
-    cy.tid('tab-settings').click();
+    cy.tid('tab-profile').click();
+    cy.tid('stat-liked').should('be.visible');
+    cy.openSettings();
     cy.contains('Appearance').scrollIntoView().should('be.visible');
     cy.tid('tab-discover').click();
     cy.contains('Find something fun.').should('be.visible');

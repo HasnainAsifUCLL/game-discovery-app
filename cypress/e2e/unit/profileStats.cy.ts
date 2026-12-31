@@ -1,4 +1,4 @@
-import { getProfileStats } from '../../../src/utils/profileStats';
+import { getInitials, getProfileStats } from '../../../src/utils/profileStats';
 import type { Game } from '../../../src/types/game';
 
 function makeGame(id: string, pegi: number, genres: string[]): Game {
@@ -27,5 +27,12 @@ describe('Unit: profile statistics', () => {
   it('TC-83: with a tie the genre that comes first in the alphabet wins', () => {
     const stats = getProfileStats([makeGame('1', 7, ['Puzzle']), makeGame('2', 7, ['Cozy'])]);
     expect(stats.favouriteGenre).to.eq('Cozy');
+  });
+
+  it('TC-83: gives the initials of a name', () => {
+    expect(getInitials('Cypress Tester')).to.eq('CT');
+    expect(getInitials('  anna  maria  de jong ')).to.eq('AM');
+    expect(getInitials('Hasnain')).to.eq('H');
+    expect(getInitials('   ')).to.eq('?');
   });
 });
