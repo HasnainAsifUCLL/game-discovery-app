@@ -303,6 +303,7 @@ Done:
 - [x] Login, registration and logout (done)
 - [x] Settings: profile name, appearance, language, age limit and reset (done)
 - [x] Profile tab with initials, statistics (games liked, favourite genre, highest PEGI) and the last liked games; Settings opens from the profile (done)
+- [x] Profile picture: take a photo with the camera or choose one from the gallery, and remove it again (done)
 - [x] Who the games are for: games for myself or for a child of a chosen age, asked at the start and changeable from Discover and the profile; sets the age limit (done)
 - [x] 15 games with images, an age limit and a genre filter on Discover (done)
 - [x] Recommendations from your likes, with the reason on the card (done)
@@ -316,13 +317,12 @@ Planned before the deadline (3 January 2027):
 
 - [ ] Final version 1.0.0 and upload of the APK on Toledo (deadline 3 January 2027)
 
-Later, after the course (January 2027). These are outside the scope of the final assignment:
+Later, after the course (2027). These are outside the scope of the final assignment:
 
-- [ ] My Games collections: favourites, want to play, playing now, finished (January 2027)
-- [ ] Better recommendations that also use tags and the playing time (January 2027)
-- [ ] People: find gamers with a similar taste, with a compatibility score (January 2027)
-- [ ] Chats: contact other gamers. This needs People first (January 2027)
-- [ ] iOS: test and build for iPhone (January 2027)
+- [ ] My Games collections: favourites, want to play, playing now, finished (later in 2027)
+- [ ] Better recommendations that also use tags and the playing time (later in 2027)
+- [ ] People: find gamers with a similar taste, with a compatibility score (later in 2027)
+- [ ] Chats: contact other gamers. This needs People first (later in 2027)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
