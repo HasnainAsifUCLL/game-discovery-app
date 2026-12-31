@@ -1,15 +1,23 @@
-import { Tabs } from 'expo-router';
-import { TabIcon } from '../../src/components/TabIcon';
-import { colors } from '../../src/theme';
+import { Redirect, Tabs } from 'expo-router';
+import { Icon } from '../../src/components/primitives/Icon';
+import { useAuthStore } from '../../src/state/useAuthStore';
+import { BackButton } from '../../src/components/BackButton';
+import { useColors } from '../../src/hooks/useColors';
+import { useTranslation } from '../../src/hooks/useTranslation';
 
+/** Shows the three tabs to a logged in user and sends everybody else to the login screen (Story_005). */
 export default function AppLayout() {
-  // Uncomment when you implement Supabase authentication:
-  // const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  // if (!isAuthenticated) return <Redirect href="/login" />;
+  const colors = useColors();
+  const { t } = useTranslation();
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+
+  if (!isAuthenticated) return <Redirect href="/login" />;
 
   return (
     <Tabs
+      backBehavior="history"
       screenOptions={{
+        sceneStyle: { backgroundColor: colors.cream },
         headerStyle: { backgroundColor: colors.cream },
         headerShadowVisible: false,
         headerTintColor: colors.ink,
@@ -21,18 +29,31 @@ export default function AppLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Discover',
-          tabBarIcon: ({ color, size }) => <TabIcon name="discover" color={color} size={size} />,
+          title: t('tab.discover'),
+          tabBarButtonTestID: 'tab-discover',
+          tabBarIcon: ({ color, size }) => <Icon name="compass" color={color} size={size} />,
         }}
       />
       <Tabs.Screen
         name="my-games"
         options={{
-          title: 'My Games',
-          tabBarIcon: ({ color, size }) => <TabIcon name="games" color={color} size={size} />,
+          title: t('tab.myGames'),
+          tabBarButtonTestID: 'tab-my-games',
+          tabBarIcon: ({ color, size }) => <Icon name="gamepad" color={color} size={size} />,
         }}
       />
-      <Tabs.Screen name="details/[id]" options={{ href: null }} />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: t('tab.settings'),
+          tabBarButtonTestID: 'tab-settings',
+          tabBarIcon: ({ color, size }) => <Icon name="sliders" color={color} size={size} />,
+        }}
+      />
+      <Tabs.Screen
+        name="details/[id]"
+        options={{ href: null, title: t('details.title'), headerLeft: () => <BackButton /> }}
+      />
     </Tabs>
   );
 }

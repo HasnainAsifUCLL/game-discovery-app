@@ -1,24 +1,33 @@
+import { useMemo } from 'react';
 import { View, Pressable, StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { useColors } from '../../hooks/useColors';
+import type { Colors } from '../../theme';
 
 interface CardProps {
   children: React.ReactNode;
   onPress?: () => void;
+  accessibilityLabel?: string;
+  flush?: boolean;
 }
 
-export function Card({ children, onPress }: CardProps) {
+/** With flush the content runs to the edges of the card (no padding), for a picture that fills the top of the card (Story_040). */
+export function Card({ children, onPress, accessibilityLabel, flush = false }: CardProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   if (onPress !== undefined) {
     return (
-      <Pressable onPress={onPress} style={styles.base}>
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={accessibilityLabel} style={[styles.base, flush && styles.flush]}>
         {children}
       </Pressable>
     );
   }
 
-  return <View style={styles.base}>{children}</View>;
+  return <View style={[styles.base, flush && styles.flush]}>{children}</View>;
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors: Colors) {
+  return StyleSheet.create({
   base: {
     backgroundColor: colors.surface,
     borderRadius: 24,
@@ -26,4 +35,9 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     padding: 20,
   },
-});
+  flush: {
+    padding: 0,
+    overflow: 'hidden',
+  },
+  });
+}

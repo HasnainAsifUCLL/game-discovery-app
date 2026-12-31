@@ -19,6 +19,7 @@ export function Row({
     <View
       style={[
         styles.base,
+        // Safe cast: styles has a key for every allowed value of this prop.
         styles[`gap_${gap}` as keyof typeof styles],
         { alignItems: align, justifyContent: justify },
         wrap && styles.wrap,

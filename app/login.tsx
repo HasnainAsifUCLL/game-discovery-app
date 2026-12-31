@@ -1,58 +1,77 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useAuthStore } from '../src/state/useAuthStore';
 import { InputField } from '../src/components/primitives/InputField';
-import { StyledButton } from '../src/components/StyledButton';
+import { Screen } from '../src/components/primitives/Screen';
 import { Stack } from '../src/components/primitives/Stack';
 import { Text } from '../src/components/primitives/Text';
+import { StyledButton } from '../src/components/StyledButton';
+import { useColors } from '../src/hooks/useColors';
+import { useTranslation } from '../src/hooks/useTranslation';
+import { isValidEmail } from '../src/utils/validation';
 
 export default function LoginScreen() {
+  const colors = useColors();
+  const { t, tError } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const { login, isLoading } = useAuthStore();
+  const [emailError, setEmailError] = useState<string | undefined>(undefined);
+  const [passwordError, setPasswordError] = useState<string | undefined>(undefined);
+  const [formError, setFormError] = useState('');
+  const { login, isLoading, sessionExpired } = useAuthStore();
 
+  /** Validates the form, then logs in. Shows field messages or a translated error, and opens Discover on success (Story_002, Story_006). */
   const handleLogin = async () => {
-    setError('');
+    const nextEmailError = isValidEmail(email.trim()) ? undefined : t('validation.email');
+    const nextPasswordError = password === '' ? t('validation.passwordRequired') : undefined;
+    setEmailError(nextEmailError);
+    setPasswordError(nextPasswordError);
+    setFormError('');
+    if (nextEmailError !== undefined || nextPasswordError !== undefined) {
+      return;
+    }
     try {
-      await login(email, password);
+      await login(email.trim(), password);
       router.replace('/');
-    } catch {
-      setError('Login failed. Check your credentials.');
+    } catch (error) {
+      setFormError(tError(error));
     }
   };
 
   return (
-    <View style={styles.container}>
-      <Stack gap="lg" padding="lg">
-        <Text size="xl" weight="bold" align="center">Welcome back</Text>
+    <Screen padding="lg">
+      <Stack gap="lg" justify="center" flex={1}>
+        <Stack gap="sm">
+          <Text size="xl" weight="bold">{t('login.title')}</Text>
+          <Text color={colors.muted}>{t('login.subtitle')}</Text>
+        </Stack>
         <InputField
-          label="Email"
+          label={t('field.email')}
           value={email}
           onChangeText={setEmail}
           placeholder="you@example.com"
+          keyboardType="email-address"
+          error={emailError}
           testID="email-input"
         />
         <InputField
-          label="Password"
+          label={t('field.password')}
           value={password}
           onChangeText={setPassword}
           secureTextEntry
+          error={passwordError}
           testID="password-input"
-          error={error !== '' ? error : undefined}
         />
+        {sessionExpired && <Text color={colors.error} liveRegion="polite">{t('error.sessionExpired')}</Text>}
+        {formError !== '' && <Text color={colors.error} liveRegion="polite">{formError}</Text>}
+        <StyledButton label={t('login.button')} onPress={handleLogin} isLoading={isLoading} testID="login-button" />
         <StyledButton
-          label="Log in"
-          onPress={handleLogin}
-          isLoading={isLoading}
-          testID="login-button"
+          label={t('login.toRegister')}
+          variant="secondary"
+          onPress={() => router.push('/register')}
+          testID="go-to-register-button"
         />
       </Stack>
-    </View>
+    </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1 },
-});

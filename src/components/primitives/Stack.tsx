@@ -21,7 +21,9 @@ export function Stack({
     <View
       style={[
         styles.base,
+        // Safe cast: styles has a key for every allowed value of this prop.
         styles[`gap_${gap}` as keyof typeof styles],
+        // Safe cast: styles has a key for every allowed value of this prop.
         styles[`padding_${padding}` as keyof typeof styles],
         { alignItems: align, justifyContent: justify },
         flex !== undefined && { flex },
