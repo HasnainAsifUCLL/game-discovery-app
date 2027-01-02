@@ -6,7 +6,7 @@ export interface ProfileStats {
   highestPegi: number | undefined;
 }
 
-/** Gives the initials of a name for the round picture on the profile: the first letters of the first two words, in capitals. An empty name gives a question mark (Story_055). */
+/** Gives the initials of a name for the round picture on the profile: the first letters of the first two words, in capitals. An empty name gives a question mark (Story_054). */
 export function getInitials(name: string): string {
   const letters = name
     .trim()
@@ -18,7 +18,7 @@ export function getInitials(name: string): string {
   return letters === '' ? '?' : letters;
 }
 
-/** Gives the statistics for the profile in Settings: how many games were liked, the genre that comes up most often and the highest age rating. With a tie the genre that comes first in alphabetical order wins (Story_052). */
+/** Gives the statistics for the profile in Settings: how many games were liked, the genre that comes up most often and the highest age rating. With a tie the genre that comes first in alphabetical order wins (Story_051). */
 export function getProfileStats(likedGames: Game[]): ProfileStats {
   const counts = new Map<string, number>();
   for (const game of likedGames) {

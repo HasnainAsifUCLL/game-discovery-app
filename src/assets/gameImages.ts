@@ -1,4 +1,4 @@
-// Images of the games in the project folder `images`. The key is the title in lower case without spaces or signs (Story_038).
+// Images of the games in the project folder `images`. The key is the title in lower case without spaces or signs (Story_037).
 const LOCAL_IMAGES: Record<string, number> = {
   eldenring: require('../../images/eldenring.jpg'),
   hades: require('../../images/hades.jpg'),
@@ -17,7 +17,7 @@ const LOCAL_IMAGES: Record<string, number> = {
   doometernal: require('../../images/doometernal.jpg'),
 };
 
-/** Gives the image that is stored in the app for a game, or undefined when there is none (Story_038). */
+/** Gives the image that is stored in the app for a game, or undefined when there is none (Story_037). */
 export function getLocalGameImage(title: string): number | undefined {
   return LOCAL_IMAGES[title.toLowerCase().replace(/[^a-z0-9]/g, '')];
 }

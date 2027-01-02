@@ -5,7 +5,7 @@ describe('Profile', () => {
     cy.get('[data-testid="skip-button"]', { timeout: 15000 }).should('be.visible');
   });
 
-  it('TC-84: shows the statistics of the liked games', () => {
+  it('TC-82: shows the statistics of the liked games', () => {
     cy.tid('tab-profile').click();
     cy.tid('stat-liked').should('contain', '0');
     cy.tid('stat-genre').should('contain', '–');
@@ -19,7 +19,7 @@ describe('Profile', () => {
     cy.tid('stat-pegi').should('contain', 'PEGI');
   });
 
-  it('TC-91: shows the name and the last liked game and opens its details', () => {
+  it('TC-89: shows the name and the last liked game and opens its details', () => {
     cy.tid('like-button').click();
     cy.contains('Added to My Games:').should('be.visible');
     cy.tid('tab-profile').click();
@@ -30,7 +30,7 @@ describe('Profile', () => {
     cy.get('[data-testid="details-content"]', { timeout: 15000 }).should('exist');
   });
 
-  it('TC-94: shows the options for the profile picture', () => {
+  it('TC-92: shows the options for the profile picture', () => {
     cy.tid('tab-profile').click();
     cy.tid('profile-photo').should('not.exist');
     cy.tid('photo-camera-button').should('not.exist');
@@ -40,7 +40,7 @@ describe('Profile', () => {
     cy.tid('photo-remove-button').should('not.exist');
   });
 
-  it('TC-93: opens Settings from the profile and Settings is no tab', () => {
+  it('TC-91: opens Settings from the profile and Settings is no tab', () => {
     cy.tid('tab-settings').should('not.exist');
     cy.tid('tab-profile').click();
     cy.tid('open-settings-button').click();

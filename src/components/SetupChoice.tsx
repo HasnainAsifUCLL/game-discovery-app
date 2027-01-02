@@ -19,7 +19,7 @@ interface SetupChoiceProps {
   withSafeArea?: boolean;
 }
 
-/** Asks who the games are for: for myself (every game) or for a child of a chosen age (games up to the matching PEGI). Shown once at the first login on a phone and again from Discover and the profile (Story_053, Story_054, Story_056, Story_057). */
+/** Asks who the games are for: for myself (every game) or for a child of a chosen age (games up to the matching PEGI). Shown once at the first login on a phone and again from Discover and the profile (Story_052, Story_053, Story_055, Story_056). */
 export function SetupChoice({ onDone, withSafeArea = true }: SetupChoiceProps) {
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -31,7 +31,7 @@ export function SetupChoice({ onDone, withSafeArea = true }: SetupChoiceProps) {
   const [audience, setAudience] = useState<Audience>(savedAudience);
   const [age, setAge] = useState<number>(savedAge);
 
-  /** Saves the answer. The age limit becomes the highest PEGI of the answer and the question is not asked again at the first login (Story_053, Story_054). */
+  /** Saves the answer. The age limit becomes the highest PEGI of the answer and the question is not asked again at the first login (Story_052, Story_053). */
   function start() {
     completeSetup(audience, age);
     onDone?.();

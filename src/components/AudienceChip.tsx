@@ -9,7 +9,7 @@ interface AudienceChipProps {
   onPress: () => void;
 }
 
-/** The small button at the top of Discover that shows who the games are for ("For myself" or "For my child") and opens the question again (Story_056). */
+/** The small button at the top of Discover that shows who the games are for ("For myself" or "For my child") and opens the question again (Story_055). */
 export function AudienceChip({ label, onPress }: AudienceChipProps) {
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);

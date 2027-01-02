@@ -14,7 +14,7 @@ describe('First question: who are the games for', () => {
     cy.contains('Who are you finding games for?', { timeout: 15000 }).should('be.visible');
   });
 
-  it('TC-85: "For myself" keeps every game and the limit PEGI 18', () => {
+  it('TC-83: "For myself" keeps every game and the limit PEGI 18', () => {
     cy.tid('setup-self').click();
     cy.tid('setup-start').click();
     cy.tid('tab-discover').should('exist');
@@ -22,7 +22,7 @@ describe('First question: who are the games for', () => {
     cy.tid('max-pegi-18').scrollIntoView().should('have.attr', 'aria-checked', 'true');
   });
 
-  it('TC-86: "For my child" of 10 years sets the limit PEGI 7 and hides the games above it', () => {
+  it('TC-84: "For my child" of 10 years sets the limit PEGI 7 and hides the games above it', () => {
     cy.tid('setup-child').click();
     cy.tid('age-value').should('contain', '10');
     cy.tid('setup-start').click();
@@ -33,7 +33,7 @@ describe('First question: who are the games for', () => {
     cy.tid('max-pegi-7').scrollIntoView().should('have.attr', 'aria-checked', 'true');
   });
 
-  it('TC-90: the age of the child sets the limit', () => {
+  it('TC-88: the age of the child sets the limit', () => {
     cy.tid('setup-child').click();
     cy.tid('age-plus').click().click();
     cy.tid('age-value').should('contain', '12');
@@ -47,7 +47,7 @@ describe('First question: who are the games for', () => {
     cy.tid('max-pegi-12').scrollIntoView().should('have.attr', 'aria-checked', 'true');
   });
 
-  it('TC-87: the question is asked once', () => {
+  it('TC-85: the question is asked once', () => {
     cy.tid('setup-self').click();
     cy.tid('setup-start').click();
     cy.tid('tab-discover').should('exist');
@@ -63,7 +63,7 @@ describe('Change who the games are for', () => {
     cy.contains('Database: online', { timeout: 15000 }).should('be.visible');
   });
 
-  it('TC-92: the button on Discover opens the question and the choice is shown on the button', () => {
+  it('TC-90: the button on Discover opens the question and the choice is shown on the button', () => {
     cy.tid('audience-chip').should('contain', 'For myself').click();
     cy.contains('Who are you finding games for?').should('be.visible');
     cy.tid('setup-self').should('have.attr', 'aria-checked', 'true');
@@ -73,7 +73,7 @@ describe('Change who the games are for', () => {
     cy.contains('Elden Ring').should('not.exist');
   });
 
-  it('TC-92: the profile shows who the games are for and opens the question', () => {
+  it('TC-90: the profile shows who the games are for and opens the question', () => {
     cy.tid('tab-profile').click();
     cy.contains('Discovering for me').should('be.visible');
     cy.tid('open-setup-button').click();

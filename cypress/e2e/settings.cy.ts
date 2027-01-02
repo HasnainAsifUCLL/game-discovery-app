@@ -33,7 +33,7 @@ describe('Settings and profile', () => {
     cy.contains('Enter your name.').scrollIntoView().should('be.visible');
   });
 
-  it('TC-44: accepts a name of 50 characters and rejects one of 51', () => {
+  it('TC-43: accepts a name of 50 characters and rejects one of 51', () => {
     cy.registerUser('Cypress Tester');
     cy.openSettings();
     cy.tid('settings-name-input').clear().type('a'.repeat(51));
@@ -44,7 +44,7 @@ describe('Settings and profile', () => {
     cy.contains('Saved.').scrollIntoView().should('be.visible');
   });
 
-  it('TC-46: tells the user when saving the name fails and keeps the old name', () => {
+  it('TC-45: tells the user when saving the name fails and keeps the old name', () => {
     cy.registerUser('Cypress Tester');
     cy.openSettings();
     cy.intercept('PUT', '**/auth/v1/user*', { statusCode: 500, body: { message: 'server error' } });
@@ -84,7 +84,7 @@ describe('Settings takeover: dark mode and language', () => {
     cy.tid('tab-my-games').should('contain.text', 'Mijn games');
   });
 
-  it('TC-47: shows every tab in Dutch', () => {
+  it('TC-46: shows every tab in Dutch', () => {
     cy.tid('language-nl').click();
     cy.tid('tab-discover').should('contain.text', 'Ontdekken').click();
     cy.tid('tab-my-games').should('contain.text', 'Mijn games').click();

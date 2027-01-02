@@ -36,7 +36,7 @@ function Stat({ value, label, testID }: StatProps) {
   );
 }
 
-/** The profile: name, statistics of the liked games, the last liked games, who the games are for and the way to Settings (Story_052, Story_055). */
+/** The profile: name, statistics of the liked games, the last liked games, who the games are for and the way to Settings (Story_051, Story_054). */
 export default function ProfileScreen() {
   const colors = useColors();
   const router = useRouter();
@@ -54,7 +54,7 @@ export default function ProfileScreen() {
   const recent = likedGames.slice(0, 2);
   const none = '–';
 
-  /** Takes or picks a photo and saves it as the profile picture of this user. A refused permission or a failure shows a message (Story_058). */
+  /** Takes or picks a photo and saves it as the profile picture of this user. A refused permission or a failure shows a message (Story_057). */
   async function changePhoto(source: PhotoSource) {
     setPhotoMessage('');
     if (user === undefined) {
@@ -73,7 +73,7 @@ export default function ProfileScreen() {
     }
   }
 
-  /** Removes the photo, so the initials show again (Story_059). */
+  /** Removes the photo, so the initials show again (Story_058). */
   function deletePhoto() {
     if (user !== undefined) {
       removePhoto(user.id);

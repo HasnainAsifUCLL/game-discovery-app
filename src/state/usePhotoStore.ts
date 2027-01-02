@@ -8,7 +8,7 @@ interface PhotoState {
   removePhoto: (userId: string) => void;
 }
 
-/** Keeps the profile picture of each user on the phone, by user id. It is not stored in the database (Story_058, Story_059). */
+/** Keeps the profile picture of each user on the phone, by user id. It is not stored in the database (Story_057, Story_058). */
 export const usePhotoStore = create<PhotoState>()(
   persist(
     (set) => ({

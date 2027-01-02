@@ -7,7 +7,7 @@ import { useSettingsStore } from '../../src/state/useSettingsStore';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from '../../src/hooks/useTranslation';
 
-/** Shows the three tabs (Discover, My Games and Profile; Settings and the question open from the profile) to a logged in user and sends everybody else to the login screen (Story_005). The first time on a phone the user first answers who the games are for (Story_053). */
+/** Shows the three tabs (Discover, My Games and Profile; Settings and the question open from the profile) to a logged in user and sends everybody else to the login screen (Story_005). The first time on a phone the user first answers who the games are for (Story_052). */
 export default function AppLayout() {
   const colors = useColors();
   const { t } = useTranslation();

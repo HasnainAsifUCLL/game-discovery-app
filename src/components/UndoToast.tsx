@@ -11,7 +11,7 @@ interface UndoToastProps {
   onUndo: () => void;
 }
 
-/** A message with an undo button that floats over the top of the screen, so the content under it does not move (Story_050). */
+/** A message with an undo button that floats over the top of the screen, so the content under it does not move (Story_049). */
 export function UndoToast({ message, undoLabel, onUndo }: UndoToastProps) {
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);

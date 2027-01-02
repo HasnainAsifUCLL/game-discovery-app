@@ -11,7 +11,7 @@ interface RowLinkProps {
   testID?: string;
 }
 
-/** A row with a title, an optional hint and an arrow, that opens another screen. Used on the profile (Story_055). */
+/** A row with a title, an optional hint and an arrow, that opens another screen. Used on the profile (Story_054). */
 export function RowLink({ title, hint, onPress, testID }: RowLinkProps) {
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);

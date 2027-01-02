@@ -6,7 +6,7 @@ export interface Recommendation {
 }
 
 /**
- * Puts the games in the order that fits the user best, and says for each game which liked game it is like (Story_046, Story_047).
+ * Puts the games in the order that fits the user best, and says for each game which liked game it is like (Story_045, Story_046).
  * A game scores one point for each liked game that shares a genre with it, for each genre it has (so three liked RPGs make an RPG score three times).
  * The highest score comes first; games with the same score keep their order.
  * The reason is the newest liked game that shares a genre. No match gives no reason.

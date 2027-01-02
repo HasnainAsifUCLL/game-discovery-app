@@ -17,7 +17,7 @@ interface GameCardProps {
   reason?: string;
 }
 
-/** Shows a game with its image, genres and title over the image and, when showDetails is on, the short description and platforms. With onPress the card opens the detail screen (Story_030, Story_032, Story_038, Story_040). */
+/** Shows a game with its image, genres and title over the image and, when showDetails is on, the short description and platforms. With onPress the card opens the detail screen (Story_030, Story_032, Story_037, Story_039). */
 export function GameCard({ game, onPress, showDetails = true, imageMaxHeight, reason }: GameCardProps) {
   const colors = useColors();
   const { t, language } = useTranslation();

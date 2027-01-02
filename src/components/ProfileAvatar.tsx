@@ -8,7 +8,7 @@ interface ProfileAvatarProps {
   photoUri: string | undefined;
 }
 
-/** The round picture on the profile: the photo of the user, or the initials when there is no photo or the photo cannot be shown (Story_058). */
+/** The round picture on the profile: the photo of the user, or the initials when there is no photo or the photo cannot be shown (Story_057). */
 export function ProfileAvatar({ initials, photoUri }: ProfileAvatarProps) {
   const colors = useColors();
   const [failedUri, setFailedUri] = useState<string | undefined>(undefined);

@@ -37,12 +37,12 @@ export const useSettingsStore = create<SettingsState>()(
       setThemeMode: (themeMode) => set({ themeMode }),
       /** Sets the language choice (Story_013). */
       setLanguage: (language) => set({ language }),
-      /** Sets the highest age rating (PEGI) of the games that are shown on Discover (Story_041). */
+      /** Sets the highest age rating (PEGI) of the games that are shown on Discover (Story_040). */
       setMaxPegi: (maxPegi) => set({ maxPegi }),
-      /** Saves who the games are for. For a child the age limit becomes the PEGI that suits the age, for myself it is the highest one. The question is not asked again at the first login (Story_053, Story_054, Story_057). */
+      /** Saves who the games are for. For a child the age limit becomes the PEGI that suits the age, for myself it is the highest one. The question is not asked again at the first login (Story_052, Story_053, Story_056). */
       completeSetup: (audience, childAge) =>
         set({ audience, childAge, maxPegi: audience === 'child' ? pegiForAge(childAge) : DEFAULT_MAX_PEGI, setupDone: true }),
-      /** Puts appearance and language back to the defaults. The preferences and the answer of the first question stay (Story_015, Story_041, Story_054). */
+      /** Puts appearance and language back to the defaults. The preferences and the answer of the first question stay (Story_015, Story_040, Story_053). */
       reset: () => set({ themeMode: defaultThemeMode, language: defaultLanguage }),
     }),
     {

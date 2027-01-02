@@ -18,12 +18,12 @@ const dutchGenres: Record<string, string> = {
   Sports: 'Sport',
 };
 
-/** Gives the name of a genre in the language in use. A genre without a translation keeps its English name (Story_048). */
+/** Gives the name of a genre in the language in use. A genre without a translation keeps its English name (Story_047). */
 export function translateGenre(genre: string, language: Language): string {
   return language === 'nl' ? (dutchGenres[genre] ?? genre) : genre;
 }
 
-/** Gives the description in the language in use. Without a Dutch description the English one is used (Story_049). */
+/** Gives the description in the language in use. Without a Dutch description the English one is used (Story_048). */
 export function getDescription(game: Game, language: Language): string {
   return language === 'nl' && game.descriptionNl !== undefined && game.descriptionNl !== '' ? game.descriptionNl : game.description;
 }

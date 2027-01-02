@@ -18,7 +18,7 @@ interface GameHeroProps {
   reason?: string;
 }
 
-/** The image of a game, running to the edges of the card, with the genres and the title under it, and when given the reason why it is recommended (Story_040, Story_047). */
+/** The image of a game, running to the edges of the card, with the genres and the title under it, and when given the reason why it is recommended (Story_039, Story_046). */
 export function GameHero({ title, genres, imageUrl, isHeading = false, imageMaxHeight, reason }: GameHeroProps) {
   const colors = useColors();
   const { language } = useTranslation();

@@ -17,7 +17,7 @@ interface ChoiceChipsProps {
   testIDPrefix: string;
 }
 
-/** Buttons of which each one is on or off. Used for the genre filter on Discover. The buttons wrap onto more rows, so all genres are in view at once (Story_044). */
+/** Buttons of which each one is on or off. Used for the genre filter on Discover. The buttons wrap onto more rows, so all genres are in view at once (Story_043). */
 export function ChoiceChips({ choices, selected, onToggle, testIDPrefix }: ChoiceChipsProps) {
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);

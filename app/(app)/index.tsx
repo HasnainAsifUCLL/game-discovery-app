@@ -25,10 +25,10 @@ import { translateGenre } from '../../src/utils/gameText';
 import { useColors } from '../../src/hooks/useColors';
 import { useTranslation } from '../../src/hooks/useTranslation';
 
-// A lower image on Discover, so the buttons stay in view on most phones (Story_040).
+// A lower image on Discover, so the buttons stay in view on most phones (Story_039).
 const DISCOVER_IMAGE_MAX_HEIGHT = 200;
 
-// How long the message with "Undo" stays on the screen, in milliseconds (Story_050).
+// How long the message with "Undo" stays on the screen, in milliseconds (Story_049).
 const NOTICE_DURATION = 6000;
 
 interface LastAction {
@@ -79,8 +79,8 @@ export default function DiscoverScreen() {
   }, [reloadKey]);
 
   // Games you already liked are not shown again on Discover (Story_020). When the likes could not be loaded the list is empty, so all games are shown (Story_027).
-  // Games above the age limit of Settings are hidden and the genre buttons filter the list (Story_043, Story_044).
-  // The order follows the likes, so after each like the games that are left are put in a new order. Skipped games are not shown again until "Start over" (Story_046).
+  // Games above the age limit of Settings are hidden and the genre buttons filter the list (Story_042, Story_043).
+  // The order follows the likes, so after each like the games that are left are put in a new order. Skipped games are not shown again until "Start over" (Story_045).
   const ranked = useMemo(() => rankGames(games, likedGames), [games, likedGames]);
   const { available, hiddenByPegi } = filterGames(ranked.map((item) => item.game), likedGames.map((liked) => liked.id), maxPegi, genre);
   const unseen = available.filter((item) => !skippedIds.includes(item.id));
@@ -92,7 +92,7 @@ export default function DiscoverScreen() {
   const game = unseen[0];
   const likedTitle = ranked.find((item) => item.game.id === game?.id)?.likedTitle;
 
-  // The message with "Undo" goes away by itself after a few seconds (Story_050).
+  // The message with "Undo" goes away by itself after a few seconds (Story_049).
   useEffect(() => {
     if (notice === '') {
       return;
@@ -111,7 +111,7 @@ export default function DiscoverScreen() {
     setGenresOpen(false);
   }, [maxPegi]);
 
-  /** Shows only the games of the chosen genre, from the first one, and closes the list of genres. An empty choice shows all genres (Story_044, Story_051). */
+  /** Shows only the games of the chosen genre, from the first one, and closes the list of genres. An empty choice shows all genres (Story_043, Story_050). */
   function chooseGenre(value: string) {
     setGenresOpen(false);
     setNotice('');
@@ -121,7 +121,7 @@ export default function DiscoverScreen() {
     setGenre(value);
   }
 
-  /** Shows the next game and the message with "Undo". A skip is not saved (Story_018, Story_050). */
+  /** Shows the next game and the message with "Undo". A skip is not saved (Story_018, Story_049). */
   function skipGame() {
     if (game === undefined) {
       return;
@@ -151,7 +151,7 @@ export default function DiscoverScreen() {
     }
   }
 
-  /** Takes back the last like or the last skip. When removing the like fails the like stays and the user sees a message (Story_019, Story_050). */
+  /** Takes back the last like or the last skip. When removing the like fails the like stays and the user sees a message (Story_019, Story_049). */
   async function undoLast() {
     if (lastAction === undefined) {
       return;

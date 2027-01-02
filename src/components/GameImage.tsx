@@ -19,8 +19,8 @@ interface GameImageProps {
 }
 
 /**
- * Shows the image of a game in its own shape, kept between a tall and a wide limit (at most 260 high, so on a wide screen the buttons stay in view) (Story_038).
- * The whole image is shown, nothing is cut off. When the image is very tall, it is centred and the sides stay in the plain background colour, also on Android where the box gets narrower than the card (Story_040).
+ * Shows the image of a game in its own shape, kept between a tall and a wide limit (at most 260 high, so on a wide screen the buttons stay in view) (Story_037).
+ * The whole image is shown, nothing is cut off. When the image is very tall, it is centred and the sides stay in the plain background colour, also on Android where the box gets narrower than the card (Story_039).
  * Uses the image stored in the app first, then the link from the database (a link gets a wide shape). Without both, or when the link cannot be loaded, it shows a block with the first letter of the title.
  */
 export function GameImage({ title, imageUrl, maxHeight = DEFAULT_MAX_HEIGHT }: GameImageProps) {

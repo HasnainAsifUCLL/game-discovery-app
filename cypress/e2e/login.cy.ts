@@ -94,7 +94,7 @@ describe('Login and account', () => {
     cy.contains('Your session has expired').should('not.exist');
   });
 
-  it('TC-45: rejects a name of more than 50 characters on the register screen', () => {
+  it('TC-44: rejects a name of more than 50 characters on the register screen', () => {
     cy.visit('/register');
     cy.tid('name-input').type('a'.repeat(51));
     cy.tid('email-input').type('long.name@gamediscovery.com');

@@ -10,7 +10,7 @@ interface CardProps {
   flush?: boolean;
 }
 
-/** With flush the content runs to the edges of the card (no padding), for a picture that fills the top of the card (Story_040). */
+/** With flush the content runs to the edges of the card (no padding), for a picture that fills the top of the card (Story_039). */
 export function Card({ children, onPress, accessibilityLabel, flush = false }: CardProps) {
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);
