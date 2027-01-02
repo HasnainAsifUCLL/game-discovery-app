@@ -7,4 +7,3 @@
 ## Actions for the developer (not questions)
 
 - Run `git config core.hooksPath .githooks` once, so the pre-commit hook is on.
-- Check every screen with TalkBack on the phone (TC-62).

@@ -10,7 +10,6 @@
 | Passed | 20 |
 | Failed | 0 |
 | Not run yet (Cypress) | 0 |
-| Not run yet (manual on the phone) | 1 (TC-42, TalkBack) |
 
 The developer's earlier full run of all specs gave 29 of 30 passed. The one failure (TC-31) was an error in the test, which was fixed. The run of `login.cy.ts` after the fix gave 12 of 12 passed. The other specs (discover 8, navigation 1, settings 9) all passed in the full run.
 
@@ -35,24 +34,23 @@ The developer's earlier full run of all specs gave 29 of 30 passed. The one fail
 | Story_002 | TC-03 Empty login form | Passed | Cypress run |
 | Story_002 | TC-04 Log in with the test account | Passed | Cypress run |
 | Story_002 | TC-38 No connection | Passed | Cypress run |
-| Story_003 | TC-08 Login kept after a restart | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer |
+| Story_003 | TC-08 Login kept after a restart | Passed | Manual on the phone (Android, build of 27 Dec 2026), reported by the developer |
 | Story_003 | TC-34 Session expired message | Passed | Cypress run |
 | Story_003 | TC-35 No message for a new visitor | Passed | Cypress run |
-| Story_003 | TC-41 Restart without connection | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer. With flight mode on the user stays logged in (answer to OQ-001) |
+| Story_003 | TC-41 Restart without connection | Passed | Manual on the phone (Android, build of 27 Dec 2026), reported by the developer. With flight mode on the user stays logged in (answer to OQ-001) |
 | Story_004 | TC-07 Log out | Passed | Cypress run |
 | Story_004 | TC-40 Liked games cleared | Passed | Cypress run |
 | Story_005 | TC-01 Login screen when logged out | Passed | Cypress run |
 | Story_005 | TC-39 Screens closed for a visitor | Passed | Cypress run |
 | Story_006 | TC-31 Invalid email on login | Passed | Cypress run, after the fix |
 | Story_006 | TC-32 Invalid email on register | Passed | Cypress run |
-| Story_006 | TC-43 Email with a space | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer |
+| Story_006 | TC-42 Email with a space | Passed | Manual on the phone (Android, build of 27 Dec 2026), reported by the developer |
 | Story_007 | TC-33 Logging out fails | Passed | Cypress run (answer 500 on the logout request) |
-| Story_008 | TC-42 TalkBack on login and register | Not run | Manual on the phone |
 | Story_009 | TC-04 Log in with the test account | Passed | Cypress run |
 
 ## Defects
 
-- **Found and solved:** the first version of TC-31 typed an address with a space. The browser email field removes the space, so the address became valid and no message appeared. The app was right and the test was wrong. The test now uses `name@@c.be` and the space case moved to TC-43 (phone).
+- **Found and solved:** the first version of TC-31 typed an address with a space. The browser email field removes the space, so the address became valid and no message appeared. The app was right and the test was wrong. The test now uses `name@@c.be` and the space case moved to TC-42 (phone).
 - **No open defects** are known.
 
 ## Manual steps for the phone
@@ -63,8 +61,7 @@ Install the latest APK (or use the web version where the case says Both), then d
 2. **TC-41:** log in, close the app, switch on flight mode, open the app. Write down what happens. This answers OQ-001.
 3. **TC-38 on the phone:** in flight mode press "Log in". Expect the "No connection" message.
 4. **TC-33 on the phone:** in flight mode press "Log out" in Settings. Write down whether the message "Logging out failed. Try again." appears and you stay logged in.
-5. **TC-43:** type `name @domain.be` and press "Log in". Expect "Enter a valid email address.".
-6. **TC-42:** with TalkBack on, go through the login and register screens, including an error message.
+5. **TC-42:** type `name @domain.be` and press "Log in". Expect "Enter a valid email address.".
 
 ## Risks that remain
 

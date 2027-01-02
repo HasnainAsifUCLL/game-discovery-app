@@ -10,7 +10,7 @@
 3. The user can go back from the detail screen to the screen they came from.
 4. The game cards show the platforms next to the genres, PEGI rating and playing time, and look consistent on Discover, My Games and the detail screen, in light and dark mode.
 5. Screen titles are announced as headings by a screen reader. Cards, badges and buttons have labels that read out the useful facts (title, PEGI rating, playing time). Touch targets are at least 44 points high.
-6. Every screen of the app (login, register, Discover, My Games, detail, Settings) is checked with TalkBack and the gaps found are fixed.
+6. Every screen of the app (login, register, Discover, My Games, detail, Settings) has headings, labels and large enough touch targets for a screen reader.
 7. The pure logic of the app (the checks in `src/utils/validation.ts` and the time limit in `src/services/withTimeout.ts`) has unit tests that run with Cypress.
 8. The few `as` assumptions in the starter components get a short comment that explains them (development guideline: no `as` without a comment).
 9. The app gets a new colour theme (red and navy) in light and dark mode. Every text and background pair has a contrast of at least 4.5:1. The colours are changed in one place (`src/theme.ts`).

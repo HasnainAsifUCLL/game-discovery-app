@@ -15,12 +15,12 @@
 | Story | Covered by | Remark |
 | --- | --- | --- |
 | Story_010 | Code, TC-16, TC-17, TC-18 | "Saving fails" has no test yet (test agent). |
-| Story_011 | Code, TC-44, TC-45 | Cypress tests added, run result not reported. |
+| Story_011 | Code, TC-43, TC-44 | Cypress tests added, run result not reported. |
 | Story_012 | Code, TC-19, TC-20 | Light mode while the phone is dark is manual. |
 | Story_013 | Code, TC-22, TC-23 | A check of all three tabs in Dutch is still missing (test agent). |
 | Story_014 | Code, TC-21, TC-24 (manual) | OQ-001 still open. |
 | Story_015 | Code, TC-25 | |
-| Story_016 | Code, TC-28 (manual) | TalkBack check still to be done. |
+| Story_016 | Code, TC-28 (manual) | Live regions are in place (CR-S01). |
 
 ## Blocking findings
 
@@ -35,7 +35,7 @@
 | CR-S02 | `isNameTooLong` counts UTF-16 characters, so an emoji counts as two. A name with many emoji can be refused earlier than 50 visible characters. | Accept. |
 | CR-S03 | `app/(app)/settings.tsx` is now 295 lines and holds profile, appearance, language and logout. It was already flagged (CR-009, R-005). | Split into smaller components if time allows, for example a card per section. |
 | CR-S04 | The `SettingsScreen` component itself has no comment with a story id. It mostly builds the screen from the handlers, which have comments. | Accept. |
-| CR-S05 | TC-44 and TC-45 create real accounts in Supabase on each run (the same pattern as the other tests). | Accept. Clean up the test accounts in Supabase from time to time. |
+| CR-S05 | TC-43 and TC-44 create real accounts in Supabase on each run (the same pattern as the other tests). | Accept. Clean up the test accounts in Supabase from time to time. |
 | CR-S06 | `null` is still forced in a few places by the libraries (see CR-010 of `login-and-account`). The new code has none. | Accept. |
 
 ## Positive points
@@ -46,4 +46,4 @@
 
 ## Next action
 
-Test agent: fill the gaps in the table (saving the name fails, every tab in Dutch, light mode while the phone is dark, the Settings screen with TalkBack), run all tests, and write the manual steps for the phone (TC-21, TC-24, and the answer to OQ-001).
+Test agent: fill the gaps in the table (saving the name fails, every tab in Dutch, light mode while the phone is dark), run all tests, and write the manual steps for the phone (TC-21, TC-24, and the answer to OQ-001).

@@ -3,7 +3,7 @@
 > Sources: `requirements.md`, `analysis.md`, `analysis-open-questions.md`, `.adf/architecture/architecture.md` (section 13) and ADR006, `.adf/project-context.md`.
 > Story numbers continue after the stories of `settings-and-profile` (Story_010 to Story_016), so a story id in the code points to one story only.
 > Stories 017, 018, 020, 021, 022 and 028 describe behaviour that is already built. Stories 019, 023, 024, 025, 026 and 027 need a code change (likes per user).
-> Existing test cases are `TC-09` to `TC-15`, `TC-29` and `TC-30` in `TESTPLAN.md`. New cases are `TC-40` (changed) and `TC-48` to `TC-53`.
+> Existing test cases are `TC-09` to `TC-15`, `TC-29` and `TC-30` in `TESTPLAN.md`. New cases are `TC-40` (changed) and `TC-47` to `TC-52`.
 
 ## Epic 1: Discover
 
@@ -50,7 +50,7 @@ Source requirements: requirements 1 to 5.
   3. Given saving the like fails, then I see "Could not save your like. Try again.", the same game stays and nothing is added to My Games.
   4. Given undoing fails, then the like stays and I see "Could not undo your like. Try again."
   5. These messages are announced by a screen reader and exist in English and Dutch.
-- **Test scenarios:** like saves the game (TC-11, Cypress); undo (TC-29, Cypress); saving fails (TC-49, Cypress with a failing request).
+- **Test scenarios:** like saves the game (TC-11, Cypress); undo (TC-29, Cypress); saving fails (TC-48, Cypress with a failing request).
 - **Regression suite:** Yes.
 - **Requirement:** requirements 2, 3 and 7. Analysis: CAP-003, CAP-004, BR-GAM-003, AF-GAM-004 to 006, DEC-002.
 - **Code change:** the like is saved in the database first; error messages are new.
@@ -79,7 +79,7 @@ Source requirements: requirements 1 to 5.
   2. Given I press "Try again", then the games are loaded again.
   3. Given the app runs, then a badge shows whether the database is online. The badge follows the loading of the games: "offline" after a failed load and "online" after a successful one, also after "Try again".
   4. Given loading takes longer than 10 seconds, then the user sees "Could not load games" and "Try again" and not a spinner that never stops.
-- **Test scenarios:** Discover without internet (TC-13, manual on the phone); badge after a failed load (TC-54, Cypress); loading takes too long (TC-55, Cypress).
+- **Test scenarios:** Discover without internet (TC-13, manual on the phone); badge after a failed load (TC-53, Cypress); loading takes too long (TC-54, Cypress).
 - **Regression suite:** No (manual).
 - **Requirement:** requirement 5. Analysis: AF-GAM-001.
 - **Out of scope:** none.
@@ -98,7 +98,7 @@ Source requirements: requirements 6 and 7.
 - **Acceptance criteria:**
   1. Given I liked games, then My Games shows them as cards, the newest like first.
   2. Given I liked no games, then I see "No games yet" with an explanation.
-- **Test scenarios:** empty at first (TC-14, Cypress); a liked game appears (TC-15, Cypress); newest first (TC-52, manual).
+- **Test scenarios:** empty at first (TC-14, Cypress); a liked game appears (TC-15, Cypress); newest first (TC-51, manual).
 - **Regression suite:** Yes.
 - **Requirement:** requirement 6. Analysis: CAP-005, BR-GAM-004, DEC-005.
 - **Out of scope:** collections.
@@ -112,7 +112,7 @@ Source requirements: requirements 6 and 7.
   1. Given a game is in My Games, when I press "Remove", then it leaves My Games and the like is removed in the database.
   2. Given removing fails, then the game stays and I see "Could not remove the game. Try again."
   3. The message is announced by a screen reader and exists in English and Dutch.
-- **Test scenarios:** remove a game (TC-30, Cypress); removing fails (TC-50, Cypress with a failing request).
+- **Test scenarios:** remove a game (TC-30, Cypress); removing fails (TC-49, Cypress with a failing request).
 - **Regression suite:** Yes.
 - **Requirement:** requirement 6. Analysis: CAP-006, AF-GAM-009, DEC-002.
 - **Code change:** the like is removed in the database first; the error message is new.
@@ -133,7 +133,7 @@ Source requirements: requirement 7.
   2. Given I like a game that is already liked, then it counts as saved and there is no error.
   3. Given I remove a like, then it is removed from the table.
   4. The database only returns and changes the likes of the logged in user.
-- **Test scenarios:** the likes stay after a refresh and after logging in again (TC-48, Cypress); likes after a restart and on another phone (TC-53, manual).
+- **Test scenarios:** the likes stay after a refresh and after logging in again (TC-47, Cypress); likes after a restart and on another phone (TC-52, manual).
 - **Regression suite:** Yes.
 - **Requirement:** requirement 7. Analysis: CAP-007, INV-GAM-002, INV-GAM-003, DEC-001.
 - **Code change:** new table `liked_games` (created in the Supabase SQL editor) and new service `likedGamesService.ts`.
@@ -147,7 +147,7 @@ Source requirements: requirement 7.
   1. Given I log in, register or the app restores my session, then my likes are loaded.
   2. Given the likes are loading, then Discover and My Games show a spinner.
   3. Given the likes are loaded, then Discover does not show liked games.
-- **Test scenarios:** likes after a refresh (TC-48, Cypress).
+- **Test scenarios:** likes after a refresh (TC-47, Cypress).
 - **Regression suite:** Yes.
 - **Requirement:** requirement 7. Analysis: BR-GAM-005, BR-GAM-006, DEC-003.
 - **Code change:** `useAuthStore` starts the load; the screens wait for it.
@@ -175,7 +175,7 @@ Source requirements: requirement 7.
   1. Given the likes cannot be loaded, then My Games shows "Could not load your games" and a "Try again" button.
   2. Given the likes cannot be loaded, then Discover still shows games.
   3. Given I press "Try again", then the likes are loaded again.
-- **Test scenarios:** the likes cannot be loaded and the user tries again (TC-51, Cypress with a failing request).
+- **Test scenarios:** the likes cannot be loaded and the user tries again (TC-50, Cypress with a failing request).
 - **Regression suite:** Yes.
 - **Requirement:** requirement 7. Analysis: CAP-008, BR-GAM-007, AF-GAM-008, DEC-003.
 - **Code change:** error state in the store and in My Games.
@@ -194,7 +194,7 @@ Source requirements: requirements 8 and 9.
   1. All texts of both screens, including the new messages, exist in English and Dutch.
   2. Both screens are readable in light and dark mode.
   3. Buttons have a label and messages that appear are announced by a screen reader.
-- **Test scenarios:** every tab in Dutch (TC-47, Cypress); consistent look in light and dark (TC-28, manual); TalkBack on both screens (manual).
-- **Regression suite:** Partly.
+- **Test scenarios:** every tab in Dutch (TC-46, Cypress); consistent look in light and dark (TC-28, manual).
+- **Regression suite:** Yes.
 - **Requirement:** requirements 8 and 9. Analysis: NFR-ACC-001, NFR-LOC-001, NFR-USE-001.
 - **Out of scope:** none.

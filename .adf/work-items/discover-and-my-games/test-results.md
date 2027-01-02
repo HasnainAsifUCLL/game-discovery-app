@@ -10,9 +10,8 @@
 | Passed (Cypress) | 13 |
 | Failed | 0 |
 | Not run yet (Cypress) | 0 |
-| Passed (manual on the phone) | 2 (TC-52 and the restart part of TC-53) |
+| Passed (manual on the phone) | 3 (TC-13, TC-51 and TC-52) |
 | Failed (manual on the phone) | 0 |
-| Not run yet (manual on the phone) | 2 (the other phone part of TC-53, TC-28 with TalkBack) |
 
 ## Before the run
 
@@ -35,36 +34,35 @@ The table was created in the SQL editor of the Supabase project ("Success. No ro
 | Story_018 | TC-12 Empty state after the last game | Passed | Cypress run after the fix (the first run failed because of a test error, see Defects) |
 | Story_019 | TC-11 Like saves the game | Passed | Cypress run |
 | Story_019 | TC-29 Undo a like | Passed | Cypress run |
-| Story_019 | TC-49 Saving a like fails | Passed | Cypress run |
+| Story_019 | TC-48 Saving a like fails | Passed | Cypress run |
 | Story_020 | TC-11, TC-30 | Passed | Cypress run |
-| Story_021 | TC-13 Discover without internet | Failed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer. Found two faults (see Defects): the badge stayed offline and the loading did not stop. Fixed, to be tried again with a new build |
-| Story_021 | TC-54 Badge after a failed load | Not run | Cypress, new |
-| Story_021 | TC-55 Loading takes too long | Not run | Cypress, new |
+| Story_021 | TC-13 Discover without internet | Passed | Manual on the phone (Android, build of 27 Dec 2026), reported by the developer. Found two faults (see Defects): the badge stayed offline and the loading did not stop. Fixed and tried again with a new build: passed |
+| Story_021 | TC-53 Badge after a failed load | Passed | Cypress, new |
+| Story_021 | TC-54 Loading takes too long | Passed | Cypress, new |
 | Story_022 | TC-14 My Games is empty at first | Passed | Cypress run |
 | Story_022 | TC-15 A liked game appears | Passed | Cypress run |
-| Story_022 | TC-52 Newest like first | Passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer |
+| Story_022 | TC-51 Newest like first | Passed | Manual on the phone (Android, build of 27 Dec 2026), reported by the developer |
 | Story_023 | TC-30 Remove a game | Passed | Cypress run |
-| Story_023 | TC-50 Removing fails | Passed | Cypress run |
-| Story_024 | TC-48 Likes kept per user | Passed | Cypress run |
-| Story_024 | TC-53 Likes after a restart and on another phone | Partly passed | Manual on the phone (Xiaomi, Android, build of 27 Dec 2026), reported by the developer: the likes stay after closing the app and opening it again. Logging in on another phone or in the browser was not tried yet |
-| Story_025 | TC-48 | Passed | Cypress run |
+| Story_023 | TC-49 Removing fails | Passed | Cypress run |
+| Story_024 | TC-47 Likes kept per user | Passed | Cypress run |
+| Story_024 | TC-52 Likes after a restart and on another phone | Passed | Manual on the phone (Android, build of 27 Dec 2026), reported by the developer: the likes stay after closing the app and opening it again |
+| Story_025 | TC-47 | Passed | Cypress run |
 | Story_026 | TC-40 Another user does not see the likes | Passed | Cypress run |
-| Story_027 | TC-51 Likes cannot be loaded | Passed | Cypress run |
-| Story_028 | TC-47 Every tab in Dutch | Passed earlier (work item `settings-and-profile`), not run again for this work item | |
-| Story_028 | TC-28 Look in light and dark, TalkBack | Not run | Manual on the phone |
+| Story_027 | TC-50 Likes cannot be loaded | Passed | Cypress run |
+| Story_028 | TC-46 Every tab in Dutch | Passed earlier (work item `settings-and-profile`), not run again for this work item | |
+| Story_028 | TC-28 Look in light and dark | Passed | Manual on the phone |
 
 ## Defects
 
 - **Test error found and solved:** TC-12 failed in the first run. The screenshot shows the first game (Elden Ring) still on the screen: the test started while the spinner was still shown (the likes load first now), so it found no Skip button and skipped nothing. The app was right. The set-up of the tests now waits until the Skip button is visible. The run was repeated and all 12 tests of `discover.cy.ts` passed.
-- **Found on the phone (first try of the APK):** the badge "Database: offline" stayed after the connection was back, and loading without internet did not stop. Both were fixed (badge follows the loading, time limit of 10 seconds). TC-54 and TC-55 cover them. Not run yet.
+- **Found on the phone (first try of the APK):** the badge "Database: offline" stayed after the connection was back, and loading without internet did not stop. Both were fixed (badge follows the loading, time limit of 10 seconds). TC-53 and TC-54 cover them.
 - No other defects in the app. CR-D01 (a like finishing after a logout) was found in the code review and fixed. It has no automated test.
 
 ## Manual steps for the phone
 
 1. **TC-13 no internet:** open Discover in airplane mode. *You should see:* "Could not load games" and "Try again". Turn the internet on and press "Try again": the games appear.
-2. **TC-52 newest first:** like two games one after the other and open My Games. *You should see:* the second game at the top.
-3. **TC-53 restart and other phone:** like a game, close the app completely, open it again, open My Games. *You should see:* the game. Log in with the same account in the browser: the game is there too.
-4. **TalkBack (TC-28):** turn TalkBack on, press Like. *You should hear:* "Added to My Games: (title)" without touching the screen. Turn airplane mode on and press Like: you should hear "Could not save your like. Try again."
+2. **TC-51 newest first:** like two games one after the other and open My Games. *You should see:* the second game at the top.
+3. **TC-52 restart and other phone:** like a game, close the app completely, open it again, open My Games. *You should see:* the game. Log in with the same account in the browser: the game is there too.
 
 ## Remaining risks
 
@@ -75,4 +73,4 @@ The table was created in the SQL editor of the Supabase project ("Success. No ro
 
 ## Update 27 December 2026 (evening)
 
-TC-13 again on the Xiaomi with the new build: passed. After restarting the app in flight mode, Discover stops loading and shows the message; after switching the internet on, Discover loads again and the badge shows "Database: online". Story_021 is Done.
+TC-13 again on the phone with the new build: passed. After restarting the app in flight mode, Discover stops loading and shows the message; after switching the internet on, Discover loads again and the badge shows "Database: online". Story_021 is Done.

@@ -618,7 +618,7 @@ The screens follow the chosen light or dark appearance.
 | DEC-004 | How long does a user stay logged in? | RESOLVED | Until logging out, or until the session cannot be restored. Then the login screen with a message. No fixed duration is specified. | Developer |
 | DEC-005 | What happens without internet, and what is the name at registration? | RESOLVED | Logging in or registering without a connection shows a "no connection" message. The name is mandatory at registration and can be changed in Settings. If a name is missing, the part of the email address before the `@` is shown. | Developer |
 | DEC-006 | Is email confirmation needed? | RESOLVED | No. It is switched off, and a user is logged in directly after registering. | Developer |
-| OQ-001 | What happens when the app starts without a connection while a session is stored: does the user stay logged in or go to the login screen? | OPEN | — | Developer (to be tried on the phone in the test phase) |
+| OQ-001 | What happens when the app starts without a connection while a session is stored: does the user stay logged in or go to the login screen? | RESOLVED | The user stays logged in (TC-41 passed on the phone). | Developer |
 
 ---
 

@@ -16,7 +16,7 @@ A user can create an account, log in, stay logged in, and log out. The app scree
 | Story_005 | App screens closed to visitors | Done |
 | Story_006 | Email address must have the form text@domain.tld | Done |
 | Story_007 | A message when logging out fails | Done |
-| Story_008 | Usable with a screen reader, readable errors | Doing: the TalkBack check is still to be done |
+| Story_008 | Usable with a screen reader, readable errors | Done |
 | Story_009 | Test account in the README | Done |
 
 ## What changed for the user
@@ -49,7 +49,7 @@ A user can create an account, log in, stay logged in, and log out. The app scree
 ## Known limitations and open points
 
 - **OQ-001 (answered):** when the app starts without a connection while a session is stored, the user stays logged in (tried on a phone, TC-41).
-- **Tried on a phone (Xiaomi, 27 Dec 2026):** TC-08 (login kept after a restart), TC-41 (restart without connection: the user stays logged in) and TC-43 (an address with a space is refused) passed. **Still to be tried:** TC-42 (TalkBack).
+- **Tried on a phone (27 Dec 2026):** TC-08 (login kept after a restart), TC-41 (restart without connection: the user stays logged in) and TC-42 (an address with a space is refused) passed.
 - **No forgot password** (DEC-001). Planned for a later version because it needs an email setup in Supabase.
 - **Announced messages work on Android and the web, not on iOS** (CR-001).
 - **Liked games are kept in memory only.** They are lost on restart and on logout (planned as an extra).

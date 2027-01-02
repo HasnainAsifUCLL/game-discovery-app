@@ -195,7 +195,7 @@ Inputs: `.adf/work-items/discover-and-my-games/analysis.md`. The building blocks
 - `SwipeableCard` (new component): wraps the card on Discover with `PanResponder` and `Animated` (no extra package). It only reacts to a mostly horizontal movement, so vertical scrolling works. A swipe calls the same functions as the buttons.
 - `Screen` gets `scrollToTopKey`, so the page goes back to the top when the next game is shown.
 - Data: new optional column `games.image_url` (text), added by hand in the Supabase SQL editor. `Game.imageUrl` is optional (no `null` in the app). A new game gets a stored image only when it is added to `gameImages.ts`. The existing read rule of `games` covers the column. R-012: the column must exist before the new app is used, because the app asks for it when it loads the games. R-013: a link in `image_url` points to a picture on another website, so it can disappear; the stored image or the coloured block is the fallback. R-014: the stored images are tied to the ids 1, 2 and 3 of the database.
-- A swipe cannot be tested well with Cypress, so it is a manual test on the phone (TC-66).
+- A swipe cannot be tested well with Cypress, so it is a manual test on the phone (TC-64).
 
 ## 15. More games and preferences (work item `more-games-and-preferences`)
 

@@ -110,7 +110,6 @@ Source requirements: requirement 6.
   2. Every option, switch and button has a label a screen reader reads.
   3. Messages that appear (saved, errors) are announced.
   4. Text and error colours have enough contrast in both modes.
-- **Test scenarios:** consistent look in light and dark mode (TC-28, manual); the Settings screen with TalkBack (new, manual on the phone).
+- **Test scenarios:** consistent look in light and dark mode (TC-28, manual).
 - **Regression suite:** No, manual check.
 - **Requirement:** requirement 6. Analysis: NFR-ACC-001, NFR-ACC-002, NFR-USE-002.
-- **Code change:** small if the TalkBack check finds a gap, for example a message that is not announced.

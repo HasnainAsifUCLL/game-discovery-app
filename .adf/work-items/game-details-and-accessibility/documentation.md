@@ -16,12 +16,12 @@
 
 ## How to test
 
-See `TESTPLAN.md`, section 7 (TC-56 to TC-60) and section 8 (TC-61 to TC-68).
+See `TESTPLAN.md`, section 7 (TC-55 to TC-59) and section 8 (TC-60 to TC-66).
 
 ## Known limits
 
 - The detail screen is read only.
 - A new game only gets a stored image when it is added to `src/assets/gameImages.ts`. As a second choice the link in `games.image_url` is used.
-- A swipe is tested by hand (TC-66), not with Cypress.
+- A swipe is tested by hand (TC-64), not with Cypress.
 - The E2E tests are not part of the hook (they need `npm run web`).
-- Tested on one Android phone (Xiaomi). iOS is not tested.
+- Tested on one Android phone. iOS is not tested.

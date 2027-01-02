@@ -16,27 +16,29 @@
 
 **In scope (final app):**
 - Login, registration and logout with email and password. All screens except login and register require a logged-in user. The session is restored when the app restarts.
-- Discover: one game at a time with Skip and Like, a message after a Like with Undo, and an empty state when all games are shown.
+- Discover: one game at a time with Skip and Like (buttons and swiping), a message after Skip or Like with Undo, an empty state when all games are shown, an age limit and a genre filter, and recommendations from the likes with the reason on the card. A detail screen shows images, platforms, the full description, the PEGI rating and the playing time. The likes are stored per user in the database.
 - My Games: the liked games, with a Remove button.
-- Settings: profile (email, name), appearance (system, light, dark), language (system, English, Dutch), reset settings, logout.
-- One native feature: settings takeover (the app follows the phone's dark mode and language).
+- Profile: initials or profile picture, name, email, statistics (games liked, favourite genre, highest PEGI) and the last liked games. Settings opens from the profile.
+- Who the games are for: games for myself or for a child of a chosen age (3 to 17), asked at the start and changeable from Discover and the profile. It sets the age limit.
+- Settings: name, appearance (system, light, dark), language (system, English, Dutch), age limit, reset settings, logout.
+- Two native features: settings takeover (the app follows the phone's dark mode and language) and the profile picture with the camera or the gallery (`expo-image-picker`).
 
-**Out of scope for now:** People, Chats, recommendations, collections inside My Games, swipe, screenshots per game, forgot-password, real game cover images. Optional extras are planned after the required work: detail screen, likes saved per user, nicer cards, genre filter.
+**Out of scope:** People, Chats, collections inside My Games, recommendations from tags and playing time, screenshots and gameplay per game, forgot-password, notifications, iOS.
 
 **Known limitations:**
-- Liked games are only kept in memory, so they are lost on restart and on logout.
-- The route `app/(app)/details/[id].tsx` is still the placeholder of the starter.
+- The age limit, the answer to the question who the games are for, and the profile picture are kept on the phone, not in the account.
+- The recommendations only look at the genres of the liked games.
 - The catalogue is a Supabase table `games` filled by the developer. An external source may replace it later.
 
 ## Technical context
 
-**Stack:** Expo SDK 52, React Native 0.76, React 18, TypeScript, expo-router (file-based routing), zustand (state), Supabase (database and authentication), react-native-svg (icons), expo-secure-store, expo-sqlite. Web target through react-native-web (the PWA). Storybook for the UI primitives, Cypress for end-to-end tests.
+**Stack:** Expo SDK 52, React Native 0.76, React 18, TypeScript, expo-router (file-based routing), zustand (state), Supabase (database and authentication), react-native-svg (icons), expo-secure-store, expo-sqlite, expo-image-picker, expo-file-system. Web target through react-native-web (the PWA). Storybook for the UI primitives, Cypress for end-to-end tests.
 
 **Architecture:**
-- `app/`: screens and routing. `(app)` holds the three tabs (Discover, My Games, Settings). `login.tsx` and `register.tsx` are outside the tabs. The tab layout redirects to login when the user is not authenticated.
+- `app/`: screens and routing. `(app)` holds the three tabs (My Games, Discover, Profile). `settings.tsx`, `setup.tsx` and `details/[id].tsx` are hidden tab routes. `login.tsx` and `register.tsx` are outside the tabs. The tab layout redirects to login when the user is not authenticated.
 - `src/components/primitives/`: base components (Text, Card, Badge, Radio, Checkbox, Icon, ...) with Storybook stories. UI is built from these.
 - `src/services/`: all data access (Supabase, auth, storage). No API calls in components.
-- `src/state/`: zustand stores (`useAuthStore`, `useGameStore`, `useSettingsStore`).
+- `src/state/`: zustand stores (`useAuthStore`, `useGameStore`, `useSettingsStore`, `usePhotoStore`, ...).
 - `src/hooks/`: `useColors` (theme) and `useTranslation` (English and Dutch, `src/i18n/translations.ts`).
 - Platform-specific files use the `.native.ts` suffix (`authStorage`, `settingsStorage`); the plain `.ts` file is the web version.
 
@@ -53,10 +55,10 @@
 **Build and release:** Android APK built in the cloud with EAS (`npx eas-cli build --platform android --profile preview`). Android package `be.ucll.gamediscovery`, Expo owner `hasnainasif`. The Supabase values for cloud builds are set as EAS environment variables. Versioning follows semantic versioning with release notes. The web version is built with `npx expo export -p web` and deployed from `main` on Vercel.
 
 **Testing:**
-- `TESTPLAN.md` contains 35 test cases (TC-01 to TC-30), each marked with where it is tested (web, phone, both) and whether Cypress covers it. The test account is described there.
-- Cypress end-to-end tests in `cypress/e2e` (25 tests) run against `http://localhost:8081` (`npm run web` first).
-- Manual tests on the phone for tab icons and persistent login.
-- No unit tests. User testing with 2 or 3 people on the final APK is planned.
+- `TESTPLAN.md` contains 93 test cases (numbered TC-01 to TC-93), each marked with where it is tested (web, phone, both) and whether Cypress covers it. The test account is described there.
+- Cypress end-to-end tests in `cypress/e2e` (67 tests) run against `http://localhost:8081` (`npm run web` first).
+- Manual tests on the phone for tab icons, persistent login, following the phone's dark mode and language, and the profile picture (TC-93).
+- 21 unit tests in `cypress/e2e/unit` (no web server needed).
 
 **Security and privacy:** no passwords in chat or code, session tokens in SecureStore, secrets never committed.
 

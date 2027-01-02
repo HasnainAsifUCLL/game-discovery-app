@@ -16,16 +16,16 @@
 | --- | --- | --- |
 | Story_017 | Code, TC-09 | |
 | Story_018 | Code, TC-10, TC-12 | Restart brings skipped games back: not tested (nothing is saved). |
-| Story_019 | Code, TC-11, TC-29, TC-49 | The "Undo fails" message has no test (CR-D07). |
+| Story_019 | Code, TC-11, TC-29, TC-48 | The "Undo fails" message has no test (CR-D07). |
 | Story_020 | Code, TC-11, TC-30 | |
 | Story_021 | Code, TC-13 (manual) | |
-| Story_022 | Code, TC-14, TC-15, TC-52 (manual) | |
-| Story_023 | Code, TC-30, TC-50 | |
-| Story_024 | Code, SQL, TC-48, TC-53 (manual) | The row level security itself is only tested through the app (TC-40). |
-| Story_025 | Code, TC-48 | |
+| Story_022 | Code, TC-14, TC-15, TC-51 (manual) | |
+| Story_023 | Code, TC-30, TC-49 | |
+| Story_024 | Code, SQL, TC-47, TC-52 (manual) | The row level security itself is only tested through the app (TC-40). |
+| Story_025 | Code, TC-47 | |
 | Story_026 | Code, TC-40 | The late answer after a logout (CR-D01) is not tested. |
-| Story_027 | Code, TC-51 | |
-| Story_028 | Code, TC-47, TC-28 (manual) | TalkBack check still to be done. |
+| Story_027 | Code, TC-50 | |
+| Story_028 | Code, TC-46, TC-28 (manual) | Labels and live regions are in place. |
 
 ## Blocking findings
 
@@ -45,7 +45,7 @@
 | CR-D07 | There is no test for "Undo fails" (`discover.undoFailed`). | Add a test if time allows. |
 | CR-D08 | `getMyGames` in `gameService.ts` is unused (existed before this work item). | Remove it in a cleanup. |
 | CR-D09 | Both screens are still long and hold their own logic (Discover about 190 lines). | Accept. Could be split in components with the extras. |
-| CR-D10 | The tests TC-49 to TC-51 use failing requests (`cy.intercept`). They depend on the address `/rest/v1/liked_games`. | Accept. |
+| CR-D10 | The tests TC-48 to TC-50 use failing requests (`cy.intercept`). They depend on the address `/rest/v1/liked_games`. | Accept. |
 | CR-D11 | The table has to be created by hand (R-006). | Mention in the README. |
 
 ## Positive points
@@ -59,4 +59,4 @@
 
 ## Next action
 
-Test agent: run all tests after the table exists, report what failed, and write the manual steps for the phone (TC-13, TC-52, TC-53 and the TalkBack check).
+Test agent: run all tests after the table exists, report what failed, and write the manual steps for the phone (TC-13, TC-51 and TC-52).

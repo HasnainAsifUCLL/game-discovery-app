@@ -226,7 +226,7 @@ The output is written to `dist/` and is hosted on Vercel (branch `main`).
 <!-- TESTING -->
 ## Testing
 
-* **Test plan:** [TESTPLAN.md](TESTPLAN.md) has step-by-step validation criteria for every feature (TC-01 to TC-95), with where to test (web, phone) and what should happen.
+* **Test plan:** [TESTPLAN.md](TESTPLAN.md) has step-by-step validation criteria for every feature (TC-01 to TC-93), with where to test (web, phone) and what should happen.
 * **End-to-end tests (Cypress):** `cypress/e2e` has 67 tests (login, Discover and My Games, game details, settings, profile, who the games are for, preferences and recommendations, navigation). Start `npm run web` in one terminal and run `npx cypress run` in another.
 * **Unit tests (Cypress):** `cypress/e2e/unit` has 16 tests for the email and name checks, the time limit of requests, the age and genre filter, the recommendations and the Dutch texts. Run `npm run unit`.
 * **Before every commit:** a pre-commit hook runs the unit tests. Switch it on once with `git config core.hooksPath .githooks`.
@@ -326,7 +326,7 @@ The last four features are outside the scope of the final assignment.
 
 Version numbers follow semantic versioning.
 
-* Android app (APK) with Discover, My Games, game details and Settings. 15 games with images.
+* Android app (APK) with Discover, My Games, Profile, game details and Settings. 15 games with images.
 * Login and registration with Supabase. The login is kept after a restart, also without internet.
 * Likes are stored per user in the database.
 * An age limit in Settings, a genre filter on Discover, and recommendations from your likes with the reason on the card.
@@ -347,7 +347,7 @@ Version numbers follow semantic versioning.
 <!-- KNOWN LIMITS -->
 ## Known limits
 
-* The app is tested on Android (one Xiaomi phone). iOS is not tested.
+* The app is tested on Android (one Android phone). iOS is not tested.
 * Loading games and saving a like need an internet connection. Without it the app shows a message and a *Try again* button. Games that are already on the screen stay there when the connection drops, but after closing the app without internet there are no games and My Games is empty. Skipping works without internet; liking does not.
 * A new game in the database only gets a stored image when it is added in `src/assets/gameImages.ts`. A link in the column `image_url` is used as a second choice.
 * The recommendations only look at the genres of the games you liked. With few likes the order hardly changes.

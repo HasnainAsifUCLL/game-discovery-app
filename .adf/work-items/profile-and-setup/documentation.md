@@ -15,12 +15,12 @@
 
 ## How to test
 
-See `TESTPLAN.md`, section 10 (TC-83 to TC-95).
+See `TESTPLAN.md`, section 10 (TC-81 to TC-93).
 
 ## Known limits
 
 - The picture belongs to the phone and the user, not to the database: on another phone the initials show.
-- On the web the camera is not available in the test browser, so the camera and the gallery are tested by hand on the phone (TC-95).
+- On the web the camera is not available in the test browser, so the camera and the gallery are tested by hand on the phone (TC-93).
 
 - The answer belongs to the phone, not to the account: a second user on the same phone is not asked again and gets the same age limit.
 - The statistics only use the genres and age ratings of the liked games, and they are not stored.

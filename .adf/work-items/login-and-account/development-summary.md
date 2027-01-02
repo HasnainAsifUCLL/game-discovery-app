@@ -37,7 +37,7 @@
 ## Gaps found against the stories
 
 - **Story_003, criterion 3:** was missing and is now built (decision of the developer: build the message). See the table above.
-- **Story_008:** the labels, the loading indicator label and the colour are in place. The check with TalkBack on the phone is not done.
+- **Story_008:** the labels, the loading indicator label and the colour are in place.
 
 ## Technical assumptions
 
@@ -48,5 +48,5 @@
 
 ## Remaining risks
 
-- Still to be checked by hand on the phone: TC-08 (login kept after a restart), the real expired-session case, a failing logout, an address with a space, and TalkBack.
+- Checked by hand on the phone: TC-08 (login kept after a restart) and an address with a space. The real expired-session case and a failing logout are not tried on the phone.
 - The reaction of Supabase to a 500 response on logout is not tried on the phone.

@@ -9,8 +9,8 @@
 | 5 | Story_021 | Catalogue cannot be loaded | Discover | Done |
 | 6 | Story_022 | Show the liked games, newest first | My Games | Done |
 | 7 | Story_023 | Remove a game | My Games | Done |
-| 8 | Story_024 | Keep the likes per user in the database | Likes per user | Doing |
+| 8 | Story_024 | Keep the likes per user in the database | Likes per user | Done |
 | 9 | Story_025 | Load the likes after login | Likes per user | Done |
 | 10 | Story_026 | Likes of one user are never shown to another | Likes per user | Done |
 | 11 | Story_027 | Likes cannot be loaded | Likes per user | Done |
-| 12 | Story_028 | English, Dutch, light and dark mode, screen reader | Quality of the two screens | Doing |
+| 12 | Story_028 | English, Dutch, light and dark mode, screen reader | Quality of the two screens | Done |

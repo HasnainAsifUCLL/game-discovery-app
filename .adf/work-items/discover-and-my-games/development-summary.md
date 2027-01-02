@@ -10,7 +10,7 @@
 4. Story_025: start loading the likes at login, register and session restore; clear them at logout.
 5. Story_019, 022, 023, 027: show the spinner, the error messages and the "Try again" button on Discover and My Games.
 6. Add the texts in English and Dutch, and the comments with story id on the methods with logic.
-7. Change the Cypress tests and the test plan (a new account per test, new cases TC-48 to TC-53, TC-40 changed).
+7. Change the Cypress tests and the test plan (a new account per test, new cases TC-47 to TC-52, TC-40 changed).
 8. Check with `npx tsc --noEmit`.
 
 ## Changes per story
@@ -31,16 +31,16 @@
 
 ## Tests added or changed
 
-- `cypress/e2e/discover.cy.ts`: every test now starts with a new account (the likes are kept per user and would pile up on the shared test account). New: TC-48 (likes after a refresh and after logging in again), TC-49 (saving fails), TC-50 (removing fails), TC-51 (the likes cannot be loaded, then "Try again").
+- `cypress/e2e/discover.cy.ts`: every test now starts with a new account (the likes are kept per user and would pile up on the shared test account). New: TC-47 (likes after a refresh and after logging in again), TC-48 (saving fails), TC-49 (removing fails), TC-50 (the likes cannot be loaded, then "Try again").
 - `cypress/e2e/login.cy.ts`: TC-40 now checks that a new user does not see the likes of the previous user (before it checked that the likes were gone after logging in again, which is no longer true).
-- `TESTPLAN.md`: TC-40 changed, TC-48 to TC-53 added (TC-52 and TC-53 are manual).
+- `TESTPLAN.md`: TC-40 changed, TC-47 to TC-52 added (TC-51 and TC-52 are manual).
 
 ## Rework after the first phone test (Story_021, Story_027)
 
 The first test of the APK on a phone found two faults:
 - The badge "Database: offline" stayed on screen after the connection was back, because the database was checked only once, when Discover opened. The badge now follows the loading of the games (`app/(app)/index.tsx`). The separate check `checkDatabase` is no longer used by Discover (the service file stays).
 - Without internet the loading did not stop. A request has no time limit by itself. The new `src/services/withTimeout.ts` gives up after 10 seconds with the 'no connection' error. It is used for the games and for the likes (load, add, remove). "Try again" on Discover also loads the likes again when they had failed.
-- New tests: TC-54 and TC-55 in `cypress/e2e/discover.cy.ts` and `TESTPLAN.md`. Not run yet.
+- New tests: TC-53 and TC-54 in `cypress/e2e/discover.cy.ts` and `TESTPLAN.md`.
 - Known limit: a request that was given up after 10 seconds may still have reached the database, so a like can be saved while the app says it failed. After the next load the list is right again.
 
 ## How it was checked
@@ -60,4 +60,4 @@ The first test of the APK on a phone found two faults:
 
 - `game_id` is kept as text (`String(games.id)`), because the type of `games.id` could not be checked from this environment (no network from the shell).
 - Supabase answers a failed request with an error object (it does not throw), so the service turns it into an `Error` that the screens catch.
-- In TC-51 the later `cy.intercept` with `request.continue()` takes precedence over the earlier failing one (the last defined intercept is tried first).
+- In TC-50 the later `cy.intercept` with `request.continue()` takes precedence over the earlier failing one (the last defined intercept is tried first).

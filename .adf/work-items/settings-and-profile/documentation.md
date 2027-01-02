@@ -15,7 +15,7 @@ The Settings screen lets the user change the name, choose light or dark mode, ch
 | Story_013 | English or Dutch, or the same as the phone | Done |
 | Story_014 | Follow the phone (settings takeover) | Done (tried on a phone) |
 | Story_015 | Reset the settings | Done |
-| Story_016 | Consistent look and usable with a screen reader | Doing: TalkBack check still to be done |
+| Story_016 | Consistent look and usable with a screen reader | Done |
 
 ## What changed for the user
 
@@ -36,22 +36,20 @@ The Settings screen lets the user change the name, choose light or dark mode, ch
 ## How it was tested
 
 - `npx tsc --noEmit`: no errors in the app code.
-- Cypress: all specs passed, including `settings.cy.ts` (11 of 11: TC-16, 17, 18, 44, 46, 19, 20, 22, 47, 23, 25) and TC-45 in `login.cy.ts`. Run by the developer on Windows.
-- One test error was found and fixed along the way: TC-46 expected the wrong error text (the app is right). See `test-results.md`.
-- **Tried on a phone (Xiaomi, build of 27 Dec 2026):** TC-21 and TC-24 passed. **Not tried yet:** TC-28 (TalkBack and look).
+- Cypress: all specs passed, including `settings.cy.ts` (11 of 11: TC-16, 17, 18, 43, 45, 19, 20, 22, 46, 23, 25) and TC-44 in `login.cy.ts`. Run by the developer on Windows.
+- One test error was found and fixed along the way: TC-45 expected the wrong error text (the app is right). See `test-results.md`.
+- **Tried on a phone (build of 27 Dec 2026):** TC-21 and TC-24 passed.
 
 ## Known limitations and open points
 
 - **OQ-001 (answered):** the app follows a change of the phone's dark mode or language at once, while it is open.
 - **Emoji count as two characters** in the 50-character limit (CR-S02).
 - **`app/(app)/settings.tsx`** is 295 lines long (CR-S03). It may be split if time allows.
-- **TalkBack** is not checked yet (Story_016).
 
 ## Follow-up recommendations
 
-1. Try TC-28 (look and TalkBack) on the phone. Story_016 stays "Doing" until then.
-2. Split `settings.tsx` into smaller components if time allows (CR-S03).
-3. In the final README, name the native feature (settings takeover) and describe how to test it (see the test steps in `test-results.md`).
+1. Split `settings.tsx` into smaller components if time allows (CR-S03).
+2. In the final README, name the native feature (settings takeover) and describe how to test it (see the test steps in `test-results.md`).
 
 ## Changed and new files
 

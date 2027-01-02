@@ -718,8 +718,8 @@ Both screens work in light and dark mode and are built from the base components.
 | --- | --- | --- | --- | --- |
 | CAP-001, BR-GAM-001, AF-GAM-001, AF-GAM-002 | requirements.md 1, 4, 5 | architecture.md section 13 | — | TESTPLAN.md section 2 |
 | CAP-002, BR-GAM-002, AF-GAM-003, DEC-004 | requirements.md 2, 4 | architecture.md section 13 | — | TESTPLAN.md section 2 |
-| CAP-003, CAP-004, BR-GAM-003, AF-GAM-004 to 006, DEC-002 | requirements.md 2, 3, 7 | architecture.md section 13, ADR006 | — | TESTPLAN.md TC-11, TC-29, TC-49 |
-| CAP-005, CAP-006, BR-GAM-004, AF-GAM-007 to 009, DEC-005 | requirements.md 6, 7 | architecture.md section 13 | — | TESTPLAN.md TC-14, TC-15, TC-30, TC-50, TC-52 |
-| CAP-007, BR-GAM-005, BR-GAM-006, AF-GAM-010, INV-GAM-003, DEC-001, DEC-003 | requirements.md 7 | architecture.md section 13, ADR006 | — | TESTPLAN.md TC-40, TC-48, TC-53 |
-| CAP-008, BR-GAM-007, AF-GAM-008 | requirements.md 7 | architecture.md section 13 | — | TESTPLAN.md TC-51 |
+| CAP-003, CAP-004, BR-GAM-003, AF-GAM-004 to 006, DEC-002 | requirements.md 2, 3, 7 | architecture.md section 13, ADR006 | — | TESTPLAN.md TC-11, TC-29, TC-48 |
+| CAP-005, CAP-006, BR-GAM-004, AF-GAM-007 to 009, DEC-005 | requirements.md 6, 7 | architecture.md section 13 | — | TESTPLAN.md TC-14, TC-15, TC-30, TC-49, TC-51 |
+| CAP-007, BR-GAM-005, BR-GAM-006, AF-GAM-010, INV-GAM-003, DEC-001, DEC-003 | requirements.md 7 | architecture.md section 13, ADR006 | — | TESTPLAN.md TC-40, TC-47, TC-52 |
+| CAP-008, BR-GAM-007, AF-GAM-008 | requirements.md 7 | architecture.md section 13 | — | TESTPLAN.md TC-50 |
 | NFR-ACC-001, NFR-LOC-001, NFR-USE-001 | requirements.md 8, 9 | architecture.md section 3 | — | TESTPLAN.md section 6 |

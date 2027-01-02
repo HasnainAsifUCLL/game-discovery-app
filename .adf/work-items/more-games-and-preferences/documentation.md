@@ -19,11 +19,11 @@
 
 ## How to test
 
-See `TESTPLAN.md`, section 9 (TC-69 to TC-82).
+See `TESTPLAN.md`, section 9 (TC-67 to TC-80).
 
 ## Known limits
 
 - The recommendations only use the genres of the liked games. With few likes the order hardly changes.
 - The age limit belongs to the phone, not to the account: another user on the same phone sees the same limit. Like the dark mode and the language.
-- The swipe, the genre button and the images on the phone are checked by hand (TC-75, TC-76, TC-82).
+- The swipe, the genre button and the images on the phone are checked by hand (TC-73, TC-74, TC-80).
 - The app needs internet for the games and the likes. Games that are already loaded stay on the screen when the connection drops, but after closing the app without internet there are no games and My Games is empty. Skipping works without internet; liking does not.

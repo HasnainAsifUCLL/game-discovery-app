@@ -585,7 +585,7 @@ The Settings screen is built from the base components and follows the same look 
 | --- | --- | --- | --- | --- |
 | DEC-001 | Rules for the name? | RESOLVED | Not empty and at most 50 characters, on the register screen and in Settings. To build (small). | Developer |
 | DEC-002 | Are settings kept per device or per user? | RESOLVED | Per device. The name belongs to the account. | Developer |
-| OQ-001 | Does the app follow a change of the dark mode or language of the phone while it is open, when the choice is "same as the phone"? | OPEN | Not known. Test cases TC-21 and TC-24 are to be tried on the phone. | Developer |
+| OQ-001 | Does the app follow a change of the dark mode or language of the phone while it is open, when the choice is "same as the phone"? | RESOLVED | Yes, the app follows the phone at once (TC-21 and TC-24 passed on the phone). | Developer |
 
 ---
 

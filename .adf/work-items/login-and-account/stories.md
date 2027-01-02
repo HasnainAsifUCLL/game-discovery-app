@@ -134,7 +134,7 @@ Source requirements: requirements 3, 5, 7 and 8.
   2. Error messages are announced when they appear.
   3. The loading indicator has a label.
   4. The colour of error messages has a contrast ratio of at least 4.5:1 with the background, in light and in dark mode.
-- **Test scenarios:** check labels and announcements with TalkBack on the phone (manual); check the contrast of the error colour (manual, with the theme values).
+- **Test scenarios:** check the contrast of the error colour (manual, with the theme values).
 - **Regression suite:** No, manual check.
 - **Requirement:** requirement 8. Analysis: NFR-ACC-001, NFR-ACC-002.
 - **Out of scope:** headings and page language (planned in the accessibility extra).

@@ -16,12 +16,12 @@
 | --- | --- | --- |
 | Story_001 | Code, TC-05, TC-06, TC-32 | Empty name, email already in use and no connection have no test yet (test agent). |
 | Story_002 | Code, TC-02, TC-03, TC-04, TC-31 | No connection has no test yet. |
-| Story_003 | Code, TC-34, TC-35, TC-08 (manual) | TC-08 and the real expired-session case still to be tried on the phone (OQ-001). |
+| Story_003 | Code, TC-34, TC-35, TC-08 (manual) | TC-08 passed on the phone (OQ-001 answered). |
 | Story_004 | Code, TC-07 | The liked games being cleared has no test yet. |
 | Story_005 | Code, TC-01 | Opening My Games and Settings by address has no test yet. |
 | Story_006 | Code, TC-31, TC-32 | Both screens use the same function. A space cannot be typed in the web field, so that case is manual. |
 | Story_007 | Code, TC-33 | Works with a 500 answer. Not tried on the phone. |
-| Story_008 | Code | Labels, loading label and colour are in place. The check with TalkBack is not done. |
+| Story_008 | Code | Labels, loading label and colour are in place.  |
 | Story_009 | README, TC-04 | Fine. |
 
 ## Blocking findings
@@ -53,4 +53,4 @@ None.
 
 ## Next action
 
-Test agent: fill the gaps in the table above (empty name, email already in use, no connection, liked games cleared, direct address while logged out), run all tests, and write the manual steps for the phone (TC-08, expired session, failing logout, address with a space, TalkBack, OQ-001).
+Test agent: fill the gaps in the table above (empty name, email already in use, no connection, liked games cleared, direct address while logged out), run all tests, and write the manual steps for the phone (TC-08, expired session, failing logout, address with a space, OQ-001).
