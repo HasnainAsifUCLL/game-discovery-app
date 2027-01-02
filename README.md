@@ -307,7 +307,7 @@ These personas are fictional. They are based on the target audience in [IDEA.md]
 | ✅ | Genres and descriptions in Dutch, recommendations from your likes with the reason on the card | 28 December 2026 |
 | ✅ | Profile tab with statistics and the last liked games, and the question who the games are for (myself or a child of a chosen age) | 31 December 2026 |
 | ✅ | Profile picture with the camera or the gallery (second native feature) | 31 December 2026 |
-| ⬜ | Final version 1.0.0 and upload of the APK on Toledo | 3 January 2027 |
+| ✅ | Final version 1.0.0 and upload of the APK on Toledo | 2 January 2027 |
 | ⬜ | My Games collections: favourites, want to play, playing now, finished | Later in 2027 |
 | ⬜ | Better recommendations that also use tags and the playing time | Later in 2027 |
 | ⬜ | People: find gamers with a similar taste, with a compatibility score | Later in 2027 |
