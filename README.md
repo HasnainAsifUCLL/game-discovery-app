@@ -295,34 +295,25 @@ These personas are fictional. They are based on the target audience in [IDEA.md]
 <!-- ROADMAP -->
 ## Roadmap
 
-Done:
+| Done | Feature | Date |
+|---|---|---|
+| ✅ | PWA with Discover and My Games, Like and Skip, live on Vercel | 10 November 2026 |
+| ✅ | Login, registration and logout, session kept on the phone | 22 December 2026 |
+| ✅ | Settings: profile name, appearance (light, dark, phone), language (English, Dutch) and reset | 22 December 2026 |
+| ✅ | Android app (APK) with Cypress end-to-end tests and a test plan | 23 December 2026 |
+| ✅ | ADF documents and own agents | 27 December 2026 |
+| ✅ | Game details screen, game images, swipe, red and navy theme, unit tests and pre-commit hook | 27 December 2026 |
+| ✅ | 15 games, age limit and genre filter on Discover | 28 December 2026 |
+| ✅ | Genres and descriptions in Dutch, recommendations from your likes with the reason on the card | 28 December 2026 |
+| ✅ | Profile tab with statistics and the last liked games, and the question who the games are for (myself or a child of a chosen age) | 31 December 2026 |
+| ✅ | Profile picture with the camera or the gallery (second native feature) | 31 December 2026 |
+| ⬜ | Final version 1.0.0 and upload of the APK on Toledo | 3 January 2027 |
+| ⬜ | My Games collections: favourites, want to play, playing now, finished | Later in 2027 |
+| ⬜ | Better recommendations that also use tags and the playing time | Later in 2027 |
+| ⬜ | People: find gamers with a similar taste, with a compatibility score | Later in 2027 |
+| ⬜ | Chats: contact other gamers (needs People first) | Later in 2027 |
 
-- [x] Discover screen: one game at a time, with Skip and Like buttons and swiping (done)
-- [x] My Games screen: the games you liked, with a Remove button (done)
-- [x] Likes stored per user in the database (done)
-- [x] Login, registration and logout (done)
-- [x] Settings: profile name, appearance, language, age limit and reset (done)
-- [x] Profile tab with initials, statistics (games liked, favourite genre, highest PEGI) and the last liked games; Settings opens from the profile (done)
-- [x] Profile picture: take a photo with the camera or choose one from the gallery, and remove it again (done)
-- [x] Who the games are for: games for myself or for a child of a chosen age, asked at the start and changeable from Discover and the profile; sets the age limit (done)
-- [x] 15 games with images, an age limit and a genre filter on Discover (done)
-- [x] Recommendations from your likes, with the reason on the card (done)
-- [x] Genres and descriptions in Dutch (done)
-- [x] More information per game: images, platforms, full description, PEGI rating and playing time on Discover and on a detail screen (done)
-- [x] Accessibility: headings, labels, enough contrast and touch targets (done)
-- [x] New red and navy theme (done)
-- [x] Unit tests and a pre-commit hook (done)
-
-Planned before the deadline (3 January 2027):
-
-- [ ] Final version 1.0.0 and upload of the APK on Toledo (deadline 3 January 2027)
-
-Later, after the course (2027). These are outside the scope of the final assignment:
-
-- [ ] My Games collections: favourites, want to play, playing now, finished (later in 2027)
-- [ ] Better recommendations that also use tags and the playing time (later in 2027)
-- [ ] People: find gamers with a similar taste, with a compatibility score (later in 2027)
-- [ ] Chats: contact other gamers. This needs People first (later in 2027)
+The last four features are outside the scope of the final assignment.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

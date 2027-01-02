@@ -29,16 +29,16 @@ personal and more fun.
 - [x] Discover screen: one game at a time, with Skip and Like buttons
 - [x] My Games screen: the games you liked
 - [x] Like and Skip work: Like adds the game to My Games, Skip moves on to the next game
-- [ ] Swipe on Discover: right to show interest, left to skip a game
-- [ ] More information per game: screenshots, gameplay, genre, platform, PEGI rating, playtime
+- [x] Swipe on Discover: right to show interest, left to skip a game
+- [x] More information per game: screenshots, gameplay, genre, platform, PEGI rating, playtime
 - [ ] My Games collection: favourites, want to play, playing now, finished
-- [ ] Recommendations based on genres, tags and likes, with an explanation of why a game is
+- [x] Recommendations based on genres, tags and likes, with an explanation of why a game is
       recommended
 - [ ] People: find gamers with a similar taste, with a compatibility score and common favourite
       games
 - [ ] Chats: contact other gamers
-- [ ] Profile: favourite games, favourite genres, preferences and settings
-- [ ] Choice at setup: discover games for myself or games suitable for my child (PEGI)
+- [x] Profile: favourite games, favourite genres, preferences and settings
+- [x] Choice at setup: discover games for myself or games suitable for my child (PEGI)
 
 ## Competitors
 
